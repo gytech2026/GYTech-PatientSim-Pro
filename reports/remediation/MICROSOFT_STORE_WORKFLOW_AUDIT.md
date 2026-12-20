@@ -1,5 +1,10 @@
 # Microsoft Store Workflow Engineering Audit — PR #7
 
+> **Historical pre-release audit — status superseded.** Current status: v1.0.2 is
+> **published stable on GitHub Releases** and the Microsoft Store submission is
+> **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
+
 **Status:** PASS (structural/static validation and failure-path tests); actual signing/publishing **NOT EXECUTED / BLOCKED** (no trusted certificate, no tag, no release by design)
 **Date:** 2026-12-20 (Asia/Singapore)
 **Workflow:** `.github/workflows/microsoft-store-release.yml`

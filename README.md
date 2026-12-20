@@ -63,7 +63,7 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 |---|---|
 | Project | GYTech PatientSim Pro |
 | Full title | Advanced Patient Vital Signs Monitor & Defibrillator Simulator |
-| Version | **1.0.2** (release preparation; unsigned, not yet published) |
+| Version | **1.0.2** — published stable on GitHub Releases; Microsoft Store **pending verification** |
 | Owner / copyright holder | **GYTech** |
 | Recommended repository | `GYTech-PatientSim-Pro` |
 | GitHub organization URL | `https://github.com/gytech2026` |
@@ -73,7 +73,7 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 | Latest published stable | **v1.0.2** — Windows x64 (2026-12-20) |
 | v1.0.2 release | **PUBLISHED STABLE** on GitHub Releases (tag `v1.0.2`); Microsoft Store status: **pending verification** |
 | Latest download | [GitHub Releases — v1.0.2](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2) |
-| GitHub Actions | Configured; MSIX Store workflow is manual and identity-gated; MSI/EXE release workflow is manual and signing-gated |
+| GitHub Actions | CI green on `main`; manual production MSIX workflow verified from `main` (run `50646865440`); no workflow submits to Microsoft Store; GitHub installers remain unsigned |
 | Desktop framework | **Electron 45.8.2** (Chromium 156; supported stable, EOL 2027-04-27) |
 | Windows desktop build | **v1.0.2 PUBLISHED STABLE (unsigned GitHub installers)** — MSI, Setup EXE, Portable ZIP released for Windows x64; Microsoft Store MSIX package built and validated, Store status pending verification |
 | Linux desktop build | **CONFIGURED** — not built or tested on Windows host |
@@ -538,7 +538,7 @@ claimed.
 | Electron 45.8.2 | Native desktop runtime, bundled with installed/portable builds (Chromium 156) |
 | electron-builder 26.18.1 | Windows EXE/MSI/portable packaging and cross-platform build configuration |
 | Node.js 18+ | Development static server, validation, tests, and build tooling |
-| GitHub Actions | Browser, quality, security, Pages, and desktop-release workflows; not yet run on GitHub |
+| GitHub Actions | Browser, quality, security, Pages, desktop-release and manual MSIX workflows; CI and the production MSIX workflow passed on `main` |
 
 No React, Vue, Angular, jQuery, Tailwind, Bootstrap, CDN assets, external web
 fonts, stock photography, or manufacturer assets are used. There are no runtime
@@ -940,8 +940,9 @@ Full roadmap: [ROADMAP.md](ROADMAP.md).
 - Language localization is partial.
 - Acoustic alarms, speech synthesis, native print dialogs, accessibility, and
   cross-browser behavior are not fully covered by automation.
-- GitHub Actions desktop release workflows are configured; their execution state
-  is not claimed here without a verified run.
+- The GitHub Actions CI and manual production MSIX workflow have verified green
+  runs on `main`; GitHub Release v1.0.2 assets were published by the owner. The
+  GitHub installers remain unsigned.
 - Local storage is not secure clinical-record storage and should not contain real
   patient data.
 
@@ -1008,9 +1009,10 @@ Security policy: [SECURITY.md](SECURITY.md)
 Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)  
 Privacy: [PRIVACY.md](PRIVACY.md)
 
-The repository includes a prepared security workflow, dependency grouping, and a
-basic local secret scan. No security certification is claimed, and the workflows
-must be run on the owner's GitHub repository before a build-status claim is made.
+The repository includes security, dependency-review and secret-scan workflows;
+the CI checks on `main` are green and a manual local secret scan is available.
+No security certification is claimed. The Microsoft Store submission remains
+**pending verification** and the GitHub installers remain unsigned.
 
 ---
 

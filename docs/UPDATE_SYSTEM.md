@@ -14,7 +14,7 @@ does not silently download, execute, or install updates.
 | Update notification / error handling | **TESTED** with a synthetic bridge |
 | Official update repository | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro` |
 | Latest published stable GitHub Release | **v1.0.2** (published 2026-12-20) |
-| v1.0.2 Microsoft Store status | **PENDING VERIFICATION** — owner-managed Store submission; not yet approved or available on the Store; workflows never submit or publish |
+| v1.0.2 Microsoft Store status | **pending verification** — owner-managed Store submission; not yet approved or available on the Store; workflows never submit or publish |
 | Live GitHub Release check | **IMPLEMENTED**; the configured API reports v1.0.2 as the latest stable release |
 | Live update flow against the published release | **NOT YET EXERCISED END-TO-END** in this workspace |
 | Automatic download/installation | **DELIBERATELY NOT IMPLEMENTED** for any package format |

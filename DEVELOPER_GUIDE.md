@@ -1,6 +1,6 @@
 # Developer Guide — GYTech PatientSim Pro
 
-**Version:** 1.0.2 (release preparation; latest published stable is 1.0.1)  
+**Version:** 1.0.2 — published stable on GitHub Releases; Microsoft Store **pending verification**
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > Educational simulation software only. See [DISCLAIMER.md](DISCLAIMER.md).
@@ -236,18 +236,27 @@ profile.
   HTTP server, not GitHub.
 - Build Windows packages with `npm run desktop:build:win`; output goes to
   `release/` and is intentionally git-ignored.
-- Microsoft Store preparation (v1.0.2): `npm run desktop:build:store` builds MSI,
-  NSIS Setup EXE and ZIP; `npm run store:verify-signatures` writes
-  `reports/microsoft-store/SIGNATURE-REPORT.json`; `npm run store:stage` stages
-  artifacts, SHA-256 checksums and `BUILD-MANIFEST.json` under
+- Windows/Store packaging (v1.0.2): `npm run desktop:build:store` builds the
+  GitHub/direct-distribution MSI, NSIS Setup EXE and ZIP; `npm run store:verify-signatures`
+  writes `reports/microsoft-store/SIGNATURE-REPORT.json`; `npm run store:stage`
+  stages artifacts, SHA-256 checksums and `BUILD-MANIFEST.json` under
   `dist/microsoft-store/v<version>/`. `scripts/windows-store-qa.ps1` runs real
-  silent MSI/NSIS install, upgrade and uninstall QA on Windows.
+  silent MSI/NSIS install, upgrade and uninstall QA on Windows. The GitHub
+  v1.0.2 installers are published but remain unsigned.
+- The Microsoft Store edition is an MSIX/AppX built by the manual
+  `.github/workflows/microsoft-store-msix.yml` workflow with `msstore init` /
+  `msstore package` and the official Partner Center identity. Use
+  `npm run msix:generate-appx-assets` to regenerate branded AppX tiles and
+  `npm run test:msix` for the identity, verifier and dimension tests. The
+  production MSIX passed 39/39 validation and WACK overall PASS; one optional
+  `Blocked executables` finding is documented. Store status is **pending
+  verification**; the workflow never submits or publishes to Microsoft Store.
 - The manual `.github/workflows/microsoft-store-release.yml` requires repository
   secrets `WINDOWS_CSC_LINK` and `WINDOWS_CSC_KEY_PASSWORD` (never commit
   certificates or passwords). It signs through electron-builder, verifies every
   installer/PE with SignTool, refuses unsigned staging, and only publishes an
-  existing version tag when `publish_release=true`. Without a trusted certificate
-  the release stays **blocked**; see `reports/microsoft-store/`.
+  existing version tag when `publish_release=true`. The published GitHub
+  installers remain unsigned; no trusted Authenticode certificate is configured.
 - Generate hashes with `npm run desktop:checksums`.
 - Launch a packaged build with
   `npm run desktop:smoke -- "release\win-unpacked\GYTech PatientSim Pro.exe"`.

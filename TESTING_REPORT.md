@@ -1,6 +1,6 @@
 # Testing and Validation Report — GYTech PatientSim Pro
 
-**Version:** 1.0.2 (release preparation; the packaged-artefact tables below record the earlier 1.0.0/1.0.1 build evidence)  
+**Version:** 1.0.2 — published stable on GitHub Releases; Microsoft Store **pending verification**. The detailed test tables below record the earlier 2026-11-09 local validation evidence; current release/CI evidence is summarized at the top.
 **Test date:** 2026-11-09  
 **Environment:** Windows 11 x64; Electron 45.8.2 (Chromium 156); electron-builder 26.18.1; Node.js 24.22.1; NSIS/WiX tooling downloaded by electron-builder  
 **Copyright © 2026 GYTech. All Rights Reserved.**
@@ -32,9 +32,11 @@
 console errors and 0 page errors. The previous Electron no-CSP warning was
 resolved by adding a Content Security Policy. This is not a security certification.
 
-**GitHub Actions status:** Workflows are prepared but **have not been executed on
-GitHub** because the repository has not been created or pushed. No CI badge or
-remote build-passing claim is made.
+**GitHub Actions status:** current `main` CI checks are green and the manual
+production MSIX workflow from protected `main` passed (run `50646865440`).
+The earlier local tables below remain local evidence and are not a substitute
+for CI. No Store approval is claimed: Microsoft Store status is **pending
+verification**.
 
 ### Final local validation results
 
@@ -178,8 +180,10 @@ has been published, so the live update path remains untested.
   error response
 - Up-to-date check does not show a false update: **PASS**
 - Unsafe HTTP/non-GitHub release URL rejection: **PASS**
-- Real GitHub API release check: **BLOCKED / NOT CONFIGURED** — no official
-  `OWNER/REPOSITORY` has been supplied.
+- Real GitHub API release check: **CONFIGURED** — `desktop/update-config.json`
+  targets `gytech2026/GYTech-PatientSim-Pro`; the Releases API reports v1.0.2 as
+  the latest published stable release. The in-app live flow was not exercised
+  end-to-end in this workspace.
 
 ### Defect found and fixed during release audit
 
@@ -225,7 +229,8 @@ These items must not be described as verified:
 2. **No physical device testing** — no physical monitor, defibrillator, sensor,
    pacemaker, or network is connected or supported.
 3. **No real electrical output** — no shock or pacing output exists.
-4. **GitHub Actions** — workflows are prepared but not run on GitHub.
+4. **GitHub Actions** — CI and the manual MSIX production workflow passed on
+   `main`; this historical local test table is not a CI run.
 5. **Cross-browser** — automated tests ran in Chromium/Electron only. Firefox and
    Safari are unverified.
 6. **Acoustic alarm output** — Web Audio code paths were not acoustically captured

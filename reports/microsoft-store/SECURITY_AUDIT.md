@@ -1,5 +1,10 @@
 # Desktop Security Audit — GYTech PatientSim Pro v1.0.2
 
+> **Historical pre-release audit — status superseded.** Current status: v1.0.2 is
+> **published stable on GitHub Releases** and the Microsoft Store submission is
+> **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](../remediation/POST_RELEASE_STATUS_UPDATE.md).
+
 **Audit date:** 2026-12-20 (Asia/Singapore)
 **Scope:** Electron desktop shell (`desktop/main.cjs`, `desktop/preload.cjs`,
 `desktop/update-utils.cjs`, `desktop/update-config.json`), preload bridge, renderer

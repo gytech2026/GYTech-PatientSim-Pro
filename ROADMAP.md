@@ -11,7 +11,7 @@ not imply clinical validation or regulatory approval.
 
 ## Status legend
 
-- ✅ **Completed** — implemented and exercised in the current release candidate.
+- ✅ **Completed** — implemented and exercised in the current published release.
 - 🟡 **In progress** — partially implemented or awaiting owner verification.
 - ⬜ **Planned** — accepted as future work; not yet implemented.
 - 🔵 **Under consideration** — possible direction, not committed.
@@ -80,11 +80,11 @@ not imply clinical validation or regulatory approval.
 
 - ✅ **Owner license approval** — Apache-2.0 adopted; the repository LICENSE is
   the canonical Apache License 2.0 text.
-- 🟡 **Official GitHub repository URL and owner identity** — placeholders must be
-  replaced before publication.
+- ✅ **Official GitHub repository URL and owner identity** — configured as
+  `gytech2026/GYTech-PatientSim-Pro`; v1.0.2 is published stable.
 - 🟡 **Security/conduct contact details** — placeholders must be confirmed.
-- 🟡 **GitHub Actions validation on the owner's repository** — workflows are
-  prepared but cannot be claimed as passing until executed on GitHub.
+- ✅ **GitHub Actions validation on the owner's repository** — CI checks and the
+  manual production MSIX workflow are green on `main`.
 - 🟡 **Cross-browser verification** — Chromium/Electron is verified; Firefox and
   Safari are not yet in the automated matrix.
 - 🟡 **Screenshot documentation review** — screenshots are genuine captures, but
@@ -94,12 +94,14 @@ not imply clinical validation or regulatory approval.
   stable GitHub Release; Microsoft Store submission is pending verification.
 - 🟡 **Linux and macOS desktop builds** — build configuration is prepared but was
   not executed on the Windows host.
-- 🟡 **Code signing / macOS notarisation** — no certificates or Apple credentials
-  are available; unsigned status is documented.
+- 🟡 **Code signing / macOS notarisation** — published GitHub installers remain
+  unsigned; Microsoft Store handles Store MSIX distribution signing after
+  approval; Apple notarisation is not configured.
 - ✅ **Cross-version MSI upgrade** — v1.0.1 MSI → v1.0.2 MSI upgrade passed on
   Windows 11 x64 (one ARP entry, version 1.0.2.0, user data preserved).
-- 🟡 **Microsoft Store submission** — v1.0.2 MSI/EXE QA is complete, but trusted
-  Authenticode code signing is unavailable; submission is blocked.
+- 🟡 **Microsoft Store submission** — production MSIX built and validated from
+  protected `main`; owner-managed submission is **pending verification**. The
+  repository workflows never submit or publish to Microsoft Store.
 - 🟡 **Desktop release workflow execution** — `.github/workflows/desktop-release.yml`
   is configured but has not run on GitHub.
 

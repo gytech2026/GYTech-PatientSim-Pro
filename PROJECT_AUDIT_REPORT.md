@@ -1,5 +1,10 @@
 # Project Audit Report — GYTech PatientSim Pro
 
+> **Historical v1.0.0 audit snapshot — current release status superseded.**
+> v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
+> submission is **pending verification**. See
+> [`reports/remediation/POST_RELEASE_STATUS_UPDATE.md`](reports/remediation/POST_RELEASE_STATUS_UPDATE.md).
+
 **Audit date:** 2026-11-09  
 **Audited repository:** local `patient-monitor` workspace (formerly referenced as OpenPatientMonitor)  
 **Audit type:** independent source, functionality, documentation, licensing, repository, and medical-simulation safety review  
