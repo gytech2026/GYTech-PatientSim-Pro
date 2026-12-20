@@ -20,6 +20,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
+. (Join-Path $PSScriptRoot 'lib\qa-marker.ps1')
 function Resolve-File([string]$p) {
   if (-not $p) { return '' }
   return (Resolve-Path -LiteralPath $p).Path
@@ -137,10 +138,13 @@ if (-not (Test-Path $msi) -or -not (Test-Path $exeInstaller)) { Write-Error 'Ins
 
 # Seed user data that must survive uninstall/upgrade (never touches real user files).
 $userData = Join-Path $env:APPDATA 'GYTech PatientSim Pro'
-New-Item -ItemType Directory -Force -Path $userData | Out-Null
-$marker = Join-Path $userData 'microsoft-store-qa-marker.txt'
-$markerContent = "Microsoft Store QA user-data marker $((Get-Date).ToUniversalTime().ToString('o'))"
-Set-Content -LiteralPath $marker -Value $markerContent -Encoding UTF8
+$qaMarker = $null
+try {
+# Create a unique, exclusively-created marker. Existing user data and any
+# pre-existing marker (including the legacy fixed-name marker) are untouched.
+$qaMarker = New-QaMarker -UserDataPath $userData
+$marker = $qaMarker.Path
+$markerContent = $qaMarker.Content
 Add-Result 'User-data marker seeded before installation' ((Get-Content -LiteralPath $marker -Raw).Trim() -eq $markerContent) "marker=$marker"
 
 # 1. Fresh silent MSI install of v1.0.2
@@ -207,8 +211,8 @@ if ($uninstaller -and (Test-Path -LiteralPath $uninstaller)) {
   Add-Result 'User-data marker preserved after NSIS uninstall' ((Test-Path -LiteralPath $marker) -and ((Get-Content -LiteralPath $marker -Raw).Trim() -eq $markerContent)) "markerExists=$(Test-Path -LiteralPath $marker)"
 }
 
-# Clean up only the QA marker file; the user-data directory itself is preserved.
-if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker -Force }
+# Clean up only our unique QA marker file; the user-data directory is preserved.
+[void](Remove-QaMarker $qaMarker)
 Add-Result 'QA marker file removed; user-data directory left intact' ((Test-Path -LiteralPath $userData) -and -not (Test-Path -LiteralPath $marker)) "userDataDirExists=$(Test-Path -LiteralPath $userData)"
 
 function Sanitize-Text([string]$text) {
@@ -256,6 +260,11 @@ $report = [ordered]@{
   logs = (Sanitize-Text $logDirFull)
 }
 $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $outFull -Encoding UTF8
+} finally {
+  # Exception-safe cleanup: only our unique marker can be removed here. The
+  # helper refuses paths outside userData and never deletes the directory.
+  [void](Remove-QaMarker $qaMarker)
+}
 Write-Host "==== QA SUMMARY passed=$($summary.passed) failed=$($summary.failed) total=$($summary.total) ===="
 if ($summary.failed -gt 0) { exit 1 }
 exit 0

@@ -139,11 +139,41 @@ CSP delivery limitations:
 - Runtime: no third-party JavaScript libraries.
 - Development/test: Electron 45.8.2 (and its Chromium 156 components) is declared
   as a development dependency. It is not part of the browser deployment.
-- The repository's `security.yml` workflow performs a basic secret scan,
-  dependency audit, and static analysis where the runner supports it.
+- `scripts/dependency-security-audit.mjs` (run by `security.yml` and
+  `npm run audit:dependencies`) performs the complete npm audit, production
+  audit, Electron runtime support/advisory policy check, emits JSON/Markdown
+  evidence and fails on unresolved critical/high findings unless an explicit,
+  time-limited, reviewed exception exists. `security.yml` also runs the local
+  secret scan and repository validation.
 - Dependabot is configured for npm and GitHub Actions after publication.
 - Dependencies and assets must be documented in
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## 9a. MSIX Store package and two signing paths
+
+- **Microsoft Store MSIX/AppX:** built only through the manual
+  `microsoft-store-msix.yml` workflow using the official Microsoft Store
+  Developer CLI (`msstore init` / `msstore package`) Electron integration. The
+  workflow is manual-only, requires owner-provided Partner Center identity
+  variables and encrypted Partner Center automation secrets, and never calls
+  `msstore publish` or a GitHub Release publish action. Missing/inconsistent
+  identity or missing credentials fail closed. Microsoft Store performs the
+  official Store distribution signing after owner submission; no development or
+  self-signed certificate is accepted or presented as a production signature.
+- **GitHub MSI/EXE/ZIP:** separate direct-distribution path; `verify-signatures.ps1`
+  requires for every installer and packaged PE: `Status=Valid` trusted chain,
+  SignTool `/pa /all /v` exit 0, valid SHA-256 evidence, verified timestamp,
+  code-signing EKU, signer certificate valid at the verified timestamp, and no
+  missing required file. `timestamped=true` never substitutes for
+  `signerValidAtTimestamp=true`. Store MSIX signing is never treated as evidence
+  that MSI/EXE is Authenticode-signed.
+- **Credentials:** Partner Center tenant/seller/client ID/client secret and
+  Windows code-signing certificate/password are GitHub encrypted secrets only;
+  never committed or printed. No certificate, private key, password or token is
+  stored in the repository.
+- **Current status:** production MSIX is BLOCKED pending actual owner Partner
+  Center identity; MSI/EXE remain unsigned/blocked pending trusted Authenticode.
+  Test-only AppX fixtures are labelled non-production and are never published.
 
 ## 10. Secrets
 

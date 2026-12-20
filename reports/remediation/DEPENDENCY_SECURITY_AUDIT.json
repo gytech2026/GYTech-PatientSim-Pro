@@ -1,8 +1,8 @@
 {
   "schema": "gytech-dependency-security-audit.v1",
-  "generatedAt": "2026-12-20T12:47:55.006Z",
+  "generatedAt": "2026-12-20T13:40:52.047Z",
   "repository": "gytech2026/GYTech-PatientSim-Pro",
-  "commit": "ce463878adf1ed6e49e207c0e363cfc7a6b696b3",
+  "commit": "cbaf7cc34015085dcf0c02b6d024a02ea93922ff",
   "versions": {
     "electron": "45.8.2",
     "electronBuilder": "26.18.1",

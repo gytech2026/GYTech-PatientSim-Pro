@@ -96,6 +96,16 @@ async function waitFor(script, timeout = 5000) {
   return false;
 }
 
+async function warmUpUi() {
+  await evaluate(`(async () => {
+    const { physiology } = await import('/js/physiology.js');
+    const { simulation } = await import('/js/simulation.js');
+    for (let i = 0; i < 25; i += 1) physiology.update(0.1);
+    for (const listener of simulation.tickListeners) listener({ dt: 0.1, frame: 1 });
+    return true;
+  })()`);
+}
+
 async function createWindow(port, scenario) {
   if (win && !win.isDestroyed()) win.destroy();
   actionLogCleanup();
@@ -127,6 +137,7 @@ async function createWindow(port, scenario) {
   });
   await win.loadURL(`http://127.0.0.1:${port}/`);
   await waitFor("document.readyState === 'complete' && Boolean(document.getElementById('vitalHR'))", 10000);
+  await warmUpUi();
   await waitFor("document.getElementById('vitalHR')?.textContent?.trim() !== '--'", 20000);
   await wait(200);
 }
@@ -280,6 +291,7 @@ async function main() {
   await wait(350);
   win.webContents.reload();
   await waitFor("document.readyState === 'complete' && Boolean(document.getElementById('vitalHR'))", 10000);
+  await warmUpUi();
   await waitFor("document.getElementById('vitalHR')?.textContent?.trim() !== '--'", 20000);
   const restarted = await evaluate(`(() => ({
     heartRate: document.getElementById('vitalHR')?.textContent?.trim(),
@@ -319,6 +331,7 @@ async function main() {
 
   await evaluate("localStorage.setItem('gytech.patientsim.settings.v1', '{corrupted-json'); location.reload(); true");
   await waitFor("document.readyState === 'complete' && Boolean(document.getElementById('vitalHR'))", 10000);
+  await warmUpUi();
   await waitFor("document.getElementById('vitalHR')?.textContent?.trim() !== '--'", 20000);
   const corrupted = await evaluate(`(() => ({
     appShell: Boolean(document.getElementById('appShell')),

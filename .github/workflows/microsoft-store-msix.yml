@@ -1,0 +1,157 @@
+name: Microsoft Store MSIX (manual, store signing handled by Microsoft)
+
+# Manual-only packaging/validation. This workflow never submits, publishes or
+# signs for Store distribution. It requires owner-provided Partner Center
+# identity variables and automation secrets; missing values fail closed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: microsoft-store-msix
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "24"
+  EXPECTED_MSIX_VERSION: "1.0.2.0"
+  EXPECTED_PUBLISHER_DISPLAY_NAME: "GYTech | Digital Services Solutions"
+
+jobs:
+  build-validate-msix:
+    name: Build and validate Windows x64 MSIX package
+    runs-on: windows-2025
+    timeout-minutes: 75
+    env:
+      MSSTORE_PACKAGE_IDENTITY_NAME: ${{ vars.MSSTORE_PACKAGE_IDENTITY_NAME }}
+      MSSTORE_PACKAGE_IDENTITY_PUBLISHER: ${{ vars.MSSTORE_PACKAGE_IDENTITY_PUBLISHER }}
+      MSSTORE_PACKAGE_DISPLAY_NAME: ${{ vars.MSSTORE_PACKAGE_DISPLAY_NAME }}
+      MSSTORE_PRODUCT_ID: ${{ vars.MSSTORE_PRODUCT_ID }}
+      MSSTORE_PUBLISHER_DISPLAY_NAME: ${{ vars.MSSTORE_PUBLISHER_DISPLAY_NAME }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install .NET 9 SDK/Desktop Runtime
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Verify .NET 9 Windows Desktop Runtime is available
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $r = dotnet --list-runtimes
+          $r
+          if (-not ($r | Select-String -Pattern '^Microsoft\.WindowsDesktop\.App 9\.')) { Write-Error '.NET 9 Desktop Runtime is required for msstore and was not installed.'; exit 1 }
+
+      - name: Install locked npm dependencies
+        run: npm ci
+
+      - name: Validate repository
+        run: npm run validate
+
+      - name: Secret scan
+        run: npm run check:secrets
+
+      - name: Full automated test suite
+        run: npm test
+
+      - name: Signing gate and QA safety regression tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node scripts/test-signing-evidence.mjs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          node scripts/msix/test-msix-identity.mjs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-authenticode-gate.ps1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-qa-marker-safety.ps1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts/msix/test-msix-verifier.ps1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Install Microsoft Store Developer CLI (pinned official release + SHA-256)
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/msix/install-msstore.ps1
+
+      - name: Require and validate owner-provided Partner Center MSIX identity (fail closed)
+        shell: pwsh
+        run: node scripts/msix/validate-msix-identity.mjs
+
+      - name: Build MSIX with msstore init/package and validate package identity/assets/digest
+        shell: pwsh
+        env:
+          MSSTORE_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
+          MSSTORE_SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
+          MSSTORE_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
+          MSSTORE_CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/msix/build-msix.ps1
+
+      - name: Run Windows App Certification Kit (WACK)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pkg = Get-ChildItem -Path dist\microsoft-store-msix\v1.0.2 -Recurse -File -Include *.msix,*.appx | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $pkg) { Write-Error 'No staged MSIX/AppX package found for WACK.'; exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts/msix/run-wack.ps1 -PackagePath $pkg.FullName -ReportPath reports/remediation/WACK_REPORT.xml -OutJson reports/remediation/WACK_RESULT.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Recheck SHA-256 after WACK and record final digest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pkg = Get-ChildItem -Path dist\microsoft-store-msix\v1.0.2 -Recurse -File -Include *.msix,*.appx | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          $expected = (Get-Content -LiteralPath (Join-Path $pkg.DirectoryName 'SHA256SUMS.txt') -Raw).Trim().Split(' ')[0]
+          $actual = (Get-FileHash -LiteralPath $pkg.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { Write-Error 'Final MSIX SHA-256 does not match staged SHA256SUMS.txt.'; exit 1 }
+          "FINAL_MSIX_SHA256=$actual"
+
+      - name: Upload MSIX package, manifest, checksums and validation evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: microsoft-store-msix-v1.0.2
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            dist/microsoft-store-msix/v1.0.2/
+            reports/remediation/MSIX_PACKAGE_VALIDATION.json
+            reports/remediation/MSIX_IDENTITY_VALIDATION.json
+            reports/remediation/MSIX_PROJECT_IDENTITY_VALIDATION.json
+            reports/remediation/WACK_REPORT.xml
+            reports/remediation/WACK_RESULT.json
+            reports/remediation/MSIX_IDENTITY_TESTS.json
+            reports/remediation/MSIX_VERIFIER_TESTS.json
+            reports/remediation/AUTHENTICODE_GATE_TESTS.json
+            reports/remediation/WINDOWS_QA_MARKER_TESTS.json
+            reports/remediation/SIGNING_EVIDENCE_TESTS.json
+
+      - name: Upload validation evidence even when build fails
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: microsoft-store-msix-validation-evidence
+          if-no-files-found: ignore
+          retention-days: 30
+          path: |
+            reports/remediation/MSIX_PACKAGE_VALIDATION.json
+            reports/remediation/MSIX_IDENTITY_VALIDATION.json
+            reports/remediation/MSIX_PROJECT_IDENTITY_VALIDATION.json
+            reports/remediation/WACK_REPORT.xml
+            reports/remediation/WACK_RESULT.json
+            reports/remediation/MSIX_IDENTITY_TESTS.json
+            reports/remediation/MSIX_VERIFIER_TESTS.json
+            reports/remediation/AUTHENTICODE_GATE_TESTS.json
+            reports/remediation/WINDOWS_QA_MARKER_TESTS.json
+            reports/remediation/SIGNING_EVIDENCE_TESTS.json

@@ -1,0 +1,81 @@
+﻿{
+    "schema":  "gytech-authenticode-gate-tests.v1",
+    "generatedAt":  "2026-12-20T13:39:37.2115885Z",
+    "summary":  {
+                    "passed":  14,
+                    "failed":  0,
+                    "total":  14
+                },
+    "results":  [
+                    {
+                        "name":  "Baseline fixture satisfies all mandatory conditions",
+                        "pass":  true,
+                        "detail":  "timestamped+EKU+signerAtTimestamp+SignTool+SHA256+Valid"
+                    },
+                    {
+                        "name":  "Missing required file fails",
+                        "pass":  true,
+                        "detail":  "exists=false"
+                    },
+                    {
+                        "name":  "Status not Valid fails",
+                        "pass":  true,
+                        "detail":  "status=HashMismatch"
+                    },
+                    {
+                        "name":  "Status NotSigned fails",
+                        "pass":  true,
+                        "detail":  "status=NotSigned"
+                    },
+                    {
+                        "name":  "SignTool verification false fails",
+                        "pass":  true,
+                        "detail":  "signToolVerified=false"
+                    },
+                    {
+                        "name":  "SignTool non-zero exit code fails",
+                        "pass":  true,
+                        "detail":  "signToolExitCode=1"
+                    },
+                    {
+                        "name":  "Missing/empty SHA-256 fails",
+                        "pass":  true,
+                        "detail":  "sha256 empty"
+                    },
+                    {
+                        "name":  "Malformed SHA-256 fails",
+                        "pass":  true,
+                        "detail":  "sha256 malformed"
+                    },
+                    {
+                        "name":  "No verified timestamp fails",
+                        "pass":  true,
+                        "detail":  "timestamped=false"
+                    },
+                    {
+                        "name":  "No code-signing EKU fails",
+                        "pass":  true,
+                        "detail":  "codeSigningEku=false"
+                    },
+                    {
+                        "name":  "Timestamped=true cannot substitute for signerValidAtTimestamp=false",
+                        "pass":  true,
+                        "detail":  "timestamped=true signerValidAtTimestamp=false"
+                    },
+                    {
+                        "name":  "Aggregate allValid fails if any one entry fails any condition",
+                        "pass":  true,
+                        "detail":  "valid=1/2 allValid=False"
+                    },
+                    {
+                        "name":  "Empty file set cannot pass allValid",
+                        "pass":  true,
+                        "detail":  "total=0"
+                    },
+                    {
+                        "name":  "Two fully valid fixtures produce allValid=true",
+                        "pass":  true,
+                        "detail":  "valid=2/2"
+                    }
+                ]
+}

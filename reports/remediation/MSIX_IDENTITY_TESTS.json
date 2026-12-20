@@ -1,0 +1,66 @@
+{
+  "schema": "gytech-msix-identity-tests.v1",
+  "generatedAt": "2026-12-20T13:39:38.261Z",
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "results": [
+    {
+      "name": "Complete owner-provided identity fixture passes",
+      "pass": true,
+      "detail": "valid=true"
+    },
+    {
+      "name": "All missing identity fails closed",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PACKAGE_IDENTITY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
+    },
+    {
+      "name": "Missing identityName fails closed",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PACKAGE_IDENTITY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
+    },
+    {
+      "name": "Missing publisher fails closed",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PACKAGE_IDENTITY_PUBLISHER is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
+    },
+    {
+      "name": "Missing displayName fails closed",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PACKAGE_DISPLAY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
+    },
+    {
+      "name": "Missing productId fails closed",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PRODUCT_ID is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
+    },
+    {
+      "name": "Missing publisherDisplayName fails closed",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PUBLISHER_DISPLAY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
+    },
+    {
+      "name": "Publisher Display Name mismatch fails",
+      "pass": true,
+      "detail": "valid=false firstError=Publisher Display Name mismatch: expected exactly \"GYTech | Digital Services Solutions\", got \"Wrong Publisher\"."
+    },
+    {
+      "name": "Malformed Package Identity Name fails",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PACKAGE_IDENTITY_NAME does not look like a valid MSIX Identity Name (1-50 chars: letters/digits/period/hyphen)."
+    },
+    {
+      "name": "Publisher not in distinguished-name form fails",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PACKAGE_IDENTITY_PUBLISHER must be the Partner Center distinguished-name Publisher (typically CN=...)."
+    },
+    {
+      "name": "Malformed Product ID fails",
+      "pass": true,
+      "detail": "valid=false firstError=MSSTORE_PRODUCT_ID has an unexpected format; use the actual Partner Center Product ID (do not invent one)."
+    }
+  ]
+}

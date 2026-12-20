@@ -72,14 +72,14 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 | License | **Apache License 2.0** (`Apache-2.0`) — see [LICENSE](LICENSE) |
 | Open-source status | **Open source** under the Apache License 2.0 |
 | Latest published stable | **v1.0.1** — Windows x64 (2026-11-09) |
-| v1.0.2 release | **PREPARED, NOT PUBLISHED** — Microsoft Store submission **blocked pending trusted code signing** |
+| v1.0.2 release | **PREPARED, NOT PUBLISHED** — MSIX Store path is fail-closed pending owner Partner Center identity; GitHub MSI/EXE path is blocked pending trusted Authenticode signing |
 | Latest download | [GitHub Releases — v1.0.1](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1) |
-| GitHub Actions | Configured; Store release workflow is manual and signing-gated |
+| GitHub Actions | Configured; MSIX Store workflow is manual and identity-gated; MSI/EXE release workflow is manual and signing-gated |
 | Desktop framework | **Electron 45.8.2** (Chromium 156; supported stable, EOL 2027-04-27) |
 | Windows desktop build | **v1.0.2 BUILT locally (unsigned)** — MSI, Setup EXE, Portable ZIP; Windows 11 x64 tested; latest published is v1.0.1 |
 | Linux desktop build | **CONFIGURED** — not built or tested on Windows host |
 | macOS desktop build | **CONFIGURED** — not built or tested on Windows host |
-| Code signing / notarisation | **NOT CONFIGURED / NOT CLAIMED** — no trusted code-signing certificate available; Store submission blocked |
+| Code signing / notarisation | **NOT CONFIGURED / NOT CLAIMED** — GitHub MSI/EXE has no trusted Authenticode certificate; MSIX Store distribution signing is handled by Microsoft Store after owner submission |
 | Desktop live update channel | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the latest published stable release |
 | Browser verification | Chromium/Electron local automation completed |
 | Cross-browser verification | Pending |
@@ -629,15 +629,31 @@ file against the SHA-256 digest shown on the release page before installing.
 The installers are **unsigned**. Windows SmartScreen may warn. No code-signing
 certificate or Apple notarisation is configured or claimed.
 
-### v1.0.2 Microsoft Store preparation (unpublished)
+### v1.0.2 Microsoft Store preparation (unpublished): MSIX Store path + GitHub MSI/EXE path
 
-The v1.0.2 Windows x64 MSI, assisted Setup EXE and Portable ZIP are built and
-QA-tested locally. The Microsoft Store submission package, checksums, build
-manifest, signing report, QA report and handoff documents are staged under
-`dist/microsoft-store/v1.0.2/`. **They are not published and are not Microsoft
-Store-submittable until signed with a trusted code-signing certificate.** The
-local v1.0.2 installers are unsigned and are not offered as a public release.
-See [reports/microsoft-store/PARTNER_CENTER_HANDOFF.md](reports/microsoft-store/PARTNER_CENTER_HANDOFF.md).
+The v1.0.2 target for **Microsoft Store** is an MSIX/AppX package produced by the
+official Microsoft Store Developer CLI (`msstore init` / `msstore package`)
+Electron integration, x64, Release, manifest version `1.0.2.0`. The manual
+`Microsoft Store MSIX` workflow validates the owner-provided Partner Center
+identity, builds through `msstore`, verifies the manifest/package/assets/SHA-256
+and runs WACK where the runner is elevated. **No production MSIX has been built
+yet because the actual Partner Center Product Identity values (Package Identity
+Name, Package Identity Publisher, reserved display name, Product ID) have not
+been provided.** The pipeline fails closed rather than inventing identity. A
+test-only Electron AppX fixture (non-production identity) validated the
+packaging/verification mechanics. Microsoft Store handles official distribution
+signing after owner submission; no development-signed package is uploaded.
+
+The v1.0.2 Windows x64 **MSI, assisted Setup EXE and Portable ZIP remain the
+separate GitHub Releases/direct-distribution path** and are not the Microsoft
+Store submission package. They are built and QA-tested locally under
+`dist/microsoft-store/v1.0.2/`, are unsigned, and remain blocked for public
+release until trusted Authenticode signing is completed. Store signing of the
+MSIX is never treated as proof that independently distributed MSI/EXE files are
+signed. See
+[reports/remediation/MICROSOFT_STORE_READINESS.md](reports/remediation/MICROSOFT_STORE_READINESS.md),
+[reports/remediation/MSIX_PACKAGE_IDENTITY_REPORT.md](reports/remediation/MSIX_PACKAGE_IDENTITY_REPORT.md)
+and [reports/microsoft-store/PARTNER_CENTER_HANDOFF.md](reports/microsoft-store/PARTNER_CENTER_HANDOFF.md).
 
 ### Install on Windows
 
@@ -880,7 +896,7 @@ blocks therapy. Pads removed during charge disarm the device. Full guide:
 | Desktop packaging | Electron shell, Windows EXE/MSI/portable, icons, About, logs, local data | ✅ Windows built/tested |
 | Cross-platform desktop | Linux AppImage/DEB/RPM and macOS DMG configuration | 🟡 Configured, not built here |
 | User-controlled updates | Notify-then-download against the configured official repository; no automatic installation | ✅ Implemented/tested; latest published stable v1.0.1; v1.0.2 prepared |
-| Microsoft Store submission | v1.0.2 MSI/EXE QA complete; trusted code signing unavailable | 🟡 Blocked pending trusted certificate |
+| Microsoft Store submission | MSIX pipeline implemented and test-fixture validated; actual Partner Center identity not supplied | 🟡 Blocked — owner identity required; GitHub MSI/EXE separately blocked pending Authenticode |
 | Code signing / notarisation | Windows signing and Apple Developer ID/notarisation | 🟡 Pending owner credentials |
 | License and publication | Apache-2.0 adopted; v1.0.1 published; v1.0.2 prepared pending signing | 🟡 Partially complete |
 | R-wave-timed sync and advanced pacing modeling | More realistic timing/capture behavior | ⬜ Planned |
@@ -900,10 +916,15 @@ Full roadmap: [ROADMAP.md](ROADMAP.md).
 - **Windows 11 x64 only is verified.** Windows 10 compatibility is not verified.
   Linux and macOS are configured for native builds but were not built or launched
   here.
-- **Unsigned builds — Microsoft Store blocked.** The v1.0.2 MSI/EXE and packaged
-  PE files are `NotSigned`; no trusted code-signing certificate is available.
-  The Store requires the installer and all PE files to be signed by a CA in the
-  Microsoft Trusted Root Program. Windows SmartScreen may warn; macOS
+- **Two independent signing paths.** The Microsoft Store MSIX path uses Store
+  distribution signing by Microsoft and does **not** require the owner's
+  Authenticode certificate; the production MSIX is blocked pending owner
+  Partner Center identity and has not been submitted. The separate GitHub
+  Releases MSI/EXE/ZIP path remains **unsigned / blocked**: its MSI, Setup EXE
+  and packaged PE files are `NotSigned`, and this path requires a trusted
+  Authenticode certificate chaining to the Microsoft Trusted Root Program.
+  MSIX Store signing is not accepted as evidence that MSI/EXE is signed.
+  Windows SmartScreen may warn for unsigned direct downloads; macOS
   signing/notarisation is not configured.
 - **Electron runtime upgraded.** v1.0.2 moves from end-of-life Electron 34.1.1
   to the supported stable **Electron 45.8.2** (Chromium 156, EOL 2027-04-27).

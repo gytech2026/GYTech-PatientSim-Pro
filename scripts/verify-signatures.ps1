@@ -18,6 +18,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
+. (Join-Path $PSScriptRoot 'lib\authenticode-policy.ps1')
 
 function Resolve-SignTool {
   $cmd = Get-Command signtool.exe -ErrorAction SilentlyContinue
@@ -64,7 +65,10 @@ foreach ($path in @($packages + $peFiles)) {
       statusMessage = 'File not found'
       signerSubject = $null
       signerThumbprint = $null
+      signerNotBefore = $null
       signerNotAfter = $null
+      signatureType = 'Missing'
+      signerCertificateSource = $null
       timestamped = $false
       codeSigningEku = $false
       signerCurrentlyValid = $false
@@ -77,7 +81,25 @@ foreach ($path in @($packages + $peFiles)) {
     continue
   }
   $sig = Get-AuthenticodeSignature -LiteralPath $path
+  # Prefer the embedded Authenticode signer certificate. For some Microsoft OS
+  # binaries Get-AuthenticodeSignature returns a catalog signer instead, which
+  # can be a different certificate/timestamp chain than SignTool verifies for
+  # the embedded signature. Using the embedded certificate keeps the validity
+  # window check tied to the same signer that SignTool verified.
   $signer = $sig.SignerCertificate
+  $signerCertificateSource = if ($signer) { 'Get-AuthenticodeSignature' } else { $null }
+  if ($sig.Status -ne 'NotSigned') {
+    try {
+      $embeddedCertificate = [System.Security.Cryptography.X509Certificates.X509Certificate]::CreateFromSignedFile($path)
+      if ($embeddedCertificate) {
+        $signer = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($embeddedCertificate)
+        $signerCertificateSource = 'Embedded Authenticode certificate'
+      }
+    } catch {
+      # Keep the PowerShell signer as a fallback; the strict policy will still
+      # require a valid timestamp window and EKU before the entry can pass.
+    }
+  }
   $sha256 = (Get-FileHash -LiteralPath $fullPath -Algorithm SHA256).Hash.ToLowerInvariant()
   $signToolExit = $null
   $signToolTail = ''
@@ -127,7 +149,10 @@ foreach ($path in @($packages + $peFiles)) {
     statusMessage = [string]$sig.StatusMessage
     signerSubject = if ($signer) { [string]$signer.Subject } else { $null }
     signerThumbprint = if ($signer) { [string]$signer.Thumbprint } else { $null }
+    signerNotBefore = if ($signer) { $signer.NotBefore.ToString('o') } else { $null }
     signerNotAfter = if ($signer) { $signer.NotAfter.ToString('o') } else { $null }
+    signatureType = [string]$sig.SignatureType
+    signerCertificateSource = $signerCertificateSource
     timestamped = [bool]($sig.TimeStamperCertificate)
     codeSigningEku = $codeSigningEku
     signerCurrentlyValid = $signerCurrentlyValid
@@ -139,18 +164,13 @@ foreach ($path in @($packages + $peFiles)) {
   }
 }
 
-$total = @($entries).Count
-$valid = @($entries | Where-Object { $_.status -eq 'Valid' -and $_.signToolVerified -and $_.timestamped -and $_.codeSigningEku -and ($_.signerCurrentlyValid -or $_.timestamped) }).Count
-$notSigned = @($entries | Where-Object { $_.status -eq 'NotSigned' }).Count
-$invalid = @($entries | Where-Object { $_.exists -and $_.status -ne 'Valid' -and $_.status -ne 'NotSigned' }).Count
-$missing = @($entries | Where-Object { -not $_.exists }).Count
-$timestampedCount = @($entries | Where-Object { $_.timestamped }).Count
-$allTimestamped = ($total -gt 0 -and $timestampedCount -eq $total)
-$codeSigningEkuCount = @($entries | Where-Object { $_.codeSigningEku }).Count
-$allCodeSigningEku = ($total -gt 0 -and $codeSigningEkuCount -eq $total)
-$signerValidAtTimestampCount = @($entries | Where-Object { $_.signerValidAtTimestamp }).Count
-$allSignersValidAtTimestamp = ($total -gt 0 -and $signerValidAtTimestampCount -eq $total)
-$verified = ($total -gt 0 -and $valid -eq $total)
+$summary = Get-AuthenticodeReportSummary -Entries $entries
+$total = $summary.total
+$valid = $summary.valid
+$notSigned = $summary.notSigned
+$invalid = $summary.invalid
+$missing = $summary.missing
+$verified = $summary.allValid
 
 $report = [ordered]@{
   schema = 'gytech-patientsim-authenticode-report.v1'
@@ -159,20 +179,8 @@ $report = [ordered]@{
   architecture = 'x64'
   signtool = $signTool
   packagesChecked = @($entries | Where-Object { $_.kind -eq 'installer' } | ForEach-Object { $_.path })
-  summary = [ordered]@{
-    total = $total
-    valid = $valid
-    notSigned = $notSigned
-    invalid = $invalid
-    missing = $missing
-    timestamped = $timestampedCount
-    allTimestamped = $allTimestamped
-    codeSigningEku = $codeSigningEkuCount
-    allCodeSigningEku = $allCodeSigningEku
-    allValid = $verified
-    packageSigningStatus = if ($verified -and $allTimestamped) { 'signed-verified' } else { 'unsigned-or-invalid-or-untimestamped' }
-  }
-  verificationPolicy = 'Each installer package and packaged PE must have Status=Valid (trusted chain and validity/timestamp policy evaluated by Windows Authenticode), SignTool /pa /all /v exit 0, a verified timestamp, and a code-signing EKU (1.3.6.1.5.5.7.3.3). signerCurrentlyValid reports whether the signer certificate is currently within its validity window; a timestamped signature remains valid after certificate expiry under Authenticode rules. Electron-builder is configured to request SHA-256 and an RFC 3161 timestamp (http://timestamp.digicert.com) when signing.'
+  summary = $summary
+  verificationPolicy = 'ALL required conditions are mandatory for every installer and packaged PE (and no required file may be missing): exists=true; Status=Valid (trusted chain); SignTool /pa /all /v exit 0/signToolVerified; non-empty 64-hex SHA-256 evidence; verified timestamp (timestamped); code-signing EKU 1.3.6.1.5.5.7.3.3; signerValidAtTimestamp=true (embedded signer certificate NotBefore <= verified timestamp <= NotAfter). timestamped=true never substitutes for signerValidAtTimestamp=true. allValid fails if any entry or condition fails. Electron-builder is configured to request SHA-256 and an RFC 3161 timestamp (http://timestamp.digicert.com) when signing.'
   entries = $entries
 }
 $outFull = if ([System.IO.Path]::IsPathRooted($ReportPath)) { $ReportPath } else { Join-Path $root $ReportPath }

@@ -1,5 +1,17 @@
 # Partner Center Handoff — GYTech PatientSim Pro v1.0.2 (Windows x64, MSI/EXE)
 
+> **MSIX migration update — this MSI/EXE Store handoff is superseded for the Store
+> submission path.** The Microsoft Store target is now an **MSIX/AppX** built with
+> the official Microsoft Store Developer CLI Electron integration; see
+> [`reports/remediation/MSIX_MIGRATION_REPORT.md`](../remediation/MSIX_MIGRATION_REPORT.md)
+> and [`MICROSOFT_STORE_READINESS.md`](../remediation/MICROSOFT_STORE_READINESS.md).
+> The production MSIX is **BLOCKED pending the actual Partner Center Product
+> Identity values**; none were supplied or invented. Do **not** submit the
+> MSI/EXE below to Microsoft Store. MSI/NSIS/Portable ZIP remain separate
+> GitHub-Releases/direct-distribution artifacts and still require their own
+> trusted Authenticode signing; Store MSIX signing does not sign them. The
+> MSI/EXE details below are retained for that separate direct-distribution path.
+
 **Status: BLOCKED — DO NOT SUBMIT YET.** Trusted Authenticode code signing is
 missing, and no v1.0.2 GitHub Release/tag exists. This document gives exact values
 for a manual Partner Center submission **after** the owner completes signing,

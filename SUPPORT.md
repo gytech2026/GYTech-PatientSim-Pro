@@ -49,10 +49,15 @@ still a publication placeholder (see [SECURITY.md](SECURITY.md)).
   markers; it does not claim real-world R-wave timing accuracy.
 - CPR quality is a calculated teaching value, not a physical measurement.
 - Browser/desktop localStorage is not a secure clinical record store.
-- Published v1.0.1 Windows packages are unsigned; the v1.0.2 Microsoft Store
-  release candidate is prepared but cannot be submitted until trusted
-  Authenticode signing is applied. macOS packages are unsigned and not notarised;
-  Linux/macOS packages were not built on the Windows host.
+- Published v1.0.1 Windows packages are unsigned. v1.0.2 Microsoft Store target is
+  an MSIX/AppX built through the official Microsoft Store Developer CLI
+  Electron integration; the production package is **blocked pending the owner's
+  actual Partner Center Product Identity values** and has not been built,
+  certified, submitted or published. Microsoft Store handles Store distribution
+  signing. Separately, GitHub-distributed v1.0.2 MSI/EXE/ZIP remain unsigned
+  and blocked until trusted Authenticode signing is completed; Store signing is
+  never accepted as proof that MSI/EXE is signed. macOS packages are unsigned
+  and not notarised; Linux/macOS packages were not built on the Windows host.
 - The update channel targets the official `gytech2026/GYTech-PatientSim-Pro`
   repository; v1.0.1 is the latest published stable release and no format
   auto-installs updates. v1.0.2 is prepared and unpublished.

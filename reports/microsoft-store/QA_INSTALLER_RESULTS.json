@@ -1,6 +1,6 @@
 ﻿{
     "schema":  "gytech-patientsim-installer-qa.v1",
-    "generatedAt":  "2026-12-20T12:45:08.9649205Z",
+    "generatedAt":  "2026-12-20T13:29:24.5401425Z",
     "machine":  {
                     "os":  "Microsoft Windows 11 Home Single Language",
                     "osVersion":  "10.0.26300",
@@ -28,7 +28,7 @@
                     {
                         "name":  "User-data marker seeded before installation",
                         "pass":  true,
-                        "details":  "marker=%APPDATA%\\GYTech PatientSim Pro\\microsoft-store-qa-marker.txt"
+                        "details":  "marker=%APPDATA%\\GYTech PatientSim Pro\\microsoft-store-qa-marker.2c524bada2014abd92af91a98edeb5cb.txt"
                     },
                     {
                         "name":  "Fresh MSI silent install (/qn) exits 0",

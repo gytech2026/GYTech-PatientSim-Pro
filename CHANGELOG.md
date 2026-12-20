@@ -35,6 +35,13 @@ applied. `v1.0.1` remains the latest published stable release.
 - Microsoft Store MSI/EXE submission preparation: staging, build manifest,
   SHA-256 checksums, Authenticode verification script, Windows installer QA
   script, and a manual, signing-gated Store release workflow.
+- Microsoft Store **MSIX migration** through the official Microsoft Store
+  Developer CLI (`msstore init` / `msstore package`) Electron integration:
+  manual `microsoft-store-msix.yml`, fail-closed owner identity gate, project/
+  package verification (identity, version `1.0.2.0`, x64, executable, assets,
+  `runFullTrust`, unsigned Store-only artifact, SHA-256), WACK runner, and
+  staging/checksum manifest. No production MSIX built yet — actual Partner
+  Center identity is not supplied; no Store submission/publish action exists.
 - Store handoff, security audit, compatibility, QA, signing and release
   checklist reports under `reports/microsoft-store/`.
 - v1.0.2 release notes with Windows x64 platform, install, checksum, privacy,
@@ -54,6 +61,15 @@ applied. `v1.0.1` remains the latest published stable release.
 
 - Desktop IPC handlers now reject requests from frames other than the
   `app://gytech/` application frame (defense in depth).
+- Authenticode policy now requires **signerValidAtTimestamp=true** (embedded
+  signer certificate validity window at the SignTool-verified timestamp);
+  timestamped=true can no longer substitute for it. SHA-256/EKU/SignTool/trust/
+  missing-file conditions are all mandatory; MSI/Setup evidence must exactly
+  match the built SHA-256. Regression fixtures cover every failure condition.
+- Windows installer QA now uses a unique exclusively-created marker file per run
+  with exception-safe cleanup; pre-existing user files and any legacy marker are
+  preserved, collisions fail without overwrite, and the user-data directory is
+  never deleted.
 
 ### Security
 

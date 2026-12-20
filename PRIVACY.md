@@ -105,6 +105,15 @@ Update**, **View Release Notes** or **RELEASES** does the application open the
 official `https://github.com/gytech2026/GYTech-PatientSim-Pro/releases` page in
 the system browser; the user chooses whether to download and install manually.
 
+Packaging or distribution channel (GitHub MSI/EXE/ZIP or Microsoft Store
+MSIX/AppX) does not change the application's own network behavior described
+above; this application does not include Store SDK telemetry or a Store purchase
+component. Microsoft Store/Partner Center are Microsoft services: account,
+listing, Store installation/update and any Store-side analytics are governed by
+Microsoft's terms and privacy statement, not by this repository. The owner must
+not upload real patient data in Store listing assets, certification notes or
+support communications.
+
 The browser's Web Speech API is a platform feature. Depending on the browser,
 operating system, installed voices, and platform policy, speech synthesis may
 use local or online processing outside GYTech's control. No GYTech service

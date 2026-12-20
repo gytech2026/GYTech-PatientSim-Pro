@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { evaluateSigningEvidence } from './lib/signing-evidence.mjs';
 
 const ROOT = process.cwd();
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -56,18 +57,10 @@ if (fs.existsSync(signatureReportPath)) {
     process.exit(1);
   }
 }
-const signatureValid = Boolean(
-  signature
-  && signature.version === version
-  && signature.summary?.total > 0
-  && signature.summary?.valid === signature.summary?.total
-  && signature.summary?.allValid === true
-  && signature.summary?.allTimestamped === true
-  && Array.isArray(signature.entries)
-);
-const signedVerified = signatureValid;
-if (requireSigned && !signedVerified) {
+const preliminaryEvidence = evaluateSigningEvidence({ signature, version, artifacts: null });
+if (requireSigned && !preliminaryEvidence.valid) {
   console.error('Refusing to stage: Authenticode verification is not valid for every package/PE file.');
+  for (const error of preliminaryEvidence.errors) console.error(`  - ${error}`);
   console.error('Provide a CA-trusted code-signing certificate (CSC_LINK/CSC_KEY_PASSWORD) and rerun.');
   process.exit(1);
 }
@@ -96,18 +89,16 @@ for (const spec of artifactNames) {
   });
 }
 
-// The signature report must describe THIS exact build: every installer artifact
-// must have a matching report entry with the same SHA-256, Valid status,
-// successful SignTool verification and a verified timestamp.
-if (requireSigned) {
-  for (const artifact of artifacts.filter((a) => a.type === 'msi' || a.type === 'nsis')) {
-    const entry = signature.entries.find((e) => e.path === `release/${artifact.name}`);
-    if (!entry || entry.sha256 !== artifact.sha256 || entry.status !== 'Valid'
-      || entry.signToolVerified !== true || entry.timestamped !== true) {
-      console.error(`Signature evidence does not match built artifact: ${artifact.name}`);
-      process.exit(1);
-    }
-  }
+// The signature report must describe THIS exact build: every MSI/Setup artifact
+// needs a matching entry with the exact SHA-256 and every mandatory condition
+// (Valid, SignTool exit 0, SHA-256, timestamp, code-signing EKU, signer valid at
+// the verified timestamp).
+const evidence = evaluateSigningEvidence({ signature, version, artifacts });
+const signedVerified = evidence.valid;
+if (requireSigned && !signedVerified) {
+  console.error('Refusing to stage: signature evidence does not match the built MSI/Setup artifacts or fails a mandatory condition.');
+  for (const error of evidence.errors) console.error(`  - ${error}`);
+  process.exit(1);
 }
 
 // Copy human-facing release documents and reports into the staging folder.

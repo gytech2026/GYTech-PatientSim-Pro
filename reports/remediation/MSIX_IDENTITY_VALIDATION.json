@@ -1,0 +1,22 @@
+{
+  "schema": "gytech-msix-identity-validation.v1",
+  "generatedAt": "2026-12-20T13:22:43.475Z",
+  "expectedPublisherDisplayName": "GYTech | Digital Services Solutions",
+  "providedFields": {
+    "identityName": "missing",
+    "publisher": "missing",
+    "displayName": "missing",
+    "productId": "missing",
+    "publisherDisplayName": "missing"
+  },
+  "identity": null,
+  "valid": false,
+  "errors": [
+    "MSSTORE_PACKAGE_IDENTITY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
+    "MSSTORE_PACKAGE_IDENTITY_PUBLISHER is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
+    "MSSTORE_PACKAGE_DISPLAY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
+    "MSSTORE_PRODUCT_ID is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
+    "MSSTORE_PUBLISHER_DISPLAY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
+  ],
+  "note": "Only validated owner-provided Partner Center identity values are written here. Missing identity fails closed; no values are fabricated."
+}

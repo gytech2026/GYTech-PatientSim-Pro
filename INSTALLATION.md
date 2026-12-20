@@ -23,10 +23,16 @@ Public Windows downloads are published on GitHub Releases:
 <https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1>. Verify
 downloaded files against the SHA-256 digests shown on that release page.
 
-**v1.0.2 status:** the Microsoft Store submission MSI, Setup EXE and Portable ZIP
-are built and QA-tested locally under `dist/microsoft-store/v1.0.2/`. They are
-**not published** and **not Microsoft Store-submittable** until trusted Authenticode
-code signing is applied. v1.0.1 remains the latest published release.
+**v1.0.2 status:** the Microsoft Store target is an MSIX/AppX package built via
+the official Microsoft Store Developer CLI Electron integration; the actual
+Partner Center identity is not yet supplied, so no production MSIX exists and
+the manual MSIX workflow fails closed until the owner provides it. Microsoft
+Store handles Store distribution signing after owner submission. Separately, the
+v1.0.2 MSI, Setup EXE and Portable ZIP are GitHub/direct-distribution artifacts
+(not the Store package), built and QA-tested locally under
+`dist/microsoft-store/v1.0.2/`; they are unsigned and **not published** until
+trusted Authenticode signing is applied. v1.0.1 remains the latest published
+release.
 
 ---
 
@@ -43,11 +49,21 @@ code signing is applied. v1.0.1 remains the latest published release.
 
 ## 3. Windows desktop installation
 
-### v1.0.2 Microsoft Store package (prepared, unpublished, unsigned)
+### v1.0.2 Microsoft Store package (MSIX path — production build blocked pending owner identity)
 
-Primary Store package: `GYTech-PatientSim-Pro-x64-v1.0.2.msi` (per-user MSI, x64;
-ProductVersion `1.0.2.0`, en-US, Manufacturer `GYTech`). The assisted installer is
-`GYTech-PatientSim-Pro-Setup-v1.0.2.exe`.
+The Store target is an x64 MSIX/AppX from `msstore package` with manifest version
+`1.0.2.0`, the real Electron application, `runFullTrust`, and unsigned
+Store-only packaging (Microsoft Store signs it after owner submission). It must
+use the actual Partner Center Package Identity Name, Package Identity Publisher,
+reserved display name and Product ID; these have not been supplied. See
+[reports/remediation/MSIX_MIGRATION_REPORT.md](reports/remediation/MSIX_MIGRATION_REPORT.md).
+
+### v1.0.2 GitHub Releases artifacts (separate from Store; prepared, unpublished, unsigned)
+
+Primary GitHub/direct-distribution package: `GYTech-PatientSim-Pro-x64-v1.0.2.msi`
+(per-user MSI, x64; ProductVersion `1.0.2.0`, en-US, Manufacturer `GYTech`). The
+assisted installer is `GYTech-PatientSim-Pro-Setup-v1.0.2.exe`. These require
+trusted Authenticode signing and are not the Microsoft Store submission package.
 
 Silent MSI install (standard Windows Installer parameters):
 

@@ -148,16 +148,21 @@ async function main() {
   await evaluate(`(async () => {
     const { physiology } = await import('/js/physiology.js');
     physiology.startScenario('ventricular-fibrillation');
-    await new Promise((r) => setTimeout(r, 1300));
+    for (let i = 0; i < 20; i += 1) physiology.update(0.1);
     return true;
   })()`);
-  const critical = await evaluate(`(() => ({
-    bannerVisible: !document.getElementById('alarmBanner').classList.contains('is-hidden'),
-    title: document.getElementById('alarmBannerTitle').textContent,
-    hr: document.getElementById('vitalHR').textContent,
-    rhythmChip: document.getElementById('monitorRhythmChip').textContent,
-    topAlarm: document.getElementById('topAlarmText').textContent,
-  }))()`);
+  let critical;
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    critical = await evaluate(`(() => ({
+      bannerVisible: !document.getElementById('alarmBanner').classList.contains('is-hidden'),
+      title: document.getElementById('alarmBannerTitle').textContent,
+      hr: document.getElementById('vitalHR').textContent,
+      rhythmChip: document.getElementById('monitorRhythmChip').textContent,
+      topAlarm: document.getElementById('topAlarmText').textContent,
+    }))()`);
+    if (critical.bannerVisible && critical.title.includes('VENTRICULAR') && critical.hr === '---') break;
+    await wait(200);
+  }
   record('Critical VF alarm banner and no fabricated HR', critical.bannerVisible && critical.title.includes('VENTRICULAR') && critical.hr === '---', JSON.stringify(critical));
   await shot('1366x768-critical-vf');
 
