@@ -103,7 +103,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $pkg = Get-ChildItem -Path dist\microsoft-store-msix\v1.0.2 -Recurse -File -Include *.msix,*.appx | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          $pkg = Get-ChildItem -Path dist\microsoft-store-msix\v1.0.2 -Recurse -File | Where-Object { $_.Extension -ieq '.msix' -or $_.Extension -ieq '.appx' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           if (-not $pkg) { Write-Error 'No staged MSIX/AppX package found for WACK.'; exit 1 }
           powershell -NoProfile -ExecutionPolicy Bypass -File scripts/msix/run-wack.ps1 -PackagePath $pkg.FullName -ReportPath reports/remediation/WACK_REPORT.xml -OutJson reports/remediation/WACK_RESULT.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -113,7 +113,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           . (Join-Path $PWD 'scripts/lib/sha256.ps1')
-          $pkg = Get-ChildItem -Path dist\microsoft-store-msix\v1.0.2 -Recurse -File -Include *.msix,*.appx | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          $pkg = Get-ChildItem -Path dist\microsoft-store-msix\v1.0.2 -Recurse -File | Where-Object { $_.Extension -ieq '.msix' -or $_.Extension -ieq '.appx' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           $expected = (Get-Content -LiteralPath (Join-Path $pkg.DirectoryName 'SHA256SUMS.txt') -Raw).Trim().Split(' ')[0]
           $actual = Get-Sha256Hex -Path $pkg.FullName
           if ($actual -ne $expected) { Write-Error 'Final MSIX SHA-256 does not match staged SHA256SUMS.txt.'; exit 1 }

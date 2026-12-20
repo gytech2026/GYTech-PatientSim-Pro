@@ -79,7 +79,10 @@ try {
   foreach ($outDir in @('dist','release')) {
     $dir = Join-Path $root $outDir
     if (Test-Path -LiteralPath $dir) {
-      $candidates += @(Get-ChildItem -LiteralPath $dir -Recurse -File -Include '*.appx','*.msix' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $started.AddMinutes(-5) })
+    # Windows PowerShell 5.1 ignores -Include when combined with -LiteralPath,
+    # which can select unrelated build files (for example builder-debug.yml).
+    # Filter the extension explicitly after enumerating files.
+    $candidates += @(Get-ChildItem -LiteralPath $dir -Recurse -File -ErrorAction SilentlyContinue | Where-Object { ($_.Extension -ieq '.appx' -or $_.Extension -ieq '.msix') -and $_.LastWriteTime -ge $started.AddMinutes(-5) })
     }
   }
   $candidates = @($candidates | Sort-Object LastWriteTime -Descending)
