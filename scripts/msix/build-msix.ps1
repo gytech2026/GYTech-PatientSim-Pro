@@ -65,8 +65,10 @@ try {
   Write-Host 'Step 3/7: configure msstore Partner Center automation credentials (values not printed)'
   Invoke-MsStore @('reconfigure','--tenantId',$env:MSSTORE_TENANT_ID,'--sellerId',$env:MSSTORE_SELLER_ID,'--clientId',$env:MSSTORE_CLIENT_ID,'--clientSecret',$env:MSSTORE_CLIENT_SECRET)
 
-  Write-Host 'Step 4/7: msstore init against the owner Product ID (writes actual Partner Center identity to package.json)'
-  Invoke-MsStore @('init', $root, '--appId', $env:MSSTORE_PRODUCT_ID, '--publisherDisplayName', $env:MSSTORE_PUBLISHER_DISPLAY_NAME)
+  Write-Host 'DIAGNOSTIC BRANCH: stop before init/package; run sanitized read-only msstore diagnostics only.'
+  & powershell -NoProfile -ExecutionPolicy Bypass -File scripts/msix/diagnose-msstore-readonly.ps1
+  if ($LASTEXITCODE -ne 0) { throw "Read-only diagnostic script failed with exit code $LASTEXITCODE." }
+  throw 'Read-only diagnostics completed. Production init/package intentionally not run on diagnostic branch.'
 
   Write-Host 'Step 5/7: verify msstore-written package.json identity exactly matches owner variables'
   & node scripts/msix/validate-msstore-project.mjs
