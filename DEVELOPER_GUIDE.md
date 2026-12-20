@@ -1,6 +1,6 @@
 # Developer Guide — GYTech PatientSim Pro
 
-**Version:** 1.0.1 (current stable release)  
+**Version:** 1.0.2 (release preparation; latest published stable is 1.0.1)  
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > Educational simulation software only. See [DISCLAIMER.md](DISCLAIMER.md).
@@ -236,6 +236,18 @@ profile.
   HTTP server, not GitHub.
 - Build Windows packages with `npm run desktop:build:win`; output goes to
   `release/` and is intentionally git-ignored.
+- Microsoft Store preparation (v1.0.2): `npm run desktop:build:store` builds MSI,
+  NSIS Setup EXE and ZIP; `npm run store:verify-signatures` writes
+  `reports/microsoft-store/SIGNATURE-REPORT.json`; `npm run store:stage` stages
+  artifacts, SHA-256 checksums and `BUILD-MANIFEST.json` under
+  `dist/microsoft-store/v<version>/`. `scripts/windows-store-qa.ps1` runs real
+  silent MSI/NSIS install, upgrade and uninstall QA on Windows.
+- The manual `.github/workflows/microsoft-store-release.yml` requires repository
+  secrets `WINDOWS_CSC_LINK` and `WINDOWS_CSC_KEY_PASSWORD` (never commit
+  certificates or passwords). It signs through electron-builder, verifies every
+  installer/PE with SignTool, refuses unsigned staging, and only publishes an
+  existing version tag when `publish_release=true`. Without a trusted certificate
+  the release stays **blocked**; see `reports/microsoft-store/`.
 - Generate hashes with `npm run desktop:checksums`.
 - Launch a packaged build with
   `npm run desktop:smoke -- "release\win-unpacked\GYTech PatientSim Pro.exe"`.

@@ -26,6 +26,10 @@ const MIME = {
 app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('disable-software-rasterizer');
 app.commandLine.appendSwitch('background-throttling-disabled');
+app.commandLine.appendSwitch('disable-background-timer-throttling');
+app.commandLine.appendSwitch('disable-renderer-backgrounding');
+app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 let server;
 let win;
@@ -71,6 +75,9 @@ async function main() {
       sandbox: false,
     },
   });
+  win.setAlwaysOnTop(true);
+  win.show();
+  win.focus();
   win.webContents.on('console-message', (event, level, message, line, sourceId) => {
     consoleMessages.push({ level, message, line, sourceId });
   });
@@ -85,7 +92,12 @@ async function main() {
   });
 
   await win.loadURL(`http://127.0.0.1:${port}/index.html`);
-  await new Promise((resolve) => setTimeout(resolve, 2500));
+  for (let attempt = 0; attempt < 200; attempt += 1) {
+    const hr = await win.webContents.executeJavaScript("document.getElementById('vitalHR')?.textContent?.trim() || ''");
+    if (hr && hr !== '--') break;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  await new Promise((resolve) => setTimeout(resolve, 500));
 
   const diagnostics = await win.webContents.executeJavaScript(`(() => {
     const ids = ['topPatientName','vitalHR','vitalSpO2','vitalRR','defibWaveCanvas','waveECG','patientList','scenarioList','alarmLimitRows'];

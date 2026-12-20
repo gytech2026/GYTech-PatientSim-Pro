@@ -206,10 +206,10 @@ jobs:
             NOTES="docs/RELEASE_NOTES_${TAG}.md"
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" release-assets/* --clobber
-          else
-            gh release create "$TAG" release-assets/* \
-              --title "GYTech PatientSim Pro ${TAG}" \
-              --notes-file "$NOTES" \
-              --verify-tag
+            echo "Release $TAG already exists; refusing to overwrite published assets." >&2
+            exit 1
           fi
+          gh release create "$TAG" release-assets/* \
+            --title "GYTech PatientSim Pro ${TAG}" \
+            --notes-file "$NOTES" \
+            --verify-tag

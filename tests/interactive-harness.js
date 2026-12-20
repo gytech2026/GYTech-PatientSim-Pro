@@ -22,6 +22,10 @@ let win;
 
 app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('background-throttling-disabled');
+app.commandLine.appendSwitch('disable-background-timer-throttling');
+app.commandLine.appendSwitch('disable-renderer-backgrounding');
+app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 function startServer() {
   return new Promise((resolve) => {
@@ -52,6 +56,9 @@ async function main() {
     backgroundColor: '#080b0e',
     webPreferences: { backgroundThrottling: false, contextIsolation: true, nodeIntegration: false, sandbox: false },
   });
+  win.setAlwaysOnTop(true);
+  win.show();
+  win.focus();
   win.webContents.on('console-message', (event, level, message, line, sourceId) => {
     if (!message.includes('Electron Security Warning')) consoleMessages.push({ level, message, line, sourceId });
   });
@@ -59,7 +66,12 @@ async function main() {
   win.webContents.on('did-fail-load', (event, code, description, url) => pageErrors.push(`did-fail-load ${code} ${description} ${url}`));
 
   await win.loadURL(`http://127.0.0.1:${port}/index.html`);
-  await new Promise((resolve) => setTimeout(resolve, 1800));
+  for (let attempt = 0; attempt < 200; attempt += 1) {
+    const hr = await evaluate("document.getElementById('vitalHR')?.textContent?.trim() || ''");
+    if (hr && hr !== '--') break;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  await new Promise((resolve) => setTimeout(resolve, 300));
 
   const results = await evaluate(`(async () => {
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -78,6 +90,19 @@ async function main() {
     const tests = [];
     const record = (name, pass, details = '') => tests.push({ name, pass: Boolean(pass), details: String(details) });
     const assert = (condition, message) => { if (!condition) throw new Error(message); };
+    // Deterministic simulated time for checks that depend on physiology,
+    // defibrillator, waveform and alarm updates. On slow/software-rendered
+    // Electron 45 hosts requestAnimationFrame can run at ~1 fps, which makes
+    // fixed real-time waits insufficient. The real update functions are used.
+    const advance = (seconds) => {
+      const steps = Math.max(1, Math.round(seconds / 0.1));
+      for (let i = 0; i < steps; i += 1) {
+        phys.update(0.1);
+        defib.tick(0.1);
+        wave.generate(0.1);
+        alarms.evaluate(true);
+      }
+    };
     const click = (selector) => {
       const el = document.querySelector(selector);
       if (!el) throw new Error('Missing element ' + selector);
@@ -97,7 +122,7 @@ async function main() {
 
       // TEST 2 — HR changes alter ECG timing
       phys.setManualOverride('heartRate', 150);
-      await wait(2100);
+      advance(2.1);
       const beforePeriod = 60 / 75;
       const ecgEvents = wave.ecgSource.ventricularEvents.map((e) => e.r).slice(-8);
       const intervals = ecgEvents.slice(1).map((t, i) => t - ecgEvents[i]);
@@ -107,7 +132,7 @@ async function main() {
 
       // TEST 3 — Asystole flat ECG + critical alarm
       phys.startScenario('asystole');
-      await wait(900);
+      advance(4.0);
       const ecgTrace = wave.traces.get('ecg').buffer.slice(-300);
       const ecgRange = Math.max(...ecgTrace) - Math.min(...ecgTrace);
       const alarmTitles = alarms.activeAlarms.map((a) => a.title);
@@ -115,7 +140,7 @@ async function main() {
 
       // TEST 4 — VF chaotic waveform
       phys.startScenario('ventricular-fibrillation');
-      await wait(900);
+      advance(0.9);
       const vfTrace = wave.traces.get('ecg').buffer.slice(-500);
       const vfMean = vfTrace.reduce((a, b) => a + b, 0) / vfTrace.length;
       const vfStd = Math.sqrt(vfTrace.reduce((a, b) => a + (b - vfMean) ** 2, 0) / vfTrace.length);
@@ -131,7 +156,7 @@ async function main() {
 
       // TEST 6 — lead-off technical alarm
       phys.setLeadOff(true);
-      await wait(350);
+      advance(0.35);
       const leadAlarm = alarms.activeAlarms.some((a) => a.type === 'leadsOff');
       record('TEST 6 ECG lead-off technical alarm', leadAlarm, 'alarm=' + leadAlarm);
       phys.setLeadOff(false);
@@ -141,7 +166,7 @@ async function main() {
       defib.setMode('aed');
       defib.setPadsConnected(true);
       defib.startAEDAnalysis();
-      await wait(4800);
+      advance(4.8);
       const aedShockable = defib.getStatus().aed.recommendation;
       record('TEST 7 AED shockable analysis', aedShockable && aedShockable.shockAdvise === true, 'recommendation=' + JSON.stringify(aedShockable));
 
@@ -152,11 +177,11 @@ async function main() {
 
       // Charge + deliver AED shock, verify no automatic ROSC
       const chargeResult = defib.charge();
-      await wait(3700);
+      advance(3.7);
       const chargedState = defib.getStatus();
       defib.setAEDSafelyConfirmed(true);
       const shockResult = defib.deliverShock();
-      await wait(1600);
+      advance(1.6);
       record('AED full workflow with no automatic ROSC', shockResult.ok === true && store.sim.defib.shockCount === beforeShockCount + 1 && store.sim.pulse === false, 'charge=' + chargeResult.ok + ' charged=' + chargedState.charged + ' pulse=' + store.sim.pulse + ' rhythm=' + store.sim.rhythm);
 
       // TEST 8 — AED non-shockable
@@ -164,7 +189,7 @@ async function main() {
       defib.setMode('aed');
       defib.setPadsConnected(true);
       defib.startAEDAnalysis();
-      await wait(4700);
+      advance(4.7);
       const aedNonShock = defib.getStatus().aed.recommendation;
       record('TEST 8 AED non-shockable analysis', aedNonShock && aedNonShock.shockAdvise === false, 'recommendation=' + JSON.stringify(aedNonShock));
 
@@ -200,7 +225,7 @@ async function main() {
       // TEST 13 — CPR compression counter
       phys.startScenario('ventricular-fibrillation');
       phys.startCPR();
-      await wait(2200);
+      advance(2.2);
       const compressionCount = store.sim.cpr.compressions;
       record('TEST 13 CPR counter updates', compressionCount > 0, 'compressions=' + compressionCount + ' quality=' + store.sim.cpr.quality);
       phys.stopCPR();
@@ -219,10 +244,10 @@ async function main() {
 
       // TEST 15 — alarm silence retains active visual alarm
       phys.startScenario('asystole');
-      await wait(500);
+      advance(0.5);
       const alarmCountBeforeSilence = alarms.activeAlarms.length;
       alarms.silence(120);
-      await wait(300);
+      advance(0.3);
       const alarmCountAfterSilence = alarms.activeAlarms.length;
       record('TEST 15 Silence does not remove alarm condition', alarmCountBeforeSilence > 0 && alarmCountAfterSilence === alarmCountBeforeSilence && alarms.isSilenced() === true, 'before=' + alarmCountBeforeSilence + ' after=' + alarmCountAfterSilence);
       alarms.unsilence();
@@ -231,7 +256,7 @@ async function main() {
       defib.setMode('manual');
       defib.setPadsConnected(true);
       defib.charge();
-      await wait(3500);
+      advance(3.5);
       const chargedBeforeSwitch = store.sim.defib.machineState === 'CHARGED';
       const other = patients.all.find((p) => p.id !== store.state.activePatientId);
       patients.select(other.id);

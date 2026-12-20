@@ -19,9 +19,12 @@ a medical device and does not provide clinical or emergency support.
 | Update behavior | [docs/UPDATE_SYSTEM.md](docs/UPDATE_SYSTEM.md) |
 | Scenario / physiology questions | [docs/SIMULATION_GUIDE.md](docs/SIMULATION_GUIDE.md) and [docs/ECG_GUIDE.md](docs/ECG_GUIDE.md) |
 
-The repository URL is not yet confirmed. Before publication, replace
-`<YOUR_GITHUB_REPOSITORY_URL>` in documentation with the approved URL. Do not
-invent a GitHub organization, Discussions URL, or support email.
+The official repository is
+<https://github.com/gytech2026/GYTech-PatientSim-Pro>. Public issues are handled
+through <https://github.com/gytech2026/GYTech-PatientSim-Pro/issues> using the
+repository templates. No verified support email, telephone number, or postal
+address has been supplied; none is invented here. A private security contact is
+still a publication placeholder (see [SECURITY.md](SECURITY.md)).
 
 ## Before opening an issue
 
@@ -46,11 +49,13 @@ invent a GitHub organization, Discussions URL, or support email.
   markers; it does not claim real-world R-wave timing accuracy.
 - CPR quality is a calculated teaching value, not a physical measurement.
 - Browser/desktop localStorage is not a secure clinical record store.
-- Windows desktop packages are unsigned; macOS packages are unsigned and not
-  notarised. Linux/macOS packages were not built on the Windows host.
+- Published v1.0.1 Windows packages are unsigned; the v1.0.2 Microsoft Store
+  release candidate is prepared but cannot be submitted until trusted
+  Authenticode signing is applied. macOS packages are unsigned and not notarised;
+  Linux/macOS packages were not built on the Windows host.
 - The update channel targets the official `gytech2026/GYTech-PatientSim-Pro`
-  repository, but no stable release has been published yet and no format
-  auto-installs updates.
+  repository; v1.0.1 is the latest published stable release and no format
+  auto-installs updates. v1.0.2 is prepared and unpublished.
 - No response-time guarantee has been approved.
 
 ## No emergency use
