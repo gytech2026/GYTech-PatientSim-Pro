@@ -56,7 +56,16 @@ if (fs.existsSync(signatureReportPath)) {
     process.exit(1);
   }
 }
-const signedVerified = Boolean(signature?.summary?.allValid);
+const signatureValid = Boolean(
+  signature
+  && signature.version === version
+  && signature.summary?.total > 0
+  && signature.summary?.valid === signature.summary?.total
+  && signature.summary?.allValid === true
+  && signature.summary?.allTimestamped === true
+  && Array.isArray(signature.entries)
+);
+const signedVerified = signatureValid;
 if (requireSigned && !signedVerified) {
   console.error('Refusing to stage: Authenticode verification is not valid for every package/PE file.');
   console.error('Provide a CA-trusted code-signing certificate (CSC_LINK/CSC_KEY_PASSWORD) and rerun.');
@@ -85,6 +94,20 @@ for (const spec of artifactNames) {
     bytes: stat.size,
     sha256: await sha256File(target),
   });
+}
+
+// The signature report must describe THIS exact build: every installer artifact
+// must have a matching report entry with the same SHA-256, Valid status,
+// successful SignTool verification and a verified timestamp.
+if (requireSigned) {
+  for (const artifact of artifacts.filter((a) => a.type === 'msi' || a.type === 'nsis')) {
+    const entry = signature.entries.find((e) => e.path === `release/${artifact.name}`);
+    if (!entry || entry.sha256 !== artifact.sha256 || entry.status !== 'Valid'
+      || entry.signToolVerified !== true || entry.timestamped !== true) {
+      console.error(`Signature evidence does not match built artifact: ${artifact.name}`);
+      process.exit(1);
+    }
+  }
 }
 
 // Copy human-facing release documents and reports into the staging folder.

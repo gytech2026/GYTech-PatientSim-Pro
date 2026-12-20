@@ -20,6 +20,7 @@
     "desktop:build:mac": "electron-builder --mac dmg --x64 --arm64 --publish never",
     "desktop:checksums": "node scripts/generate-checksums.mjs",
     "desktop:build:store": "electron-builder --win msi nsis zip --x64 --publish never && node scripts/finalize-desktop-release.mjs",
+    "desktop:build:store:signed": "electron-builder --win msi nsis zip --x64 --publish never -c.forceCodeSigning=true && node scripts/finalize-desktop-release.mjs",
     "store:verify-signatures": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-signatures.ps1",
     "store:stage": "node scripts/stage-microsoft-store.mjs",
     "desktop:smoke": "node scripts/desktop-smoke.mjs",

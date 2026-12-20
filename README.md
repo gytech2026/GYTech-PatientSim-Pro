@@ -670,12 +670,16 @@ The MSI is per-user (`ALLUSERS=2`, `MSIINSTALLPERUSER=1`) and leaves user data i
 The desktop app implements **Notify Then Download** only:
 
 - It checks the official stable GitHub Release channel configured in
-  `desktop/update-config.json` (`gytech2026/GYTech-PatientSim-Pro`).
+  `desktop/update-config.json` (`gytech2026/GYTech-PatientSim-Pro`). Automatic
+  checks are enabled by default: one check after a short startup delay, then
+  every six hours while the app runs; **Notify me about stable updates** disables
+  the automatic schedule, while manual **CHECK NOW** remains available.
 - It shows installed and latest versions, a release summary, and buttons for
   **Download Update**, **View Release Notes**, **Remind Me Later**, and
   **Dismiss**. The Settings panel also provides **RELEASES** to open the official
   Releases page directly.
-- Download opens the official GitHub Release page in the system browser.
+- Download opens the official GitHub Release page in the system browser; no
+  update is downloaded, executed, or installed automatically.
 - It never downloads, executes, or installs an update silently.
 - Network failure does not prevent the simulator from launching.
 
@@ -901,6 +905,13 @@ Full roadmap: [ROADMAP.md](ROADMAP.md).
   The Store requires the installer and all PE files to be signed by a CA in the
   Microsoft Trusted Root Program. Windows SmartScreen may warn; macOS
   signing/notarisation is not configured.
+- **Older Electron runtime.** The desktop shell pins Electron 34.1.1
+  (Chromium 132), which is end-of-life since 2025-06-23 and has published
+  advisories. A controlled upgrade to a supported Electron line is recommended
+  and tracked in
+  [reports/microsoft-store/DEPENDENCY_SECURITY_REVIEW.md](reports/microsoft-store/DEPENDENCY_SECURITY_REVIEW.md);
+  the app's CSP, sandbox, permission denial and local-only content reduce
+  exposure but do not make the runtime supported.
 - **Live update channel configured; in-app flow not exercised end-to-end.** The
   official repository is `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the
   latest published stable release. No format auto-installs; updates are manual.

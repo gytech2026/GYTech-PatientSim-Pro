@@ -22,11 +22,11 @@ release publication and the manual actions at the end.
 | Package type (primary) | **MSI** (`GYTech-PatientSim-Pro-x64-v1.0.2.msi`) |
 | Package type (secondary, optional) | **EXE** NSIS Setup (`GYTech-PatientSim-Pro-Setup-v1.0.2.exe`) — x86 bootstrapper installing x64 app; not preferred for Store |
 | MSI size | 93,249,536 bytes |
-| Setup EXE size | 88,338,555 bytes |
+| Setup EXE size | 88,338,554 bytes |
 | Portable ZIP (not a Store package) | 112,537,082 bytes — do not submit as Store package |
-| MSI SHA-256 | `11e34e4571bc4d934fa44f2e5692579240df4d46e5aa0b9c21fc500a80f14d18` |
-| Setup EXE SHA-256 | `782072e6487a32319c3bb0e877200a9b9daa8a423f8b5413363485044935c04a` |
-| Portable ZIP SHA-256 | `b386313bcdf13ddda246f2f420c86a4fcb8ffdde06d0a551ca4af02f407f9d12` |
+| MSI SHA-256 | `cbfb019c839a5710aae9ed1793d12bb4741110eeb945b91c874b6240e48855d3` |
+| Setup EXE SHA-256 | `b655a4f765d1134a8c7f1628f082651f1134b3e1ed8c42dcec59e6f5896d442f` |
+| Portable ZIP SHA-256 | `58b0a7c8d8c6467e01b2d0859d154d763010529a8e9d9b0d4df2f5070e8c996c` |
 | MSI ProductCode | `{3FF4BD56-E425-4EC4-B045-21E26B3C43E9}` |
 | MSI UpgradeCode | `{04227E65-D441-46F3-98D8-6F48B3E94590}` |
 | Installer parameters (verified silent) | MSI invocation: `msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.2.msi" /qn /norestart` → Partner Center installer parameters field: **`/qn /norestart`** (standard Windows Installer silent switches). NSIS: `/S`. Uninstall: `msiexec /x "<msi>" /qn /norestart`. |
@@ -55,7 +55,7 @@ Artifacts are staged locally at `dist/microsoft-store/v1.0.2/` (git-ignored) wit
 | Short Store description suggestion | Educational patient-monitor and defibrillator simulator for training. Not a medical device; simulation only. |
 | Supported Windows versions (test evidence) | **Windows 11 x64 only** (Windows 11 Home, 10.0.26300 x64). Windows 10 was **not verified**; do not claim Windows 10. |
 | Actual system requirements | Windows 11 x64 (tested); x64 desktop display (1920×1080 or 1600×900 recommended; smaller supported); no Node.js required by end users (Electron bundled); no camera/microphone/geolocation/USB required; no admin elevation for per-user MSI install. No hardware requirements invented. |
-| Privacy policy URL | <https://github.com/gytech2026/GYTech-PatientSim-Pro/blob/main/PRIVACY.md> (public repo policy; update with verified contact) |
+| Privacy policy URL | **Pre-merge URL (actually published on the release branch):** <https://github.com/gytech2026/GYTech-PatientSim-Pro/blob/release/microsoft-store-v1.0.2/PRIVACY.md> — v1.0.2 policy. **Canonical post-merge URL:** <https://github.com/gytech2026/GYTech-PatientSim-Pro/blob/main/PRIVACY.md>. **Do not enter the main URL until the release branch is merged:** as of this remediation `main` still shows the older v1.0.1 policy stating the update channel is not configured. The canonical main URL is the intended stable Store URL after merge. |
 | Support website / help | <https://github.com/gytech2026/GYTech-PatientSim-Pro> and issues <https://github.com/gytech2026/GYTech-PatientSim-Pro/issues>; user docs `docs/USER_GUIDE.md`, `INSTALLATION.md`, `docs/TROUBLESHOOTING.md` |
 | Support contact availability | **No verified support email/phone/postal address supplied; do not invent.** Public GitHub Issues is available. Partner Center contact fields must be completed by owner with verified details. Security contact placeholder: `[GYTECH_SECURITY_CONTACT]` in `SECURITY.md`. Privacy contact placeholder: `[GYTECH_PRIVACY_CONTACT]`. |
 | License | Apache License 2.0 (`Apache-2.0`); Store listing "Applicable license terms" owner must enter actual terms (may reference Apache-2.0; do not invent extra terms). |
@@ -92,7 +92,9 @@ Artifacts are staged locally at `dist/microsoft-store/v1.0.2/` (git-ignored) wit
    Packages page enter the actual published v1.0.2 MSI HTTPS URL, architecture
    x64, installer parameters `/qn /norestart`, language English (United States),
    app type MSI; complete Availability, Properties (category, support info,
-   privacy policy URL, system requirements, declarations), Age ratings, Store
+   privacy policy URL (only after the release branch is merged to `main` and the
+   canonical main URL actually serves this v1.0.2 policy; until then the branch URL
+   is the published v1.0.2 policy), system requirements, declarations), Age ratings, Store
    listing (description, screenshots — at least 1; 1:1 box art; license terms).
    Supply verified support/privacy contact details. Do not mark accessibility
    tested; do not claim Windows 10 compatibility. This task did not access Partner

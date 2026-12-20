@@ -55,7 +55,8 @@ Outputs: `tests/load-report.json` (clean), `tests/interactive-report.json`,
 
 ## 3. Windows installer QA (actual machine, real msiexec/NSIS)
 
-Script: `scripts/windows-store-qa.ps1` (run with Windows PowerShell). Raw results:
+Script: `scripts/windows-store-qa.ps1` (run with Windows PowerShell; executed again
+after the remediated-lockfile rebuild — 72/72 PASS on the final artifacts). Raw results:
 `reports/microsoft-store/QA_INSTALLER_RESULTS.json`; install logs are under
 `reports/microsoft-store/installer-logs/`. Summary: **passed=72, failed=0,
 total=72, exit 0**.
@@ -139,7 +140,7 @@ non-zero for this unsigned build; the manual GitHub workflow uses those gates.
   WixPerUserFolder; Start Menu + Desktop shortcuts; ARPNOMODIFY=1; ARPPRODUCTICON
   present.
 - Installed size and file counts are recorded in the installer logs and build
-  manifest; installer sizes: MSI 93,249,536 bytes; Setup EXE 88,338,555 bytes;
+  manifest; installer sizes: MSI 93,249,536 bytes; Setup EXE 88,338,554 bytes;
   Portable ZIP 112,537,082 bytes.
 
 ---

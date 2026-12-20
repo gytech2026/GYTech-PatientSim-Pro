@@ -74,6 +74,7 @@ foreach ($path in @($packages + $peFiles)) {
   }
   $sig = Get-AuthenticodeSignature -LiteralPath $path
   $signer = $sig.SignerCertificate
+  $sha256 = (Get-FileHash -LiteralPath $fullPath -Algorithm SHA256).Hash.ToLowerInvariant()
   $signToolExit = $null
   $signToolTail = ''
   if ($signTool) {
@@ -89,6 +90,7 @@ foreach ($path in @($packages + $peFiles)) {
     path = $displayPath
     kind = if ($isPackagedPe) { 'pe' } else { 'installer' }
     exists = $true
+    sha256 = $sha256
     status = [string]$sig.Status
     statusMessage = [string]$sig.StatusMessage
     signerSubject = if ($signer) { [string]$signer.Subject } else { $null }
@@ -102,10 +104,12 @@ foreach ($path in @($packages + $peFiles)) {
 }
 
 $total = @($entries).Count
-$valid = @($entries | Where-Object { $_.status -eq 'Valid' -and $_.signToolVerified }).Count
+$valid = @($entries | Where-Object { $_.status -eq 'Valid' -and $_.signToolVerified -and $_.timestamped }).Count
 $notSigned = @($entries | Where-Object { $_.status -eq 'NotSigned' }).Count
 $invalid = @($entries | Where-Object { $_.exists -and $_.status -ne 'Valid' -and $_.status -ne 'NotSigned' }).Count
 $missing = @($entries | Where-Object { -not $_.exists }).Count
+$timestampedCount = @($entries | Where-Object { $_.timestamped }).Count
+$allTimestamped = ($total -gt 0 -and $timestampedCount -eq $total)
 $verified = ($total -gt 0 -and $valid -eq $total)
 
 $report = [ordered]@{
@@ -121,9 +125,12 @@ $report = [ordered]@{
     notSigned = $notSigned
     invalid = $invalid
     missing = $missing
+    timestamped = $timestampedCount
+    allTimestamped = $allTimestamped
     allValid = $verified
-    packageSigningStatus = if ($verified) { 'signed-verified' } else { 'unsigned-or-invalid' }
+    packageSigningStatus = if ($verified -and $allTimestamped) { 'signed-verified' } else { 'unsigned-or-invalid-or-untimestamped' }
   }
+  verificationPolicy = 'Each installer package and packaged PE must have Status=Valid, SignTool /pa /all /v exit 0, a trusted chain, and a verified timestamp. Electron-builder is configured to request SHA-256 and an RFC 3161 timestamp (http://timestamp.digicert.com) when signing.'
   entries = $entries
 }
 $outFull = if ([System.IO.Path]::IsPathRooted($ReportPath)) { $ReportPath } else { Join-Path $root $ReportPath }

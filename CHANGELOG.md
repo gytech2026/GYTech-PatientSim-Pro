@@ -59,6 +59,21 @@ applied. `v1.0.1` remains the latest published stable release.
 
 - No Microsoft Store certification, approval, or trusted signing is claimed.
   Microsoft Store submission remains **blocked pending trusted code signing**.
+- Dependency security review: `npm audit` critical findings reduced from 1 to 0
+  by a non-breaking lockfile-only update (`cross-spawn` 7.0.6 → 7.1.2, `tar`
+  7.5.22 → 7.5.24). Remaining Electron 34.1.1 high advisories (EOL 2025-06-23)
+  and dev/transitive findings are documented in
+  `reports/microsoft-store/DEPENDENCY_SECURITY_REVIEW.md`; a controlled Electron
+  upgrade to a supported line is recommended but was not forced.
+- Signing gate hardened: verification now requires a verified timestamp and
+  records SHA-256 per file; staging requires matching version/hash/Valid/SignTool/
+  timestamp evidence for MSI/Setup EXE; CI uses `forceCodeSigning=true`; legacy
+  release workflow no longer supports overwriting existing releases (`--clobber`
+  removed).
+- Privacy policy clarified (default-on six-hour GitHub Releases check, manual
+  Check Now, disable option, exact data sent/not sent, GitHub independent logging,
+  notify-then-download only); policy publication on `main` remains an owner merge
+  action, not marked complete.
 
 ---
 

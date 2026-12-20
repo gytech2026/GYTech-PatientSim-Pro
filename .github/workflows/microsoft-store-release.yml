@@ -69,7 +69,7 @@ jobs:
         env:
           CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
-        run: npm run desktop:build:store
+        run: npm run desktop:build:store:signed
 
       - name: Verify Authenticode signatures on installers and every packaged PE file
         shell: pwsh

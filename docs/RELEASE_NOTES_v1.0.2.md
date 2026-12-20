@@ -34,9 +34,9 @@ signed with a certificate chaining to a CA in the Microsoft Trusted Root Program
 
 | Package | File | Bytes | SHA-256 |
 |---|---|---|---|
-| MSI (preferred Store package) | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` | 93,249,536 | `11e34e4571bc4d934fa44f2e5692579240df4d46e5aa0b9c21fc500a80f14d18` |
-| Assisted Setup EXE (secondary) | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` | 88,338,555 | `782072e6487a32319c3bb0e877200a9b9daa8a423f8b5413363485044935c04a` |
-| Portable ZIP (not a Store package) | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` | 112,537,082 | `b386313bcdf13ddda246f2f420c86a4fcb8ffdde06d0a551ca4af02f407f9d12` |
+| MSI (preferred Store package) | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` | 93,249,536 | `cbfb019c839a5710aae9ed1793d12bb4741110eeb945b91c874b6240e48855d3` |
+| Assisted Setup EXE (secondary) | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` | 88,338,554 | `b655a4f765d1134a8c7f1628f082651f1134b3e1ed8c42dcec59e6f5896d442f` |
+| Portable ZIP (not a Store package) | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` | 112,537,082 | `58b0a7c8d8c6467e01b2d0859d154d763010529a8e9d9b0d4df2f5070e8c996c` |
 
 Staged files live in `dist/microsoft-store/v1.0.2/` (git-ignored build output)
 with `SHA256SUMS.txt`, `BUILD-MANIFEST.json`, `SIGNATURE-REPORT.md`, `QA_REPORT.md`,
@@ -103,6 +103,17 @@ See `reports/microsoft-store/SIGNATURE-REPORT.md` and `PARTNER_CENTER_HANDOFF.md
 
 - No GYTech backend, accounts, telemetry, analytics, advertising, or remote runtime
   assets.
+- Update checking is enabled by default: it requests
+  `https://api.github.com/repos/gytech2026/GYTech-PatientSim-Pro/releases/latest`
+  after a short startup delay, every six hours while enabled, and on manual
+  **Check Now**. The user can disable automatic checks in Settings; no account,
+  token, cookie, or simulation/patient data is sent. GitHub independently logs
+  standard API requests (for example IP address, time and User-Agent) under its
+  own privacy policy; GYTech does not receive those logs.
+- The policy is updated on the release branch. Public `main` still carries the
+  earlier v1.0.1 policy until the owner merges the release branch; see the
+  Partner Center handoff for the currently published URL and the pending
+  canonical main URL.
 - Simulation data is stored locally in `localStorage`; desktop profile and logs are
   under `%APPDATA%\GYTech PatientSim Pro`. Do not enter real patient data.
 - Update checks query only the official GitHub Releases API for

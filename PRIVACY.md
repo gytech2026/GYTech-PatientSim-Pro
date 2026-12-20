@@ -23,11 +23,14 @@ any future hosting provider.
 - The application loads its own local static assets. The desktop app serves them
   through a restrictive custom protocol.
 - Export and print actions happen locally.
-- The desktop update checker is enabled by default and can be disabled in
+- The desktop update checker is **enabled by default** and can be disabled in
   Settings. It contacts only the official GitHub Releases API for
-  `gytech2026/GYTech-PatientSim-Pro`: once after a short startup delay, every
-  six hours while enabled, and when the user selects **Check Now**. No telemetry,
-  account, token, or simulation/patient data is sent.
+  `gytech2026/GYTech-PatientSim-Pro`: once after a short startup delay
+  (approximately six seconds), every **six hours** while the application runs and
+  automatic checks remain enabled, and when the user selects **Check Now**.
+  Disabling automatic checks stops the scheduled checks; the manual **Check Now**
+  action still sends a request when the user chooses it. No telemetry, account,
+  token, or simulation/patient data is sent.
 - Web Speech voice announcements, if used, depend on the browser/operating
   system and may be processed locally or by a vendor service depending on that
   platform's implementation. GYTech does not control or receive that data.
@@ -83,16 +86,24 @@ When served locally or through an approved GitHub Pages deployment, the browser
 requests the application's own static files: HTML, CSS, JavaScript, SVG icons,
 and branding images. The application does not call third-party APIs.
 
-The desktop renderer makes no remote requests. An optional update check is
-performed by the Electron main process against
+The desktop renderer makes no remote requests. The update check is performed by
+the Electron main process as a `GET` request to
 `https://api.github.com/repos/gytech2026/GYTech-PatientSim-Pro/releases/latest`
-when the update checker is enabled (default). The request includes the
-application version in its User-Agent and receives public GitHub release
-metadata; no simulation/patient data is sent. GitHub, as the independent service
-provider, may log the requesting IP address and API request under its own privacy
-policy; GYTech does not receive those logs. Update checks are notify-only: the
-app opens the official GitHub release page in the default browser after user
-action and never downloads, executes, or installs an update automatically.
+when the update checker is enabled (default). The request sends only standard
+HTTP headers: `Accept: application/vnd.github+json`, an application
+`User-Agent: GYTech-PatientSim-Pro/<version>`, and
+`X-GitHub-Api-Version: 2022-11-28`. No GitHub account, OAuth token, personal
+access token, cookie, device identifier, telemetry, or simulation/patient data is
+sent. The response is public GitHub release metadata (tag, release name, plain
+text notes, HTTPS release page URL, publication date) used only to compare
+versions and show a notification. GitHub, as an independent service provider,
+may log the requesting IP address, request time, headers and API path under its
+own privacy policy; GYTech does not receive or control those logs. Update checks
+are **notify-then-download only**: no installer or update archive is downloaded,
+executed, or installed automatically. Only after the user clicks **Download
+Update**, **View Release Notes** or **RELEASES** does the application open the
+official `https://github.com/gytech2026/GYTech-PatientSim-Pro/releases` page in
+the system browser; the user chooses whether to download and install manually.
 
 The browser's Web Speech API is a platform feature. Depending on the browser,
 operating system, installed voices, and platform policy, speech synthesis may
