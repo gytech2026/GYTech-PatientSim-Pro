@@ -56,7 +56,7 @@ Production MSIX remains blocked by missing owner identity and Partner Center aut
 | `npm ci` / validate / secret scan / audit | **PASS** | See section 4 |
 | Full automated tests | **PASS** | 75/75 (cold load clean, interactive 21, deep 12, UI 18, desktop 24) |
 | Existing v1.0.1 release/tags/release history unchanged | **PASS** | Not touched; v1.0.1 remains latest published stable; no v1.0.2 tag/release |
-| Draft PR created; CI | **NOT EXECUTED at report drafting → recorded after push** | New branch pushed and draft PR created via API after this file; final commit/CI details appended in a follow-up commit/PR body. No merge. |
+| Draft PR created; CI | **PASS** | Draft PR **#8** opened against `main` from this branch; CI/Security/Code quality all success on `ce0c6d3` (see section 9). No merge. |
 
 ---
 
@@ -160,4 +160,14 @@ Production MSIX remains blocked by missing owner identity and Partner Center aut
 
 - Base: `cbaf7cc34015085dcf0c02b6d024a02ea93922ff` (PR #7, preserved).
 - Implementation commit: `66b8f6c8f428d7a6f35012f9aff470761af39614` (all code/workflow/docs/new reports).
-- Final report/CI documentation commit: recorded after pushing this branch and opening the draft PR; see branch head and GitHub checks. No merge/tag/release performed.
+- Report commit-reference update: `bb064fc63a02011af4b5ec942ddb49ee4ea6e945`.
+- CI portability fix commit: `ce0c6d3f40acbfca207c8621ec6b43c9f61cc65c` — replaced `Get-FileHash` with portable .NET SHA-256 helper after GitHub Windows runner lacked that cmdlet; signing/MSIX regression job then passed.
+- **Draft PR #8:** <https://github.com/gytech2026/GYTech-PatientSim-Pro/pull/8> — open, draft, base `main`, head `release/microsoft-store-msix-v1.0.2`; not merged.
+- **CI on `ce0c6d3f40acbfca207c8621ec6b43c9f61cc65c` — all successful:**
+  - CI: <https://github.com/gytech2026/GYTech-PatientSim-Pro/actions/runs/50633094303>
+  - Security: <https://github.com/gytech2026/GYTech-PatientSim-Pro/actions/runs/50633094274>
+  - Code quality: <https://github.com/gytech2026/GYTech-PatientSim-Pro/actions/runs/50633094226>
+- Successful check-runs include: CI result; Chromium simulation tests; Ubuntu 26.04 compatibility (non-blocking); **Signing gate and MSIX unit tests (Windows)**; Repository validation; Dependency audit and secret review; Structure/syntax/links/screenshots.
+- Earlier CI on `bb064fc` failed only the new Windows job because the GitHub runner lacked `Get-FileHash`; fixed in `ce0c6d3`; do not treat the older failed run as current.
+- The manual **Microsoft Store MSIX** workflow and the manual **Microsoft Store Windows Release** workflow were **NOT dispatched** (missing owner identity/Partner Center secrets; no trusted Authenticode certificate; no tag). No Store submission/publish occurred. No merge/tag/release performed.
+- The docs commit that records this CI/PR section is the branch head after this report; no additional code/test changes are made in that docs commit.
