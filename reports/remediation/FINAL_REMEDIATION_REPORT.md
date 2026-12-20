@@ -6,7 +6,7 @@
 **Base preparation commit:** `47ae96ad53526d4b1f5c998d2c72163c02a31d81`
 **Prior pre-signing remediation commit:** `e81f1ff822e564ae5d2d7988b3faa1a37f8b8a24`
 **Electron/security implementation commit:** `ce463878adf1ed6e49e207c0e363cfc7a6b696b3`
-**Report/docs commit:** the commit that adds this report on the same branch (PR head after the final push)
+**Report/docs commit:** `726dca23df80a4a0f2d3f0a1aca68b5e6c5fcdac`
 
 ---
 
@@ -306,7 +306,7 @@ Run on Windows 11 Home x64, Node v24.22.1, npm 11.12.1, final Electron 45.8.2 co
 | `47ae96ad53526d4b1f5c998d2c72163c02a31d81` | Base v1.0.2 Store preparation (existing PR state) |
 | `e81f1ff822e564ae5d2d7988b3faa1a37f8b8a24` | Prior pre-signing audit/privacy/signing-gate remediation |
 | `ce463878adf1ed6e49e207c0e363cfc7a6b696b3` | **Electron 34.1.1 → 45.8.2, dependency audit redesign, security/workflow hardening, Electron 45 harness compatibility, docs/evidence** |
-| (report/docs commit — see PR head after final push) | Adds the four remediation reports and final synchronized docs/digests; includes the workflow notes-path fix |
+| `726dca23df80a4a0f2d3f0a1aca68b5e6c5fcdac` | Adds the four remediation reports and final synchronized docs/digests; includes the workflow notes-path fix |
 
 No force-push, no history rewrite, no merge, no tag/release creation.
 
