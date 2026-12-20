@@ -24,6 +24,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Set-Location $root
+. (Join-Path $PSScriptRoot '..\lib\sha256.ps1')
 $expectedPdn = 'GYTech | Digital Services Solutions'
 $checks = @()
 function Add-Check([string]$name, [bool]$pass, [string]$detail = '') {
@@ -60,7 +61,7 @@ try {
   $item = Get-Item -LiteralPath $PackagePath
   Add-Check 'Package is not empty' ($item.Length -gt 0) "bytes=$($item.Length)"
   Add-Check 'Package is an .msix/.appx package file' ($item.Extension -ieq '.msix' -or $item.Extension -ieq '.appx') "extension=$($item.Extension)"
-  $sha256 = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+  $sha256 = Get-Sha256Hex -Path $item.FullName
   Add-Check 'SHA-256 computed' ($sha256 -match '^[0-9a-f]{64}$') "sha256=$sha256"
   if ($ExpectedSha256) {
     Add-Check 'SHA-256 matches expected final package digest' ($sha256 -eq $ExpectedSha256.ToLowerInvariant()) "expected=$($ExpectedSha256.ToLowerInvariant()) actual=$sha256"

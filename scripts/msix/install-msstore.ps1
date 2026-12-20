@@ -10,6 +10,7 @@ param(
   [string]$Destination = ''
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '..\lib\sha256.ps1')
 if ($Version -ne '0.4.5' -or $ExpectedSha256 -ne 'a47aac4fc8e48ea7a46d9ac6e99988a881000eb9750ecdc9632b90cd05389060') {
   Write-Error 'install-msstore.ps1 is pinned to msstore 0.4.5 (official win-x64 zip digest a47aac...5060). Update the pin and digest together after review.'
   exit 1
@@ -25,7 +26,7 @@ if (-not (Test-Path -LiteralPath $exe)) {
   $url = "https://github.com/microsoft/msstore-cli/releases/download/v$Version/MSStoreCLI-win-x64.zip"
   Write-Host "Downloading official Microsoft Store Developer CLI v$Version from $url"
   Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing -TimeoutSec 240
-  $actual = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+  $actual = Get-Sha256Hex -Path $zip
   if ($actual -ne $ExpectedSha256) { Write-Error "msstore CLI zip SHA-256 mismatch: expected $ExpectedSha256, got $actual"; exit 1 }
   Expand-Archive -LiteralPath $zip -DestinationPath $Destination -Force
   Remove-Item -LiteralPath $zip -Force

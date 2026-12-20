@@ -19,6 +19,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
+. (Join-Path $PSScriptRoot 'lib\sha256.ps1')
 function Fail([string]$message) {
   Write-Error $message
   exit 1
@@ -55,14 +56,14 @@ foreach ($line in $sums) {
   $fileName = $Matches[2]
   $filePath = Join-Path $dir $fileName
   if (-not (Test-Path -LiteralPath $filePath)) { Fail "SHA256SUMS.txt references missing file: $fileName" }
-  $actualHash = (Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant()
+  $actualHash = Get-Sha256Hex -Path $filePath
   if ($actualHash -ne $expectedHash) { Fail "SHA-256 mismatch in SHA256SUMS.txt for $fileName." }
 }
 $artifactNames = @()
 foreach ($artifact in $manifest.artifacts) {
   $filePath = Join-Path $dir $artifact.name
   if (-not (Test-Path -LiteralPath $filePath)) { Fail "Manifest references missing artifact $($artifact.name)." }
-  $actualHash = (Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant()
+  $actualHash = Get-Sha256Hex -Path $filePath
   if ($actualHash -ne $artifact.sha256) { Fail "Manifest SHA-256 mismatch for $($artifact.name)." }
   $actualSize = (Get-Item -LiteralPath $filePath).Length
   if ([int64]$actualSize -ne [int64]$artifact.bytes) { Fail "Manifest size mismatch for $($artifact.name)." }

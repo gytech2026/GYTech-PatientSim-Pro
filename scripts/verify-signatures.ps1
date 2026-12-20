@@ -19,6 +19,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
 . (Join-Path $PSScriptRoot 'lib\authenticode-policy.ps1')
+. (Join-Path $PSScriptRoot 'lib\sha256.ps1')
 
 function Resolve-SignTool {
   $cmd = Get-Command signtool.exe -ErrorAction SilentlyContinue
@@ -100,7 +101,7 @@ foreach ($path in @($packages + $peFiles)) {
       # require a valid timestamp window and EKU before the entry can pass.
     }
   }
-  $sha256 = (Get-FileHash -LiteralPath $fullPath -Algorithm SHA256).Hash.ToLowerInvariant()
+  $sha256 = Get-Sha256Hex -Path $fullPath
   $signToolExit = $null
   $signToolTail = ''
   $verifyOut = ''

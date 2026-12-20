@@ -9,6 +9,7 @@ param([string]$OutJson = 'reports\remediation\MSIX_VERIFIER_TESTS.json')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Set-Location $root
+. (Join-Path $PSScriptRoot '..\lib\sha256.ps1')
 $verifier = Join-Path $PSScriptRoot 'verify-msix.ps1'
 $tempRoot = Join-Path $env:TEMP ("gytech-msix-synthetic-" + [guid]::NewGuid().ToString('N'))
 $baseDir = Join-Path $tempRoot 'base'
@@ -47,7 +48,7 @@ function New-Variant([string]$manifest, [scriptblock]$mutateFiles = $null) {
 }
 try {
   $validZip = New-Variant $baseManifest
-  $sha = (Get-FileHash -LiteralPath $validZip -Algorithm SHA256).Hash.ToLowerInvariant()
+  $sha = Get-Sha256Hex -Path $validZip
   $r = Invoke-Verifier $validZip -sha $sha
   Add-Fixture 'Baseline synthetic MSIX fixture passes all validation checks' ($r.exit -eq 0) "exit=$($r.exit)"
 
@@ -55,7 +56,7 @@ try {
   Add-Fixture 'Missing package fails' ($r.exit -ne 0) "exit=$($r.exit)"
 
   $empty = Join-Path $tempRoot 'empty.msix'; [IO.File]::WriteAllBytes($empty, [byte[]]@())
-  $r = Invoke-Verifier $empty -sha ((Get-FileHash $empty -Algorithm SHA256).Hash.ToLowerInvariant())
+  $r = Invoke-Verifier $empty -sha (Get-Sha256Hex -Path $empty)
   Add-Fixture 'Empty package fails' ($r.exit -ne 0) "exit=$($r.exit)"
 
   $wrongExt = Join-Path $tempRoot 'wrong.zip'; Copy-Item -LiteralPath $validZip -Destination $wrongExt
@@ -79,7 +80,7 @@ try {
   )
   foreach ($c in $cases) {
     $zipPath = New-Variant $c.manifest $c.files
-    $caseSha = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    $caseSha = Get-Sha256Hex -Path $zipPath
     $rr = Invoke-Verifier $zipPath -sha $caseSha
     Add-Fixture $c.name ($rr.exit -ne 0) "exit=$($rr.exit)"
   }
