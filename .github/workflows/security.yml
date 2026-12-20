@@ -29,10 +29,18 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install declared dependencies
         run: npm ci
-      - name: Audit runtime dependencies
-        run: npm audit --omit=dev --audit-level=high
-      - name: Report full dependency audit without blocking on dev tooling
-        run: npm audit --audit-level=high || true
+      - name: Complete dependency security audit (full tree + production + Electron runtime)
+        run: npm run audit:dependencies
+      - name: Upload dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-security-audit
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            reports/remediation/DEPENDENCY_SECURITY_AUDIT.json
+            reports/remediation/DEPENDENCY_SECURITY_AUDIT.md
       - name: Run local secret signature scan
         run: npm run check:secrets
       - name: Static repository validation

@@ -1,0 +1,57 @@
+﻿{
+    "schema":  "gytech-workflow-gate-tests.v1",
+    "generatedAt":  "2026-12-20T13:45:46.4323677Z",
+    "commit":  "bb064fc63a02011af4b5ec942ddb49ee4ea6e945",
+    "summary":  {
+                    "passed":  9,
+                    "failed":  0,
+                    "total":  9
+                },
+    "results":  [
+                    {
+                        "name":  "Missing signing secrets are rejected before build",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Secret presence check passes for non-empty env (presence only; not proof of certificate)",
+                        "pass":  true,
+                        "detail":  "exit=0; valuesNotPrinted=True"
+                    },
+                    {
+                        "name":  "verify-signatures -RequireSigned rejects unsigned artifacts",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "stage-microsoft-store --require-signed rejects unsigned artifacts",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Release gate rejects a missing tag (no tag created)",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Release gate rejects manifest commit mismatch",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Release gate rejects SHA256SUMS mismatch",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Release gate rejects manifest artifact hash mismatch",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Publish gate rejects a hash-consistent but unsigned manifest",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    }
+                ]
+}

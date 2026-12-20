@@ -63,7 +63,7 @@ not imply clinical validation or regulatory approval.
 
 ## Phase 5 — Desktop application ✅ (Windows verified)
 
-- ✅ Electron 34.1.1 native desktop shell with context isolation, sandboxing, and
+- ✅ Electron desktop shell (upgraded to supported 45.8.2 in v1.0.2) with context isolation, sandboxing, and
   no Node integration in the renderer.
 - ✅ Original Windows `.ico`, macOS `.icns`, and Linux PNG icon assets.
 - ✅ Native menu, fullscreen, resizable window, window-state persistence, About
@@ -90,15 +90,16 @@ not imply clinical validation or regulatory approval.
 - 🟡 **Screenshot documentation review** — screenshots are genuine captures, but
   the owner must review final presentation before publication.
 - ✅ **Official update repository configuration** — `desktop/update-config.json`
-  points at `gytech2026/GYTech-PatientSim-Pro`; v1.0.1 is the current stable
-  GitHub Release.
+  points at `gytech2026/GYTech-PatientSim-Pro`; v1.0.1 is the latest published
+  stable GitHub Release; v1.0.2 is prepared but unpublished pending code signing.
 - 🟡 **Linux and macOS desktop builds** — build configuration is prepared but was
   not executed on the Windows host.
 - 🟡 **Code signing / macOS notarisation** — no certificates or Apple credentials
   are available; unsigned status is documented.
-- 🟡 **Cross-version MSI upgrade / public upgrade validation** — an NSIS
-  1.0.0 → 1.0.1 upgrade was exercised with a local build; installing the public
-  v1.0.1 over v1.0.0 and the MSI cross-version path have not been verified.
+- ✅ **Cross-version MSI upgrade** — v1.0.1 MSI → v1.0.2 MSI upgrade passed on
+  Windows 11 x64 (one ARP entry, version 1.0.2.0, user data preserved).
+- 🟡 **Microsoft Store submission** — v1.0.2 MSI/EXE QA is complete, but trusted
+  Authenticode code signing is unavailable; submission is blocked.
 - 🟡 **Desktop release workflow execution** — `.github/workflows/desktop-release.yml`
   is configured but has not run on GitHub.
 
@@ -151,9 +152,9 @@ See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) and
 - CI browser tests require Electron and a display/virtual display.
 - Windows build only verified on Windows 11 x64; Linux/macOS packages are
   unverified.
-- Update channel is configured for `gytech2026/GYTech-PatientSim-Pro` and v1.0.1
-  is published; the live end-to-end update flow has not been exercised in this
-  workspace.
+- Update channel is configured for `gytech2026/GYTech-PatientSim-Pro`; v1.0.1 is
+  the latest published stable release and v1.0.2 is prepared but unpublished. The
+  live end-to-end update flow has not been exercised in this workspace.
 - Windows binaries are unsigned; macOS builds are unsigned/not notarised.
 
 ---
@@ -173,9 +174,10 @@ See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) and
   warnings if applicable.
 - Owner authorization to publish.
 
-The v1.0.1 stable release satisfies the licensing, repository, and release-note
-criteria. Remaining criteria (CI verification, code signing, native Linux/macOS
-validation, contacts) must be met before a future release is published.
+The v1.0.1 stable release satisfied licensing, repository, and release-note
+criteria. v1.0.2 adds Microsoft Store preparation but remains **unpublished and
+blocked pending trusted code signing**; CI verification, native Linux/macOS
+validation, and verified contacts remain open.
 
 ---
 

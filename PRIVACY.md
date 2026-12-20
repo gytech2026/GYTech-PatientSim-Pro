@@ -1,6 +1,6 @@
 # Privacy Statement — GYTech PatientSim Pro
 
-**Effective for GYTech PatientSim Pro 1.0.1.**  
+**Effective for GYTech PatientSim Pro 1.0.2.**  
 **Copyright 2026 GYTech All Right Reserved.**
 
 This privacy statement describes the browser application and the Electron desktop
@@ -23,9 +23,14 @@ any future hosting provider.
 - The application loads its own local static assets. The desktop app serves them
   through a restrictive custom protocol.
 - Export and print actions happen locally.
-- The desktop update checker is optional. It contacts only the official GitHub
-  Releases API after the publisher configures an official repository. No
-  telemetry is sent.
+- The desktop update checker is **enabled by default** and can be disabled in
+  Settings. It contacts only the official GitHub Releases API for
+  `gytech2026/GYTech-PatientSim-Pro`: once after a short startup delay
+  (approximately six seconds), every **six hours** while the application runs and
+  automatic checks remain enabled, and when the user selects **Check Now**.
+  Disabling automatic checks stops the scheduled checks; the manual **Check Now**
+  action still sends a request when the user chooses it. No telemetry, account,
+  token, or simulation/patient data is sent.
 - Web Speech voice announcements, if used, depend on the browser/operating
   system and may be processed locally or by a vendor service depending on that
   platform's implementation. GYTech does not control or receive that data.
@@ -81,13 +86,33 @@ When served locally or through an approved GitHub Pages deployment, the browser
 requests the application's own static files: HTML, CSS, JavaScript, SVG icons,
 and branding images. The application does not call third-party APIs.
 
-The desktop renderer makes no remote requests. An optional update check is
-performed by the Electron main process against
-`https://api.github.com/repos/<configured-owner>/<configured-repository>/releases/latest`
-only after the owner configures the official repository. The request includes the
-application version in its User-Agent and receives public GitHub release metadata;
-no simulation/patient data is sent. The live channel is not configured in this
-repository.
+The desktop renderer makes no remote requests. The update check is performed by
+the Electron main process as a `GET` request to
+`https://api.github.com/repos/gytech2026/GYTech-PatientSim-Pro/releases/latest`
+when the update checker is enabled (default). The request sends only standard
+HTTP headers: `Accept: application/vnd.github+json`, an application
+`User-Agent: GYTech-PatientSim-Pro/<version>`, and
+`X-GitHub-Api-Version: 2022-11-28`. No GitHub account, OAuth token, personal
+access token, cookie, device identifier, telemetry, or simulation/patient data is
+sent. The response is public GitHub release metadata (tag, release name, plain
+text notes, HTTPS release page URL, publication date) used only to compare
+versions and show a notification. GitHub, as an independent service provider,
+may log the requesting IP address, request time, headers and API path under its
+own privacy policy; GYTech does not receive or control those logs. Update checks
+are **notify-then-download only**: no installer or update archive is downloaded,
+executed, or installed automatically. Only after the user clicks **Download
+Update**, **View Release Notes** or **RELEASES** does the application open the
+official `https://github.com/gytech2026/GYTech-PatientSim-Pro/releases` page in
+the system browser; the user chooses whether to download and install manually.
+
+Packaging or distribution channel (GitHub MSI/EXE/ZIP or Microsoft Store
+MSIX/AppX) does not change the application's own network behavior described
+above; this application does not include Store SDK telemetry or a Store purchase
+component. Microsoft Store/Partner Center are Microsoft services: account,
+listing, Store installation/update and any Store-side analytics are governed by
+Microsoft's terms and privacy statement, not by this repository. The owner must
+not upload real patient data in Store listing assets, certification notes or
+support communications.
 
 The browser's Web Speech API is a platform feature. Depending on the browser,
 operating system, installed voices, and platform policy, speech synthesis may
@@ -147,6 +172,9 @@ have changed without review.
 No official GYTech privacy contact has been supplied. Use the configurable
 placeholder `[GYTECH_PRIVACY_CONTACT]` only after the owner publishes a verified
 contact channel.
+
+The project's public privacy policy is published in the official repository:
+<https://github.com/gytech2026/GYTech-PatientSim-Pro/blob/main/PRIVACY.md>.
 
 ---
 

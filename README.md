@@ -8,7 +8,7 @@
 
 _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the Browser._
 
-[![Version](https://img.shields.io/badge/version-1.0.1%20stable-00d9ff?style=flat-square)](#repository-status)
+[![Version](https://img.shields.io/badge/version-1.0.2%20prepared-orange?style=flat-square)](#repository-status)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/badge/documentation-complete-00d878?style=flat-square)](docs/ARCHITECTURE.md)
 [![Platform](https://img.shields.io/badge/platform-browser-5bc0eb?style=flat-square)](#technology-stack)
@@ -64,27 +64,28 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 |---|---|
 | Project | GYTech PatientSim Pro |
 | Full title | Advanced Patient Vital Signs Monitor & Defibrillator Simulator |
-| Version | **1.0.1** (current stable release) |
+| Version | **1.0.2** (release preparation; unsigned, not yet published) |
 | Owner / copyright holder | **GYTech** |
 | Recommended repository | `GYTech-PatientSim-Pro` |
 | GitHub organization URL | `https://github.com/gytech2026` |
 | Homepage | **No verified deployment URL yet** |
 | License | **Apache License 2.0** (`Apache-2.0`) — see [LICENSE](LICENSE) |
 | Open-source status | **Open source** under the Apache License 2.0 |
-| Release | **v1.0.1 published** — Windows x64 (2026-11-09) |
+| Latest published stable | **v1.0.1** — Windows x64 (2026-11-09) |
+| v1.0.2 release | **PREPARED, NOT PUBLISHED** — MSIX Store path has official identity variables configured but is blocked pending four Partner Center encrypted secrets; GitHub MSI/EXE path is blocked pending trusted Authenticode signing |
 | Latest download | [GitHub Releases — v1.0.1](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1) |
-| GitHub Actions | Configured, **not yet run on GitHub** |
-| Desktop framework | **Electron 34.1.1** (documented Tauri fallback decision) |
-| Windows desktop build | **PUBLISHED v1.0.1** — EXE, MSI, Portable ZIP; Windows 11 x64 tested |
+| GitHub Actions | Configured; MSIX Store workflow is manual and identity-gated; MSI/EXE release workflow is manual and signing-gated |
+| Desktop framework | **Electron 45.8.2** (Chromium 156; supported stable, EOL 2027-04-27) |
+| Windows desktop build | **v1.0.2 BUILT locally (unsigned)** — MSI, Setup EXE, Portable ZIP; Windows 11 x64 tested; latest published is v1.0.1 |
 | Linux desktop build | **CONFIGURED** — not built or tested on Windows host |
 | macOS desktop build | **CONFIGURED** — not built or tested on Windows host |
-| Code signing / notarisation | **NOT CONFIGURED / NOT CLAIMED** |
-| Desktop live update channel | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the latest stable release |
+| Code signing / notarisation | **NOT CONFIGURED / NOT CLAIMED** — GitHub MSI/EXE has no trusted Authenticode certificate; MSIX Store distribution signing is handled by Microsoft Store after owner submission |
+| Desktop live update channel | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the latest published stable release |
 | Browser verification | Chromium/Electron local automation completed |
 | Cross-browser verification | Pending |
 | Testing report | [TESTING_REPORT.md](TESTING_REPORT.md) |
 | Independent audit | [PROJECT_AUDIT_REPORT.md](PROJECT_AUDIT_REPORT.md) |
-| Release notes | [v1.0.1 release notes](docs/RELEASE_NOTES_v1.0.1.md) — published |
+| Release notes | [v1.0.2 release preparation notes](docs/RELEASE_NOTES_v1.0.2.md) — unpublished; [v1.0.1](docs/RELEASE_NOTES_v1.0.1.md) — published |
 | Medical/regulatory status | Not a medical device; no certification claimed |
 
 **Repository description:** A professional browser-based patient vital signs
@@ -535,7 +536,7 @@ claimed.
 | localStorage | Settings, patient profiles, active patient, event history |
 | `requestAnimationFrame` | One stable simulation/render loop |
 | `setInterval` | Bounded audio schedulers and periodic update-check scheduling |
-| Electron 34.1.1 | Native desktop runtime, bundled with installed/portable builds |
+| Electron 45.8.2 | Native desktop runtime, bundled with installed/portable builds (Chromium 156) |
 | electron-builder 26.18.1 | Windows EXE/MSI/portable packaging and cross-platform build configuration |
 | Node.js 18+ | Development static server, validation, tests, and build tooling |
 | GitHub Actions | Browser, quality, security, Pages, and desktop-release workflows; not yet run on GitHub |
@@ -590,7 +591,7 @@ Electron/Chromium runtime and include its third-party notices.
 
 ## Desktop application
 
-GYTech PatientSim Pro is packaged as a native **Electron 34.1.1** desktop
+GYTech PatientSim Pro is packaged as a native **Electron 45.8.2** desktop
 application. Tauri 2.x was evaluated first, but the documented fallback was
 selected because the Windows host has no Rust/MSVC toolchain and the existing
 simulation is already verified against Electron's Chromium renderer. This avoids
@@ -602,7 +603,7 @@ The full assessment and security architecture are in
 
 | Platform | Target | Current status |
 |---|---|---|
-| Windows 11 x64 | EXE, MSI, Portable ZIP | **PUBLISHED v1.0.1** and tested on Windows 11 x64; Windows 10 not verified |
+| Windows 11 x64 | EXE, MSI, Portable ZIP | **v1.0.2 built locally and QA-tested (unsigned)**; latest published is v1.0.1; Windows 10 not verified |
 | Linux x64 | AppImage, DEB, RPM | **CONFIGURED**; not built or tested on this host |
 | macOS x64 / ARM64 | DMG | **CONFIGURED**; not built or tested on this host |
 
@@ -628,6 +629,34 @@ file against the SHA-256 digest shown on the release page before installing.
 The installers are **unsigned**. Windows SmartScreen may warn. No code-signing
 certificate or Apple notarisation is configured or claimed.
 
+### v1.0.2 Microsoft Store preparation (unpublished): MSIX Store path + GitHub MSI/EXE path
+
+The v1.0.2 target for **Microsoft Store** is an MSIX/AppX package produced by the
+official Microsoft Store Developer CLI (`msstore init` / `msstore package`)
+Electron integration, x64, Release, manifest version `1.0.2.0`. The manual
+`Microsoft Store MSIX` workflow validates the owner-provided Partner Center
+identity, builds through `msstore`, verifies the manifest/package/assets/SHA-256
+and runs WACK where the runner is elevated. **The official Partner Center
+Package Identity Name, Package Identity Publisher, reserved display name,
+Product ID and Publisher Display Name have been supplied and mapped to the five
+`MSSTORE_*` repository variables; no production MSIX has been built yet because
+the four Partner Center automation encrypted secrets are missing.** The pipeline
+fails closed rather than inventing identity or credentials. A
+test-only Electron AppX fixture (non-production identity) validated the
+packaging/verification mechanics. Microsoft Store handles official distribution
+signing after owner submission; no development-signed package is uploaded.
+
+The v1.0.2 Windows x64 **MSI, assisted Setup EXE and Portable ZIP remain the
+separate GitHub Releases/direct-distribution path** and are not the Microsoft
+Store submission package. They are built and QA-tested locally under
+`dist/microsoft-store/v1.0.2/`, are unsigned, and remain blocked for public
+release until trusted Authenticode signing is completed. Store signing of the
+MSIX is never treated as proof that independently distributed MSI/EXE files are
+signed. See
+[reports/remediation/MICROSOFT_STORE_READINESS.md](reports/remediation/MICROSOFT_STORE_READINESS.md),
+[reports/remediation/MSIX_PACKAGE_IDENTITY_REPORT.md](reports/remediation/MSIX_PACKAGE_IDENTITY_REPORT.md)
+and [reports/microsoft-store/PARTNER_CENTER_HANDOFF.md](reports/microsoft-store/PARTNER_CENTER_HANDOFF.md).
+
 ### Install on Windows
 
 1. Download `GYTech-PatientSim-Pro-Setup-v1.0.1.exe` and run it, or install the MSI.
@@ -637,11 +666,12 @@ certificate or Apple notarisation is configured or claimed.
 5. Use the uninstaller in Windows Apps & Features or the installation folder to
    remove the application.
 
-The MSI is intended for standard Windows Installer deployment. MSI and EXE
-clean-install/uninstall operations were smoke-tested. An NSIS 1.0.0 → synthetic
-1.0.1 upgrade was also executed locally and reported version 1.0.1; the public
-v1.0.1 release is now published, but a public 1.0.0 → 1.0.1 upgrade was not
-separately executed. MSI cross-version upgrade was not executed.
+The MSI is intended for standard Windows Installer deployment. For v1.0.2, silent
+MSI install/uninstall, reinstall, MSI **1.0.1 → 1.0.2 upgrade**, and silent NSIS
+`/S` install/uninstall were executed on Windows 11 x64: 72/72 QA checks passed.
+The MSI is per-user (`ALLUSERS=2`, `MSIINSTALLPERUSER=1`) and leaves user data in
+`%APPDATA%\GYTech PatientSim Pro` on uninstall. See
+[reports/microsoft-store/QA_REPORT.md](reports/microsoft-store/QA_REPORT.md).
 
 ### Portable version
 
@@ -658,26 +688,33 @@ separately executed. MSI cross-version upgrade was not executed.
 The desktop app implements **Notify Then Download** only:
 
 - It checks the official stable GitHub Release channel configured in
-  `desktop/update-config.json` (`gytech2026/GYTech-PatientSim-Pro`).
+  `desktop/update-config.json` (`gytech2026/GYTech-PatientSim-Pro`). Automatic
+  checks are enabled by default: one check after a short startup delay, then
+  every six hours while the app runs; **Notify me about stable updates** disables
+  the automatic schedule, while manual **CHECK NOW** remains available.
 - It shows installed and latest versions, a release summary, and buttons for
   **Download Update**, **View Release Notes**, **Remind Me Later**, and
   **Dismiss**. The Settings panel also provides **RELEASES** to open the official
   Releases page directly.
-- Download opens the official GitHub Release page in the system browser.
+- Download opens the official GitHub Release page in the system browser; no
+  update is downloaded, executed, or installed automatically.
 - It never downloads, executes, or installs an update silently.
 - Network failure does not prevent the simulator from launching.
 
-**Current state:** v1.0.1 is the published stable release, so a successful check
-offers it to older installations. No package format supports automatic
+**Current state:** v1.0.1 is the latest published stable release, so a successful
+check offers it to older installations. v1.0.2 is prepared but unpublished, so an
+installed v1.0.2 build reports up-to-date against the current published API
+result until v1.0.2 is released. No package format supports automatic
 installation; updates are manual. The live in-app flow was not exercised
 end-to-end in this workspace. See [docs/UPDATE_SYSTEM.md](docs/UPDATE_SYSTEM.md).
 
 ### Offline functionality
 
 All simulation features, waveforms, alarms, scenarios, local settings, and local
-data tools use bundled assets and work without internet. Only the optional update
-check needs the network, and it is disabled until configured. The packaged
-renderer has no remote runtime assets.
+data tools use bundled assets and work without internet. Only the update check
+(enabled by default for the configured GitHub repository, and can be disabled)
+needs the network; installation from the MSI/EXE is offline and requires no
+network. The packaged renderer has no remote runtime assets.
 
 ### Local data
 
@@ -860,9 +897,10 @@ blocks therapy. Pads removed during charge disarm the device. Full guide:
 | Release engineering | Docs, governance, templates, workflows, screenshots | ✅ Prepared |
 | Desktop packaging | Electron shell, Windows EXE/MSI/portable, icons, About, logs, local data | ✅ Windows built/tested |
 | Cross-platform desktop | Linux AppImage/DEB/RPM and macOS DMG configuration | 🟡 Configured, not built here |
-| User-controlled updates | Notify-then-download against the configured official repository; no automatic installation | ✅ Implemented/tested; v1.0.1 stable release published |
+| User-controlled updates | Notify-then-download against the configured official repository; no automatic installation | ✅ Implemented/tested; latest published stable v1.0.1; v1.0.2 prepared |
+| Microsoft Store submission | MSIX pipeline implemented and test-fixture validated; official identity supplied/configured; Partner Center automation secrets missing | 🟡 Blocked — owner encrypted secrets required; GitHub MSI/EXE separately blocked pending Authenticode |
 | Code signing / notarisation | Windows signing and Apple Developer ID/notarisation | 🟡 Pending owner credentials |
-| License and publication | Apache-2.0 adopted; v1.0.1 published; CI/contacts still pending | 🟡 Partially complete |
+| License and publication | Apache-2.0 adopted; v1.0.1 published; v1.0.2 prepared pending signing | 🟡 Partially complete |
 | R-wave-timed sync and advanced pacing modeling | More realistic timing/capture behavior | ⬜ Planned |
 | Cross-browser automated matrix | Firefox/Safari verification | ⬜ Planned |
 | Full localization | Beyond core navigation labels | ⬜ Planned |
@@ -880,15 +918,28 @@ Full roadmap: [ROADMAP.md](ROADMAP.md).
 - **Windows 11 x64 only is verified.** Windows 10 compatibility is not verified.
   Linux and macOS are configured for native builds but were not built or launched
   here.
-- **Unsigned builds.** Windows SmartScreen may warn. macOS signing/notarisation
-  is not configured.
+- **Two independent signing paths.** The Microsoft Store MSIX path uses Store
+  distribution signing by Microsoft and does **not** require the owner's
+  Authenticode certificate; the production MSIX is blocked pending owner
+  Partner Center identity and has not been submitted. The separate GitHub
+  Releases MSI/EXE/ZIP path remains **unsigned / blocked**: its MSI, Setup EXE
+  and packaged PE files are `NotSigned`, and this path requires a trusted
+  Authenticode certificate chaining to the Microsoft Trusted Root Program.
+  MSIX Store signing is not accepted as evidence that MSI/EXE is signed.
+  Windows SmartScreen may warn for unsigned direct downloads; macOS
+  signing/notarisation is not configured.
+- **Electron runtime upgraded.** v1.0.2 moves from end-of-life Electron 34.1.1
+  to the supported stable **Electron 45.8.2** (Chromium 156, EOL 2027-04-27).
+  `npm audit` reports no Electron advisories; complete dependency audit results
+  are in
+  [reports/remediation/DEPENDENCY_SECURITY_AUDIT.md](reports/remediation/DEPENDENCY_SECURITY_AUDIT.md).
 - **Live update channel configured; in-app flow not exercised end-to-end.** The
-  official repository is `gytech2026/GYTech-PatientSim-Pro` and **v1.0.1** is the
-  published stable release. No format auto-installs; updates are manual.
-- **Cross-version upgrade tested only for NSIS using a synthetic 1.0.1 build.**
-  Installing that build over 1.0.0 succeeded and reported 1.0.1. The public
-  v1.0.1 release exists, but a public 1.0.0 → 1.0.1 upgrade and an MSI
-  cross-version upgrade were not executed.
+  official repository is `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the
+  latest published stable release. No format auto-installs; updates are manual.
+- **Installer QA covers Windows 11 x64 only.** v1.0.2 MSI silent install,
+  uninstall, reinstall, MSI 1.0.1 → 1.0.2 upgrade, and NSIS `/S`
+  install/uninstall passed. Windows 10, standard-user account testing, and a
+  fresh-machine test were not executed.
 - Synchronized cardioversion is not real R-wave-timed hardware output.
 - Pacing failure-to-capture is simplified.
 - 3-/5-lead simultaneous monitor strips are partial; the 12-lead educational view
@@ -916,11 +967,14 @@ Local automated verification has been executed in Chromium/Electron:
   dismiss/snooze/download, offline error, local-data validation, resize,
   fullscreen, reload persistence). The released build reported **75 checks** in
   total (21 + 12 + 18 + 24).
-- **Packaged desktop smoke:** passed from `win-unpacked`, the portable ZIP, the
-  NSIS-installed app, and the MSI-installed app.
-- **Windows installers:** EXE and MSI clean install/uninstall tested; portable ZIP
-  extraction/launch tested; an NSIS 1.0.0→synthetic 1.0.1 upgrade completed and
-  reported 1.0.1. The synthetic test build was not released.
+- **Packaged desktop smoke:** passed from `win-unpacked` and from the v1.0.2
+  MSI- and NSIS-installed application; the earlier v1.0.1 portable ZIP was also
+  smoke-tested.
+- **Windows installers (v1.0.2):** 72/72 QA checks passed — fresh silent MSI
+  (`/qn`) install, silent uninstall, reinstall, MSI 1.0.1 → 1.0.2 upgrade,
+  NSIS `/S` install/uninstall, shortcuts, publisher/version metadata, no
+  services/startup entries, and user-data preservation. See
+  [reports/microsoft-store/QA_REPORT.md](reports/microsoft-store/QA_REPORT.md).
 - **Repository validation:** structure, JavaScript syntax, local Markdown links,
   HTML IDs, duplicate bindings, source headers, screenshots, and CFF fields
   checked with `npm run validate`.
@@ -928,9 +982,10 @@ Local automated verification has been executed in Chromium/Electron:
 - **Genuine screenshots:** 16 application screenshots captured and verified.
 
 The live update flow against the published v1.0.1 release, Linux/macOS builds,
-Windows code signing, macOS notarisation, public cross-version upgrades, and MSI
-cross-version upgrades are **not** verified. GitHub Actions desktop workflows are
-configured; do not claim their result without a verified run.
+trusted Windows code signing (Store submission is blocked), macOS notarisation,
+Windows 10, standard-user installation, and accessibility compliance are **not**
+verified. The Store release workflow is manual and signing-gated; do not claim
+its result without a verified run.
 
 These results do **not** constitute clinical validation, a security
 certification, cross-browser certification, or proof that every control is free

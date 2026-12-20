@@ -22,6 +22,10 @@ let win;
 
 app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('background-throttling-disabled');
+app.commandLine.appendSwitch('disable-background-timer-throttling');
+app.commandLine.appendSwitch('disable-renderer-backgrounding');
+app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 function startServer() {
   return new Promise((resolve) => {
@@ -61,6 +65,9 @@ async function main() {
     backgroundColor: '#080b0e',
     webPreferences: { backgroundThrottling: false, contextIsolation: true, nodeIntegration: false, sandbox: false },
   });
+  win.setAlwaysOnTop(true);
+  win.show();
+  win.focus();
   win.webContents.on('console-message', (event, level, message, line, sourceId) => {
     if (!message.includes('Electron Security Warning')) consoleMessages.push({ level, message, line, sourceId });
   });
@@ -68,7 +75,11 @@ async function main() {
   win.webContents.on('did-fail-load', (event, code, description, url) => pageErrors.push(`did-fail-load ${code} ${description} ${url}`));
 
   await win.loadURL(`http://127.0.0.1:${port}/index.html`);
-  await wait(3000);
+  for (let attempt = 0; attempt < 200; attempt += 1) {
+    if (await evaluate("document.getElementById('vitalHR')?.textContent?.trim() !== '--'")) break;
+    await wait(100);
+  }
+  await wait(500);
   const checks = [];
   const record = (name, pass, details = '') => checks.push({ name, pass: Boolean(pass), details: String(details) });
 
@@ -137,16 +148,21 @@ async function main() {
   await evaluate(`(async () => {
     const { physiology } = await import('/js/physiology.js');
     physiology.startScenario('ventricular-fibrillation');
-    await new Promise((r) => setTimeout(r, 1300));
+    for (let i = 0; i < 20; i += 1) physiology.update(0.1);
     return true;
   })()`);
-  const critical = await evaluate(`(() => ({
-    bannerVisible: !document.getElementById('alarmBanner').classList.contains('is-hidden'),
-    title: document.getElementById('alarmBannerTitle').textContent,
-    hr: document.getElementById('vitalHR').textContent,
-    rhythmChip: document.getElementById('monitorRhythmChip').textContent,
-    topAlarm: document.getElementById('topAlarmText').textContent,
-  }))()`);
+  let critical;
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    critical = await evaluate(`(() => ({
+      bannerVisible: !document.getElementById('alarmBanner').classList.contains('is-hidden'),
+      title: document.getElementById('alarmBannerTitle').textContent,
+      hr: document.getElementById('vitalHR').textContent,
+      rhythmChip: document.getElementById('monitorRhythmChip').textContent,
+      topAlarm: document.getElementById('topAlarmText').textContent,
+    }))()`);
+    if (critical.bannerVisible && critical.title.includes('VENTRICULAR') && critical.hr === '---') break;
+    await wait(200);
+  }
   record('Critical VF alarm banner and no fabricated HR', critical.bannerVisible && critical.title.includes('VENTRICULAR') && critical.hr === '---', JSON.stringify(critical));
   await shot('1366x768-critical-vf');
 
@@ -295,9 +311,16 @@ async function main() {
     document.getElementById('btnCPR').click();
     await new Promise((r) => setTimeout(r, 250));
     document.getElementById('btnCprToggle').click();
-    await new Promise((r) => setTimeout(r, 1200));
+    const { physiology } = await import('/js/physiology.js');
+    for (let i = 0; i < 25; i += 1) physiology.update(0.1);
+    await new Promise((r) => setTimeout(r, 300));
     return true;
   })()`);
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const count = await evaluate("Number(document.getElementById('cprCompressionCount')?.textContent) || 0");
+    if (count > 0) break;
+    await wait(200);
+  }
   const cpr = await evaluate(`(() => ({
     active: !document.getElementById('modalCPR').hidden,
     compressions: document.getElementById('cprCompressionCount').textContent,

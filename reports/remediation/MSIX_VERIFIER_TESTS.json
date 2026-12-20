@@ -1,0 +1,112 @@
+﻿{
+    "schema":  "gytech-msix-verifier-tests.v1",
+    "generatedAt":  "2026-12-20T13:45:11.2447540Z",
+    "testIdentity":  "TEST FIXTURE ONLY — not a production package",
+    "summary":  {
+                    "passed":  20,
+                    "failed":  0,
+                    "total":  20
+                },
+    "results":  [
+                    {
+                        "name":  "Baseline synthetic MSIX fixture passes all validation checks",
+                        "pass":  true,
+                        "detail":  "exit=0"
+                    },
+                    {
+                        "name":  "Missing package fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Empty package fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong package extension fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong manifest version fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong architecture fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Identity Name mismatch fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Identity Publisher mismatch fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Reserved display name mismatch fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Publisher Display Name mismatch fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Missing runFullTrust capability fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Extra unnecessary capability fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong EntryPoint fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong executable path fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Missing executable file fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Missing required logo asset fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Present AppxSignature.p7x development signature fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "SHA-256 mismatch fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Missing expected SHA-256 fails final digest binding",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Non-owner Publisher Display Name is rejected even with matching manifest",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    }
+                ]
+}

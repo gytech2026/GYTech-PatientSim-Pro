@@ -47,7 +47,7 @@ action has been taken.
 The README uses only badges and statements that can be supported from this
 repository:
 
-- Version: 1.0.1 (current stable release).
+- Version: 1.0.2 (release preparation); latest published stable is 1.0.1.
 - License: Apache License 2.0 (`Apache-2.0`).
 - Documentation: present.
 - Test status: descriptive local results only; no remote CI badge until the
@@ -159,9 +159,11 @@ No push, release, or deployment has been performed by this preparation process.
 ## 7. Release preparation
 
 Release notes are provided at
-[docs/RELEASE_NOTES_v1.0.1.md](RELEASE_NOTES_v1.0.1.md) for the published stable
-release; the earlier [v1.0.0 notes](RELEASE_NOTES_v1.0.0.md) are retained as
-history. Both tags and releases already exist and must not be moved or recreated.
+[docs/RELEASE_NOTES_v1.0.2.md](RELEASE_NOTES_v1.0.2.md) for the prepared (unpublished)
+v1.0.2 Microsoft Store release candidate, and
+[docs/RELEASE_NOTES_v1.0.1.md](RELEASE_NOTES_v1.0.1.md) for the latest published
+stable release; the earlier [v1.0.0 notes](RELEASE_NOTES_v1.0.0.md) are retained
+as history. Existing tags and releases must not be moved or recreated.
 
 Before any future authorised release:
 
@@ -173,7 +175,9 @@ Before any future authorised release:
 - obtain owner approval.
 
 Use a new semantic version tag only after the release criteria are satisfied; do
-not reuse `v1.0.0` or `v1.0.1`.
+not reuse `v1.0.0` or `v1.0.1`. Do not create or publish `v1.0.2` while it is
+unsigned; the manual Store release workflow verifies signatures and refuses to
+publish unsigned artifacts.
 
 ---
 

@@ -1,0 +1,46 @@
+﻿{
+    "schema":  "gytech-qa-marker-safety-tests.v1",
+    "generatedAt":  "2026-12-20T13:40:04.5268775Z",
+    "summary":  {
+                    "passed":  7,
+                    "failed":  0,
+                    "total":  7
+                },
+    "results":  [
+                    {
+                        "name":  "New marker uses a unique filename and preserves pre-existing user files",
+                        "pass":  true,
+                        "detail":  "unique=True legacyIntact=True"
+                    },
+                    {
+                        "name":  "Cleanup removes only the new marker, never legacy marker/user-data directory",
+                        "pass":  true,
+                        "detail":  "removed=True"
+                    },
+                    {
+                        "name":  "Pre-existing marker and settings bytes are unchanged after cleanup",
+                        "pass":  true,
+                        "detail":  ""
+                    },
+                    {
+                        "name":  "Existing marker collision fails without overwriting",
+                        "pass":  true,
+                        "detail":  "threw=True"
+                    },
+                    {
+                        "name":  "Interrupted QA execution cleans up own marker in finally and preserves user data",
+                        "pass":  true,
+                        "detail":  "interrupted=True"
+                    },
+                    {
+                        "name":  "User-data directory is never deleted",
+                        "pass":  true,
+                        "detail":  "exists=True"
+                    },
+                    {
+                        "name":  "Unsafe marker name outside userData is rejected",
+                        "pass":  true,
+                        "detail":  "rejected=True"
+                    }
+                ]
+}

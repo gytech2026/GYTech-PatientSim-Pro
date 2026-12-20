@@ -1,0 +1,22 @@
+{
+  "schema": "gytech-msix-identity-validation.v1",
+  "generatedAt": "2026-12-20T13:56:56.896Z",
+  "expectedPublisherDisplayName": "GYTech | Digital Services Solutions",
+  "providedFields": {
+    "identityName": "present",
+    "publisher": "present",
+    "displayName": "present",
+    "productId": "present",
+    "publisherDisplayName": "present"
+  },
+  "identity": {
+    "identityName": "GYTechDigitalServicesSolu.GYTechPatientSimPro",
+    "publisher": "CN=D2C9AE3F-0891-4B86-8DAB-2B57B876A9A9",
+    "displayName": "GYTech PatientSim Pro",
+    "productId": "9NQHGDWGPKBX",
+    "publisherDisplayName": "GYTech | Digital Services Solutions"
+  },
+  "valid": true,
+  "errors": [],
+  "note": "Only validated owner-provided Partner Center identity values are written here. Missing identity fails closed; no values are fabricated."
+}

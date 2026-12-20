@@ -76,6 +76,30 @@ jobs:
             tests/*.txt
             assets/screenshots/
 
+  signing-and-msix-unit-tests:
+    name: Signing gate and MSIX unit tests (Windows)
+    runs-on: windows-2025
+    needs: validate
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install declared dependencies
+        run: npm ci
+      - name: Authenticode/signing-evidence regression fixtures
+        run: npm run test:signing-gates
+      - name: MSIX identity and package-verifier regression fixtures
+        run: npm run test:msix
+      - name: QA marker safety regression fixtures
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-qa-marker-safety.ps1
+
   # Ubuntu 26.04 is migrating in as the next LTS image. Run the non-desktop
   # checks there to catch incompatibilities early without making the migration
   # block the supported production path (ubuntu-24.04).
@@ -106,11 +130,11 @@ jobs:
   status:
     name: CI result
     runs-on: ubuntu-24.04
-    needs: [validate, browser-tests]
+    needs: [validate, browser-tests, signing-and-msix-unit-tests]
     if: always()
     steps:
       - name: Require all checks
-        if: ${{ needs.validate.result != 'success' || needs.browser-tests.result != 'success' }}
+        if: ${{ needs.validate.result != 'success' || needs.browser-tests.result != 'success' || needs.signing-and-msix-unit-tests.result != 'success' }}
         run: |
           echo "One or more CI jobs did not pass."
           exit 1

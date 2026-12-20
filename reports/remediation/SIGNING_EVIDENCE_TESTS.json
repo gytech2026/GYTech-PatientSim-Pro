@@ -1,0 +1,116 @@
+{
+  "schema": "gytech-signing-evidence-tests.v1",
+  "generatedAt": "2026-12-20T13:39:36.387Z",
+  "summary": {
+    "passed": 21,
+    "failed": 0,
+    "total": 21
+  },
+  "results": [
+    {
+      "name": "Baseline valid signature evidence passes exact artifact binding",
+      "pass": true,
+      "detail": "valid=true errors=none"
+    },
+    {
+      "name": "Missing signature report fails",
+      "pass": true,
+      "detail": "valid=false errors=SIGNATURE-REPORT.json is missing or could not be parsed."
+    },
+    {
+      "name": "Version mismatch fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature report version does not match package version."
+    },
+    {
+      "name": "summary.allValid=false fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature summary.allValid is not true."
+    },
+    {
+      "name": "Summary valid < total fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature valid count does not equal total entries."
+    },
+    {
+      "name": "Empty signature report fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature report has no checked files (summary.total must be > 0)."
+    },
+    {
+      "name": "summary.allTimestamped=false fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature summary.allTimestamped is not true."
+    },
+    {
+      "name": "summary.allCodeSigningEku=false fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature summary.allCodeSigningEku is not true."
+    },
+    {
+      "name": "summary.allSignersValidAtTimestamp=false fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature summary.allSignersValidAtTimestamp is not true."
+    },
+    {
+      "name": "Entry status Invalid fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "Entry SignTool verification false fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "Entry SignTool exit code non-zero fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "Entry timestamped=false fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "Entry code-signing EKU false fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "timestamped=true cannot substitute for signerValidAtTimestamp=false",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "Missing SHA-256 evidence fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "Malformed SHA-256 evidence fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    },
+    {
+      "name": "Signature evidence SHA-256 mismatch with built MSI fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature evidence SHA-256 does not exactly match built artifact GYTech-PatientSim-Pro-x64-v1.0.2.msi."
+    },
+    {
+      "name": "Missing Setup EXE signature evidence fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature summary.total does not match entries length."
+    },
+    {
+      "name": "Evidence entry for wrong artifact name fails",
+      "pass": true,
+      "detail": "valid=false errors=Signature evidence is missing the entry for required artifact GYTech-PatientSim-Pro-Setup-v1.0.2.exe."
+    },
+    {
+      "name": "Missing required file evidence fails",
+      "pass": true,
+      "detail": "valid=false errors=At least one signature report entry fails a mandatory policy condition."
+    }
+  ]
+}

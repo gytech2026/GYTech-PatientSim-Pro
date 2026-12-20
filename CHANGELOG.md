@@ -24,6 +24,84 @@ Copyright © 2026 GYTech. All Rights Reserved.
 
 ---
 
+## [1.0.2] — 2026-12-20 (UNRELEASED — Microsoft Store release preparation)
+
+**Status:** artifacts built locally and validated, but **not published** and not
+Microsoft Store-submittable because trusted Authenticode code signing has not been
+applied. `v1.0.1` remains the latest published stable release.
+
+### Added
+
+- Microsoft Store MSI/EXE submission preparation: staging, build manifest,
+  SHA-256 checksums, Authenticode verification script, Windows installer QA
+  script, and a manual, signing-gated Store release workflow.
+- Microsoft Store **MSIX migration** through the official Microsoft Store
+  Developer CLI (`msstore init` / `msstore package`) Electron integration:
+  manual `microsoft-store-msix.yml`, fail-closed owner identity gate, project/
+  package verification (identity, version `1.0.2.0`, x64, executable, assets,
+  `runFullTrust`, unsigned Store-only artifact, SHA-256), WACK runner, and
+  staging/checksum manifest. No production MSIX built yet — actual Partner
+  Center identity is not supplied; no Store submission/publish action exists.
+- Store handoff, security audit, compatibility, QA, signing and release
+  checklist reports under `reports/microsoft-store/`.
+- v1.0.2 release notes with Windows x64 platform, install, checksum, privacy,
+  security and medical-disclaimer disclosures.
+
+### Changed
+
+- Version bumped to **1.0.2** in package metadata, application UI/state,
+  CITATION.cff, installers (MSI ProductVersion `1.0.2.0`) and documentation.
+- Windows packaging config now signs all packaged `.exe`/`.dll` PE files with
+  SHA-256 and an RFC 3161 timestamp when a trusted certificate is supplied via
+  CI secrets; local unsigned builds remain possible.
+- Privacy, support, security and update documentation synchronized with the
+  actual configured GitHub Releases update checker and published v1.0.1 state.
+
+### Fixed
+
+- Desktop IPC handlers now reject requests from frames other than the
+  `app://gytech/` application frame (defense in depth).
+- Authenticode policy now requires **signerValidAtTimestamp=true** (embedded
+  signer certificate validity window at the SignTool-verified timestamp);
+  timestamped=true can no longer substitute for it. SHA-256/EKU/SignTool/trust/
+  missing-file conditions are all mandatory; MSI/Setup evidence must exactly
+  match the built SHA-256. Regression fixtures cover every failure condition.
+- Windows installer QA now uses a unique exclusively-created marker file per run
+  with exception-safe cleanup; pre-existing user files and any legacy marker are
+  preserved, collisions fail without overwrite, and the user-data directory is
+  never deleted.
+
+### Security
+
+- No Microsoft Store certification, approval, or trusted signing is claimed.
+  Microsoft Store submission remains **blocked pending trusted code signing**.
+- **Electron upgraded from end-of-life 34.1.1 to supported stable 45.8.2**
+  (Chromium 156, bundled Node 24.22.0, support through 2027-04-27). `npm audit`
+  now reports **0 critical, 0 high, 12 moderate** (electron-builder dev tooling
+  only); the Electron runtime entry and `extract-zip` are gone. A bounded
+  `tar` override to 8.1.10 was required for the dev-only packaging toolchain and
+  verified by a full Windows rebuild. Details:
+  `reports/remediation/ELECTRON_UPGRADE_REPORT.md` and
+  `reports/remediation/DEPENDENCY_SECURITY_AUDIT.md`.
+- New complete dependency audit gate (`scripts/dependency-security-audit.mjs`)
+  replaces the old `|| true` workflow steps: full-tree critical/high findings,
+  production findings and Electron runtime support/advisories fail CI; evidence
+  reports are uploaded as workflow artifacts.
+- Electron 45 harness compatibility: deep-test window foreground/occlusion
+  switches and deterministic simulation stepping; UI/desktop harness waits for
+  first rendered vitals instead of fixed sleeps. Assertions are unchanged.
+- Signing gate hardened: verification now requires a verified timestamp and
+  records SHA-256 per file; staging requires matching version/hash/Valid/SignTool/
+  timestamp evidence for MSI/Setup EXE; CI uses `forceCodeSigning=true`; legacy
+  release workflow no longer supports overwriting existing releases (`--clobber`
+  removed).
+- Privacy policy clarified (default-on six-hour GitHub Releases check, manual
+  Check Now, disable option, exact data sent/not sent, GitHub independent logging,
+  notify-then-download only); policy publication on `main` remains an owner merge
+  action, not marked complete.
+
+---
+
 ## [1.0.1] — 2026-11-09
 
 **Status:** first stable public release. Windows 11 x64 packages published on

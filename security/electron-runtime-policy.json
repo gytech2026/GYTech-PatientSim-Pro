@@ -1,0 +1,17 @@
+{
+  "schema": "gytech-electron-runtime-policy.v1",
+  "reviewedAt": "2026-12-20",
+  "electronVersion": "45.8.2",
+  "majorLine": "45",
+  "supportStatus": "stable",
+  "latestStableAtReview": "45.8.2",
+  "supportedMajorLinesAtReview": ["43", "44", "45"],
+  "eolDate": "2027-04-27",
+  "chromiumVersion": "156",
+  "bundledNode": "24.22.0",
+  "releasePublishedAt": "2026-12-18T04:10:59Z",
+  "scheduleSource": "https://releases.electronjs.org/schedule.json",
+  "releaseSource": "https://github.com/electron/electron/releases/tag/v45.8.2",
+  "supportPolicy": "https://www.electronjs.org/docs/latest/tutorial/electron-timelines",
+  "policy": "Electron support covers the latest three stable major lines. 34.1.1 reached EOL 2025-06-23; 45.8.2 was the latest stable at review time and is supported until 2027-04-27."
+}

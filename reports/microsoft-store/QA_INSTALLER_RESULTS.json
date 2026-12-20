@@ -1,0 +1,392 @@
+﻿{
+    "schema":  "gytech-patientsim-installer-qa.v1",
+    "generatedAt":  "2026-12-20T13:29:24.5401425Z",
+    "machine":  {
+                    "os":  "Microsoft Windows 11 Home Single Language",
+                    "osVersion":  "10.0.26300",
+                    "osBuild":  "26300",
+                    "architecture":  "AMD64",
+                    "powershell":  "5.1.26100.10248"
+                },
+    "installers":  {
+                       "msi":  "\u003crepo\u003e\\release\\GYTech-PatientSim-Pro-x64-v1.0.2.msi",
+                       "exe":  "\u003crepo\u003e\\release\\GYTech-PatientSim-Pro-Setup-v1.0.2.exe",
+                       "previousMsi":  "\u003crepo\u003e\\release\\GYTech-PatientSim-Pro-x64-v1.0.1.msi"
+                   },
+    "silentParameters":  {
+                             "msiInstall":  "msiexec /i \"\u003cmsi\u003e\" /qn /norestart",
+                             "msiUninstall":  "msiexec /x \"\u003cmsi\u003e\" /qn /norestart",
+                             "nsisInstall":  "\"\u003cSetup.exe\u003e\" /S",
+                             "nsisUninstall":  "\"\u003cUninstall GYTech PatientSim Pro.exe\u003e\" /S"
+                         },
+    "summary":  {
+                    "passed":  72,
+                    "failed":  0,
+                    "total":  72
+                },
+    "results":  [
+                    {
+                        "name":  "User-data marker seeded before installation",
+                        "pass":  true,
+                        "details":  "marker=%APPDATA%\\GYTech PatientSim Pro\\microsoft-store-qa-marker.2c524bada2014abd92af91a98edeb5cb.txt"
+                    },
+                    {
+                        "name":  "Fresh MSI silent install (/qn) exits 0",
+                        "pass":  true,
+                        "details":  "msiexec exit=0"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — exactly one Add/Remove Programs entry",
+                        "pass":  true,
+                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{A95A46B1-6E20-4ECF-BB13-D6A33CAAA39D}]"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — DisplayVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "DisplayVersion=1.0.2.0; Publisher=GYTech; DisplayName=GYTech PatientSim Pro"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — Publisher is GYTech",
+                        "pass":  true,
+                        "details":  "Publisher=GYTech"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — installed executable exists",
+                        "pass":  true,
+                        "details":  "exe=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — installed executable FileVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "FileVersion=1.0.2; ProductVersion=1.0.2.0"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — Start Menu and Desktop shortcuts point to the installed EXE",
+                        "pass":  true,
+                        "details":  "desktop=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe; startMenu=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — installed app smoke launch",
+                        "pass":  true,
+                        "details":  "\"updateStatus\": \"Stable-release update checks are enabled. No automatic installation will occur.\", |   \"pass\": true | Desktop smoke test passed."
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — no Windows service installed",
+                        "pass":  true,
+                        "details":  "serviceCount=0"
+                    },
+                    {
+                        "name":  "Fresh MSI v1.0.2 — no automatic startup registration",
+                        "pass":  true,
+                        "details":  "runEntries=0"
+                    },
+                    {
+                        "name":  "User-data marker present after MSI install",
+                        "pass":  true,
+                        "details":  "markerExists=True"
+                    },
+                    {
+                        "name":  "MSI silent uninstall (/qn) exits 0",
+                        "pass":  true,
+                        "details":  "msiexec exit=0"
+                    },
+                    {
+                        "name":  "After MSI uninstall — no install remains in Add/Remove Programs",
+                        "pass":  true,
+                        "details":  "count=0: "
+                    },
+                    {
+                        "name":  "After MSI uninstall — installed executable removed",
+                        "pass":  true,
+                        "details":  "checked=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "After MSI uninstall — shortcuts removed",
+                        "pass":  true,
+                        "details":  "desktopExists=False; startMenuExists=False"
+                    },
+                    {
+                        "name":  "User-data marker preserved after MSI uninstall",
+                        "pass":  true,
+                        "details":  "markerExists=True"
+                    },
+                    {
+                        "name":  "MSI silent reinstall exits 0",
+                        "pass":  true,
+                        "details":  "msiexec exit=0"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — exactly one Add/Remove Programs entry",
+                        "pass":  true,
+                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{A95A46B1-6E20-4ECF-BB13-D6A33CAAA39D}]"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — DisplayVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "DisplayVersion=1.0.2.0; Publisher=GYTech; DisplayName=GYTech PatientSim Pro"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — Publisher is GYTech",
+                        "pass":  true,
+                        "details":  "Publisher=GYTech"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — installed executable exists",
+                        "pass":  true,
+                        "details":  "exe=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — installed executable FileVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "FileVersion=1.0.2; ProductVersion=1.0.2.0"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — Start Menu and Desktop shortcuts point to the installed EXE",
+                        "pass":  true,
+                        "details":  "desktop=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe; startMenu=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — installed app smoke launch",
+                        "pass":  true,
+                        "details":  "\"updateStatus\": \"Stable-release update checks are enabled. No automatic installation will occur.\", |   \"pass\": true | Desktop smoke test passed."
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — no Windows service installed",
+                        "pass":  true,
+                        "details":  "serviceCount=0"
+                    },
+                    {
+                        "name":  "Reinstalled MSI v1.0.2 — no automatic startup registration",
+                        "pass":  true,
+                        "details":  "runEntries=0"
+                    },
+                    {
+                        "name":  "MSI silent uninstall after reinstall exits 0",
+                        "pass":  true,
+                        "details":  "msiexec exit=0"
+                    },
+                    {
+                        "name":  "Previous v1.0.1 MSI silent install exits 0",
+                        "pass":  true,
+                        "details":  "msiexec exit=0"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — exactly one Add/Remove Programs entry",
+                        "pass":  true,
+                        "details":  "count=1: 1.0.1.0 [MsiExec.exe /X{58757651-A551-469F-B621-D82922AC85E9}]"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — DisplayVersion 1.0.1",
+                        "pass":  true,
+                        "details":  "DisplayVersion=1.0.1.0; Publisher=GYTech; DisplayName=GYTech PatientSim Pro"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — Publisher is GYTech",
+                        "pass":  true,
+                        "details":  "Publisher=GYTech"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — installed executable exists",
+                        "pass":  true,
+                        "details":  "exe=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — installed executable FileVersion 1.0.1",
+                        "pass":  true,
+                        "details":  "FileVersion=1.0.1; ProductVersion=1.0.1.0"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — Start Menu and Desktop shortcuts point to the installed EXE",
+                        "pass":  true,
+                        "details":  "desktop=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe; startMenu=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — installed app smoke launch",
+                        "pass":  true,
+                        "details":  "\"updateStatus\": \"Stable-release update checks are enabled. No automatic installation will occur.\", |   \"pass\": true | Desktop smoke test passed."
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — no Windows service installed",
+                        "pass":  true,
+                        "details":  "serviceCount=0"
+                    },
+                    {
+                        "name":  "Baseline MSI v1.0.1 — no automatic startup registration",
+                        "pass":  true,
+                        "details":  "runEntries=0"
+                    },
+                    {
+                        "name":  "Upgrade install v1.0.2 over v1.0.1 exits 0",
+                        "pass":  true,
+                        "details":  "msiexec exit=0"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — exactly one Add/Remove Programs entry",
+                        "pass":  true,
+                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{A95A46B1-6E20-4ECF-BB13-D6A33CAAA39D}]"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — DisplayVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "DisplayVersion=1.0.2.0; Publisher=GYTech; DisplayName=GYTech PatientSim Pro"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — Publisher is GYTech",
+                        "pass":  true,
+                        "details":  "Publisher=GYTech"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — installed executable exists",
+                        "pass":  true,
+                        "details":  "exe=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — installed executable FileVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "FileVersion=1.0.2; ProductVersion=1.0.2.0"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — Start Menu and Desktop shortcuts point to the installed EXE",
+                        "pass":  true,
+                        "details":  "desktop=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe; startMenu=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — installed app smoke launch",
+                        "pass":  true,
+                        "details":  "\"updateStatus\": \"Stable-release update checks are enabled. No automatic installation will occur.\", |   \"pass\": true | Desktop smoke test passed."
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — no Windows service installed",
+                        "pass":  true,
+                        "details":  "serviceCount=0"
+                    },
+                    {
+                        "name":  "Upgraded MSI v1.0.2 — no automatic startup registration",
+                        "pass":  true,
+                        "details":  "runEntries=0"
+                    },
+                    {
+                        "name":  "User-data marker preserved across MSI upgrade",
+                        "pass":  true,
+                        "details":  "markerExists=True"
+                    },
+                    {
+                        "name":  "MSI uninstall after upgrade exits 0",
+                        "pass":  true,
+                        "details":  "msiexec exit=0"
+                    },
+                    {
+                        "name":  "After upgraded MSI uninstall — no install remains in Add/Remove Programs",
+                        "pass":  true,
+                        "details":  "count=0: "
+                    },
+                    {
+                        "name":  "After upgraded MSI uninstall — installed executable removed",
+                        "pass":  true,
+                        "details":  "checked=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "After upgraded MSI uninstall — shortcuts removed",
+                        "pass":  true,
+                        "details":  "desktopExists=False; startMenuExists=False"
+                    },
+                    {
+                        "name":  "User-data marker preserved after upgraded MSI uninstall",
+                        "pass":  true,
+                        "details":  "markerExists=True"
+                    },
+                    {
+                        "name":  "NSIS Setup EXE silent install (/S) exits 0",
+                        "pass":  true,
+                        "details":  "setup exit=0"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — exactly one Add/Remove Programs entry",
+                        "pass":  true,
+                        "details":  "count=1: 1.0.2 [\"%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\Uninstall GYTech PatientSim Pro.exe\" /currentuser]"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — DisplayVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "DisplayVersion=1.0.2; Publisher=GYTech; DisplayName=GYTech PatientSim Pro"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — Publisher is GYTech",
+                        "pass":  true,
+                        "details":  "Publisher=GYTech"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — installed executable exists",
+                        "pass":  true,
+                        "details":  "exe=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — installed executable FileVersion 1.0.2",
+                        "pass":  true,
+                        "details":  "FileVersion=1.0.2; ProductVersion=1.0.2.0"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — Start Menu and Desktop shortcuts point to the installed EXE",
+                        "pass":  true,
+                        "details":  "desktop=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe; startMenu=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — installed app smoke launch",
+                        "pass":  true,
+                        "details":  "\"updateStatus\": \"Stable-release update checks are enabled. No automatic installation will occur.\", |   \"pass\": true | Desktop smoke test passed."
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — no Windows service installed",
+                        "pass":  true,
+                        "details":  "serviceCount=0"
+                    },
+                    {
+                        "name":  "NSIS v1.0.2 — no automatic startup registration",
+                        "pass":  true,
+                        "details":  "runEntries=0"
+                    },
+                    {
+                        "name":  "User-data marker present after NSIS install",
+                        "pass":  true,
+                        "details":  "markerExists=True"
+                    },
+                    {
+                        "name":  "NSIS uninstaller found from Add/Remove Programs",
+                        "pass":  true,
+                        "details":  "uninstaller=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\Uninstall GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "NSIS silent uninstall (/S) removes registration",
+                        "pass":  true,
+                        "details":  "uninstaller exit=0; gone=True"
+                    },
+                    {
+                        "name":  "After NSIS uninstall — no install remains in Add/Remove Programs",
+                        "pass":  true,
+                        "details":  "count=0: "
+                    },
+                    {
+                        "name":  "After NSIS uninstall — installed executable removed",
+                        "pass":  true,
+                        "details":  "checked=%LOCALAPPDATA%\\Programs\\GYTech PatientSim Pro\\GYTech PatientSim Pro.exe"
+                    },
+                    {
+                        "name":  "After NSIS uninstall — shortcuts removed",
+                        "pass":  true,
+                        "details":  "desktopExists=False; startMenuExists=False"
+                    },
+                    {
+                        "name":  "User-data marker preserved after NSIS uninstall",
+                        "pass":  true,
+                        "details":  "markerExists=True"
+                    },
+                    {
+                        "name":  "QA marker file removed; user-data directory left intact",
+                        "pass":  true,
+                        "details":  "userDataDirExists=True"
+                    }
+                ],
+    "userDataPreserved":  true,
+    "finalInstalledApps":  "",
+    "logs":  "\u003crepo\u003e\\reports\\microsoft-store\\installer-logs"
+}

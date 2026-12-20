@@ -43,3 +43,6 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 coverage/
+
+# Local Microsoft Store installer QA logs (reports remain tracked)
+reports/microsoft-store/installer-logs/

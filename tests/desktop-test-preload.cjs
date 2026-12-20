@@ -19,7 +19,7 @@ const appInfo = {
   name: 'GYTech PatientSim Pro',
   productName: 'GYTech PatientSim Pro',
   description: 'Advanced Patient Vital Signs Monitor & Defibrillator Simulator',
-  version: '1.0.1',
+  version: '1.0.2',
   publisher: 'GYTech',
   copyright: 'Copyright © 2026 GYTech. All Rights Reserved.',
   licenseStatus: 'Apache-2.0',
@@ -53,7 +53,7 @@ function record(action, detail = '') {
 const updateResult = {
   'update-available': {
     status: 'update-available',
-    currentVersion: '1.0.0',
+    currentVersion: '1.0.2',
     latestVersion: '1.1.0',
     releaseName: 'Synthetic fixture release',
     releaseUrl: 'https://github.com/fixture-owner/fixture-repo/releases/tag/v1.1.0',
@@ -63,23 +63,23 @@ const updateResult = {
   },
   'up-to-date': {
     status: 'up-to-date',
-    currentVersion: '1.0.0',
-    latestVersion: '1.0.0',
-    message: 'You are running the latest stable version (1.0.0).',
+    currentVersion: '1.0.2',
+    latestVersion: '1.0.2',
+    message: 'You are running the latest stable version (1.0.2).',
   },
   error: {
     status: 'error',
-    currentVersion: '1.0.0',
+    currentVersion: '1.0.2',
     message: 'Unable to check for updates while offline or unavailable. You can continue using the simulator.',
   },
   'no-release': {
     status: 'no-release',
-    currentVersion: '1.0.0',
+    currentVersion: '1.0.2',
     message: 'No stable release has been published for GYTech PatientSim Pro yet. You can check the official Releases page manually.',
   },
 }[scenario] || {
   status: 'error',
-  currentVersion: '1.0.0',
+  currentVersion: '1.0.2',
   message: 'Unknown synthetic test scenario.',
 };
 

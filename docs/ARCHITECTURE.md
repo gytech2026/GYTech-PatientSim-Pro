@@ -1,6 +1,6 @@
 # Architecture — GYTech PatientSim Pro
 
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > Educational simulation only. Not a medical device. See
@@ -339,7 +339,7 @@ See [SECURITY.md](../SECURITY.md).
 
 ## 15. Desktop shell
 
-The Electron 34.1.1 desktop shell wraps the same renderer. It does not fork the
+The Electron 45.8.2 desktop shell wraps the same renderer. It does not fork the
 simulation modules.
 
 ```mermaid
