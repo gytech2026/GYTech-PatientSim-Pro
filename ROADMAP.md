@@ -90,8 +90,8 @@ not imply clinical validation or regulatory approval.
 - 🟡 **Screenshot documentation review** — screenshots are genuine captures, but
   the owner must review final presentation before publication.
 - ✅ **Official update repository configuration** — `desktop/update-config.json`
-  points at `gytech2026/GYTech-PatientSim-Pro`; v1.0.1 is the latest published
-  stable GitHub Release; v1.0.2 is prepared but unpublished pending code signing.
+  points at `gytech2026/GYTech-PatientSim-Pro`; v1.0.2 is the latest published
+  stable GitHub Release; Microsoft Store submission is pending verification.
 - 🟡 **Linux and macOS desktop builds** — build configuration is prepared but was
   not executed on the Windows host.
 - 🟡 **Code signing / macOS notarisation** — no certificates or Apple credentials
@@ -152,9 +152,9 @@ See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) and
 - CI browser tests require Electron and a display/virtual display.
 - Windows build only verified on Windows 11 x64; Linux/macOS packages are
   unverified.
-- Update channel is configured for `gytech2026/GYTech-PatientSim-Pro`; v1.0.1 is
-  the latest published stable release and v1.0.2 is prepared but unpublished. The
-  live end-to-end update flow has not been exercised in this workspace.
+- Update channel is configured for `gytech2026/GYTech-PatientSim-Pro`; v1.0.2 is
+  the latest published stable release. The live end-to-end update flow has not
+  been exercised in this workspace.
 - Windows binaries are unsigned; macOS builds are unsigned/not notarised.
 
 ---
@@ -175,9 +175,10 @@ See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) and
 - Owner authorization to publish.
 
 The v1.0.1 stable release satisfied licensing, repository, and release-note
-criteria. v1.0.2 adds Microsoft Store preparation but remains **unpublished and
-blocked pending trusted code signing**; CI verification, native Linux/macOS
-validation, and verified contacts remain open.
+criteria. v1.0.2 is now **published stable on GitHub** with the MSIX production
+build validated from protected `main`; the owner-managed Microsoft Store
+submission is **pending verification**. Native Linux/macOS validation and
+verified contacts remain open.
 
 ---
 

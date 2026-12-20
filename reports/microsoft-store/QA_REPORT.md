@@ -1,5 +1,10 @@
 # QA Report — GYTech PatientSim Pro v1.0.2 Windows x64
 
+> **Historical pre-release QA snapshot — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
+> submission is **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](../remediation/POST_RELEASE_STATUS_UPDATE.md).
+
 **Date:** 2026-12-20 (Asia/Singapore)  
 **Result:** Automated suite **75/75 PASS**; Windows installer QA **72/72 PASS**; Authenticode signing **FAILED/BLOCKED** (9 unsigned files).  
 **Overall release gate:** **BLOCKED — Microsoft Store submission requires trusted code signing.**

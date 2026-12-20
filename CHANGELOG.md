@@ -8,7 +8,8 @@ Copyright © 2026 GYTech. All Rights Reserved.
 
 > Release dates are recorded for published releases. The `1.0.0` entry below
 > describes the original repository release candidate; it was published as a
-> prerelease and is retained for history. `1.0.1` is the first stable release.
+> prerelease and is retained for history. `1.0.1` was the first stable release;
+> `1.0.2` is the current published stable release.
 
 ## [Unreleased]
 
@@ -24,11 +25,12 @@ Copyright © 2026 GYTech. All Rights Reserved.
 
 ---
 
-## [1.0.2] — 2026-12-20 (UNRELEASED — Microsoft Store release preparation)
+## [1.0.2] — 2026-12-20 (RELEASED — GitHub stable; Microsoft Store pending verification)
 
-**Status:** artifacts built locally and validated, but **not published** and not
-Microsoft Store-submittable because trusted Authenticode code signing has not been
-applied. `v1.0.1` remains the latest published stable release.
+**Status:** published as a stable GitHub Release on 2026-12-20 (tag `v1.0.2`).
+Windows x64 MSI, Setup EXE and Portable ZIP assets are available from the release.
+The Microsoft Store MSIX submission is **pending verification**; Store approval
+and availability are not yet claimed. The GitHub installers remain unsigned.
 
 ### Added
 
@@ -40,8 +42,11 @@ applied. `v1.0.1` remains the latest published stable release.
   manual `microsoft-store-msix.yml`, fail-closed owner identity gate, project/
   package verification (identity, version `1.0.2.0`, x64, executable, assets,
   `runFullTrust`, unsigned Store-only artifact, SHA-256), WACK runner, and
-  staging/checksum manifest. No production MSIX built yet — actual Partner
-  Center identity is not supplied; no Store submission/publish action exists.
+  staging/checksum manifest. The production MSIX was built from protected `main`
+  with the official Partner Center identity; Microsoft Store status is pending
+  verification. The workflow contains no Store submission/publish action.
+- Branded AppX tile resources generated from the official GYTech icon, with
+  automated exact-dimension checks and the final 39/39 package validation.
 - Store handoff, security audit, compatibility, QA, signing and release
   checklist reports under `reports/microsoft-store/`.
 - v1.0.2 release notes with Windows x64 platform, install, checksum, privacy,
@@ -55,7 +60,7 @@ applied. `v1.0.1` remains the latest published stable release.
   SHA-256 and an RFC 3161 timestamp when a trusted certificate is supplied via
   CI secrets; local unsigned builds remain possible.
 - Privacy, support, security and update documentation synchronized with the
-  actual configured GitHub Releases update checker and published v1.0.1 state.
+  actual configured GitHub Releases update checker and the published v1.0.2 state.
 
 ### Fixed
 
@@ -74,7 +79,9 @@ applied. `v1.0.1` remains the latest published stable release.
 ### Security
 
 - No Microsoft Store certification, approval, or trusted signing is claimed.
-  Microsoft Store submission remains **blocked pending trusted code signing**.
+  The owner-managed Microsoft Store submission is **pending verification**.
+  GitHub installers are unsigned; Microsoft Store handles Store MSIX distribution
+  signing only after approval.
 - **Electron upgraded from end-of-life 34.1.1 to supported stable 45.8.2**
   (Chromium 156, bundled Node 24.22.0, support through 2027-04-27). `npm audit`
   now reports **0 critical, 0 high, 12 moderate** (electron-builder dev tooling

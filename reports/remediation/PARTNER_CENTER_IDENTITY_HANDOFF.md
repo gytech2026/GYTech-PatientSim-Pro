@@ -1,5 +1,10 @@
 # Partner Center Identity Handoff — GYTech PatientSim Pro v1.0.2 MSIX
 
+> **Historical pre-release snapshot — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
+> submission is **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
+
 **Date:** 2026-12-20 (Asia/Singapore)
 **Repository:** `gytech2026/GYTech-PatientSim-Pro`
 **Branch:** `release/microsoft-store-msix-v1.0.2`

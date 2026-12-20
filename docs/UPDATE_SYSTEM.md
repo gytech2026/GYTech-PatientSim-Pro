@@ -13,9 +13,9 @@ does not silently download, execute, or install updates.
 | Update version/metadata validation | **IMPLEMENTED** and **TESTED** with synthetic fixtures |
 | Update notification / error handling | **TESTED** with a synthetic bridge |
 | Official update repository | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro` |
-| Latest published stable GitHub Release | **v1.0.1** (published 2026-11-09) |
-| v1.0.2 release candidate | **PREPARED, UNPUBLISHED** — awaiting trusted code signing; an installed v1.0.2 build sees the current published v1.0.1 release as older and reports up-to-date until v1.0.2 is published |
-| Live GitHub Release check | **IMPLEMENTED**; the configured API reports v1.0.1 as the latest stable release |
+| Latest published stable GitHub Release | **v1.0.2** (published 2026-12-20) |
+| v1.0.2 Microsoft Store status | **PENDING VERIFICATION** — owner-managed Store submission; not yet approved or available on the Store; workflows never submit or publish |
+| Live GitHub Release check | **IMPLEMENTED**; the configured API reports v1.0.2 as the latest stable release |
 | Live update flow against the published release | **NOT YET EXERCISED END-TO-END** in this workspace |
 | Automatic download/installation | **DELIBERATELY NOT IMPLEMENTED** for any package format |
 
@@ -124,13 +124,13 @@ The desktop harness used a **synthetic fixture bridge** to verify:
 The synthetic fixture values are test data only and are not presented as an
 official release.
 
-The configured endpoint returns **v1.0.1** (HTTP 200) for `releases/latest`; the
+The configured endpoint returns **v1.0.2** (HTTP 200) for `releases/latest`; the
 older v1.0.0 GitHub Release is marked as a prerelease, so it is correctly ignored
 as a stable update. The in-app live flow has **not** been exercised end-to-end in
 this workspace. Do not describe the live update channel as verified until the
 manual steps below are performed.
 
-## Manual verification against the published v1.0.1 release
+## Manual verification against the published v1.0.2 release
 
 1. Publish a real stable GitHub Release with a semantic version tag.
 2. Ensure the release is not a draft/prerelease and has its notes filled in.

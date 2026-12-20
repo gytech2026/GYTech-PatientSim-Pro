@@ -1,5 +1,10 @@
 # Final Remediation Report — GYTech PatientSim Pro v1.0.2 / PR #7
 
+> **Historical pre-release snapshot — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
+> submission is **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
+
 **Date:** 2026-12-20 (Asia/Singapore)
 **Branch:** `release/microsoft-store-v1.0.2` → `main`
 **PR:** <https://github.com/gytech2026/GYTech-PatientSim-Pro/pull/7> (open, not merged)

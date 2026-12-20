@@ -123,9 +123,10 @@ The workflow has **not been executed on GitHub** from this workstation. Check th
 Actions run for the authoritative result after pushing; do not claim a build
 passed without a green workflow run.
 
-Tagging convention for a future authorised release (`v1.0.0` and `v1.0.1`
-already exist; do not move or recreate them. `v1.0.2` must not be tagged or
-published until trusted code signing and owner approval are complete):
+Tagging convention for a future authorised release (`v1.0.0`, `v1.0.1` and
+`v1.0.2` already exist; do not move or recreate them. v1.0.2 is published stable
+on GitHub and the Microsoft Store submission is pending verification. A future
+tag requires owner approval):
 
 ```bash
 # Only after owner approval, with the release commit reviewed
