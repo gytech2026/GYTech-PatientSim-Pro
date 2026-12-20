@@ -32,6 +32,8 @@ function Run-Diag([string]$label, [string[]]$arguments) {
 Run-Diag 'version' @('--version')
 Run-Diag 'apps list' @('apps','list')
 Run-Diag 'apps get 9NQHGDWGPKBX' @('apps','get','9NQHGDWGPKBX')
+Run-Diag 'apps list -v' @('apps','list','-v')
+Run-Diag 'apps get 9NQHGDWGPKBX -v' @('apps','get','9NQHGDWGPKBX','-v')
 Run-Diag 'init --help' @('init','--help')
 $outPath = Join-Path $root 'reports\remediation\MSSTORE_READONLY_DIAGNOSTICS.json'
 New-Item -ItemType Directory -Force -Path (Split-Path $outPath -Parent) | Out-Null
