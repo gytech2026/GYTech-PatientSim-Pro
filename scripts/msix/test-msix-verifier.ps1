@@ -10,11 +10,23 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Set-Location $root
 . (Join-Path $PSScriptRoot '..\lib\sha256.ps1')
+Add-Type -AssemblyName System.Drawing
 $verifier = Join-Path $PSScriptRoot 'verify-msix.ps1'
 $tempRoot = Join-Path $env:TEMP ("gytech-msix-synthetic-" + [guid]::NewGuid().ToString('N'))
 $baseDir = Join-Path $tempRoot 'base'
 New-Item -ItemType Directory -Force -Path (Join-Path $baseDir 'assets'), (Join-Path $baseDir 'app\resources') | Out-Null
-foreach ($asset in 'StoreLogo.png','Square150x150Logo.png','Square44x44Logo.png','Wide310x150Logo.png') { Set-Content -LiteralPath (Join-Path $baseDir "assets\$asset") -Value 'PNG-FIXTURE' -Encoding ascii }
+function New-TestPng([string]$path, [int]$width, [int]$height) {
+  $bitmap = New-Object System.Drawing.Bitmap($width, $height)
+  try {
+    $g = [System.Drawing.Graphics]::FromImage($bitmap)
+    try { $g.Clear([System.Drawing.Color]::FromArgb(255, 5, 11, 14)) } finally { $g.Dispose() }
+    $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+  } finally { $bitmap.Dispose() }
+}
+New-TestPng (Join-Path $baseDir 'assets\StoreLogo.png') 50 50
+New-TestPng (Join-Path $baseDir 'assets\Square44x44Logo.png') 44 44
+New-TestPng (Join-Path $baseDir 'assets\Square150x150Logo.png') 150 150
+New-TestPng (Join-Path $baseDir 'assets\Wide310x150Logo.png') 310 150
 $exe = Join-Path $baseDir 'app\GYTech PatientSim Pro.exe'; $fs = [IO.File]::Open($exe, [IO.FileMode]::Create); $fs.SetLength(1200000); $fs.Dispose()
 $asar = Join-Path $baseDir 'app\resources\app.asar'; $fs = [IO.File]::Open($asar, [IO.FileMode]::Create); $fs.SetLength(1200000); $fs.Dispose()
 $baseManifest = @'
@@ -75,6 +87,10 @@ try {
     @{ name = 'Wrong EntryPoint fails'; manifest = $baseManifest.Replace('EntryPoint="Windows.FullTrustApplication"','EntryPoint="Windows.FullTrustApplicationOther"'); files = $null },
     @{ name = 'Wrong executable path fails'; manifest = $baseManifest.Replace('Executable="app\GYTech PatientSim Pro.exe"','Executable="app\Wrong.exe"'); files = $null },
     @{ name = 'Missing executable file fails'; manifest = $baseManifest; files = { param($d) Remove-Item -LiteralPath (Join-Path $d 'app\GYTech PatientSim Pro.exe') -Force } },
+    @{ name = 'Wrong Square150x150Logo dimensions (300x300) fail'; manifest = $baseManifest; files = { param($d) New-TestPng (Join-Path $d 'assets\Square150x150Logo.png') 300 300 } },
+    @{ name = 'Wrong Wide310x150Logo dimensions (620x300) fail'; manifest = $baseManifest; files = { param($d) New-TestPng (Join-Path $d 'assets\Wide310x150Logo.png') 620 300 } },
+    @{ name = 'Wrong StoreLogo dimensions fail'; manifest = $baseManifest; files = { param($d) New-TestPng (Join-Path $d 'assets\StoreLogo.png') 51 51 } },
+    @{ name = 'Wrong Square44x44Logo dimensions fail'; manifest = $baseManifest; files = { param($d) New-TestPng (Join-Path $d 'assets\Square44x44Logo.png') 45 45 } },
     @{ name = 'Missing required logo asset fails'; manifest = $baseManifest; files = { param($d) Remove-Item -LiteralPath (Join-Path $d 'assets\StoreLogo.png') -Force } },
     @{ name = 'Present AppxSignature.p7x development signature fails' ; manifest = $baseManifest; files = { param($d) Set-Content -LiteralPath (Join-Path $d 'AppxSignature.p7x') -Value 'DEV-SIGNATURE-FIXTURE' -Encoding ascii } }
   )

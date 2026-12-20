@@ -45,6 +45,15 @@ function Get-EntryLength($zip, [string]$manifestPath) {
   if (-not $e) { return -1 }
   return [int64]$e.Length
 }
+function Get-ZipImageDimensions($zip, [string]$manifestPath) {
+  $e = Find-Entry $zip $manifestPath
+  if (-not $e) { return $null }
+  $stream = $e.Open()
+  try {
+    $image = [System.Drawing.Image]::FromStream($stream)
+    try { return @([int]$image.Width, [int]$image.Height) } finally { $image.Dispose() }
+  } catch { return $null } finally { $stream.Dispose() }
+}
 
 $report = [ordered]@{
   schema = 'gytech-msix-package-validation.v1'
@@ -73,6 +82,7 @@ try {
   }
   Add-Check 'Publisher Display Name is the exact owner-approved value' ($PublisherDisplayName -eq $expectedPdn) "expected=$expectedPdn; got=$PublisherDisplayName"
   Add-Type -AssemblyName System.IO.Compression.FileSystem
+  Add-Type -AssemblyName System.Drawing
   $zip = [System.IO.Compression.ZipFile]::OpenRead($item.FullName)
   $manifestEntry = Find-Entry $zip 'AppxManifest.xml'
   Add-Check 'AppxManifest.xml is included' ([bool]$manifestEntry) ''
@@ -125,12 +135,26 @@ try {
   foreach ($requiredAsset in @('assets\StoreLogo.png', 'assets\Square150x150Logo.png', 'assets\Square44x44Logo.png', 'assets\Wide310x150Logo.png')) {
     Add-Check "Required asset $requiredAsset is included" ((Get-EntryLength $zip $requiredAsset) -gt 0) "bytes=$(Get-EntryLength $zip $requiredAsset)"
   }
+  $assetDimensions = [ordered]@{}
+  foreach ($dimensionSpec in @(
+      @{ path = 'assets\Square150x150Logo.png'; width = 150; height = 150 },
+      @{ path = 'assets\Wide310x150Logo.png'; width = 310; height = 150 },
+      @{ path = 'assets\StoreLogo.png'; width = 50; height = 50 },
+      @{ path = 'assets\Square44x44Logo.png'; width = 44; height = 44 }
+    )) {
+    $dims = Get-ZipImageDimensions $zip $dimensionSpec.path
+    $ok = ($dims -and $dims[0] -eq $dimensionSpec.width -and $dims[1] -eq $dimensionSpec.height)
+    $actual = if ($dims) { "$($dims[0])x$($dims[1])" } else { 'missing/unreadable' }
+    $assetDimensions[$dimensionSpec.path] = $actual
+    Add-Check "Packaged asset $($dimensionSpec.path) is exactly $($dimensionSpec.width) x $($dimensionSpec.height)" $ok "actual=$actual expected=$($dimensionSpec.width)x$($dimensionSpec.height)"
+  }
   foreach ($asset in $assetPaths) { Add-Check "Manifest asset reference $asset resolves in package" ((Get-EntryLength $zip $asset) -gt 0) "bytes=$(Get-EntryLength $zip $asset)" }
 
   $report.package = [ordered]@{
     name = $item.Name; bytes = $item.Length; sha256 = $sha256; extension = $item.Extension
     entryCount = $zip.Entries.Count; hasAppxSignature = [bool]$sigEntry; unsignedStoreOnlyArtifact = (-not $sigEntry)
     appAsarBytes = Get-EntryLength $zip 'app/resources/app.asar'; executableBytes = Get-EntryLength $zip $ExpectedExecutable
+    assetDimensions = $assetDimensions
   }
 } catch {
   Add-Check 'MSIX validation completed without exception' $false $_.Exception.Message

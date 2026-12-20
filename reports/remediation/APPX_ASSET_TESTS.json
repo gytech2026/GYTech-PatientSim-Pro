@@ -1,0 +1,74 @@
+﻿{
+    "schema":  "gytech-appx-asset-tests.v1",
+    "generatedAt":  "2026-12-20T15:39:57.3833111Z",
+    "expected":  {
+                     "StoreLogo.png":  [
+                                           50,
+                                           50
+                                       ],
+                     "Square44x44Logo.png":  [
+                                                 44,
+                                                 44
+                                             ],
+                     "Square150x150Logo.png":  [
+                                                   150,
+                                                   150
+                                               ],
+                     "Wide310x150Logo.png":  [
+                                                 310,
+                                                 150
+                                             ]
+                 },
+    "summary":  {
+                    "passed":  9,
+                    "failed":  0,
+                    "total":  9
+                },
+    "results":  [
+                    {
+                        "name":  "Authoritative source icon is square 1024x1024",
+                        "pass":  true,
+                        "detail":  "source=build/icon.png 1024x1024"
+                    },
+                    {
+                        "name":  "StoreLogo.png exists",
+                        "pass":  true,
+                        "detail":  "D:\\Storage Space\\GYTech-PatientSim-Pro\\build\\appx\\StoreLogo.png"
+                    },
+                    {
+                        "name":  "StoreLogo.png is exactly 50 x 50",
+                        "pass":  true,
+                        "detail":  "actual=50x50 fileBytes=2499"
+                    },
+                    {
+                        "name":  "Square44x44Logo.png exists",
+                        "pass":  true,
+                        "detail":  "D:\\Storage Space\\GYTech-PatientSim-Pro\\build\\appx\\Square44x44Logo.png"
+                    },
+                    {
+                        "name":  "Square44x44Logo.png is exactly 44 x 44",
+                        "pass":  true,
+                        "detail":  "actual=44x44 fileBytes=2179"
+                    },
+                    {
+                        "name":  "Square150x150Logo.png exists",
+                        "pass":  true,
+                        "detail":  "D:\\Storage Space\\GYTech-PatientSim-Pro\\build\\appx\\Square150x150Logo.png"
+                    },
+                    {
+                        "name":  "Square150x150Logo.png is exactly 150 x 150",
+                        "pass":  true,
+                        "detail":  "actual=150x150 fileBytes=8083"
+                    },
+                    {
+                        "name":  "Wide310x150Logo.png exists",
+                        "pass":  true,
+                        "detail":  "D:\\Storage Space\\GYTech-PatientSim-Pro\\build\\appx\\Wide310x150Logo.png"
+                    },
+                    {
+                        "name":  "Wide310x150Logo.png is exactly 310 x 150",
+                        "pass":  true,
+                        "detail":  "actual=310x150 fileBytes=8962"
+                    }
+                ]
+}

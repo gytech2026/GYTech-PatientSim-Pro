@@ -76,6 +76,13 @@ msi:
   shortcutName: GYTech PatientSim Pro
   runAfterFinish: true
 
+# Microsoft Store AppX/MSIX target. Identity fields are written at build time by
+# `msstore init` from the actual Partner Center app; do not hard-code identity
+# here. Custom Store tile/logo PNGs are auto-discovered from build/appx
+# (generate from build/icon.png with scripts/msix/generate-appx-assets.ps1).
+appx:
+  artifactName: ${productName} ${version}.${ext}
+
 linux:
   icon: build/icons
   category: Education

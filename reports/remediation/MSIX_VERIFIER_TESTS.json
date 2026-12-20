@@ -1,11 +1,11 @@
 ﻿{
     "schema":  "gytech-msix-verifier-tests.v1",
-    "generatedAt":  "2026-12-20T13:45:11.2447540Z",
+    "generatedAt":  "2026-12-20T15:39:55.9012828Z",
     "testIdentity":  "TEST FIXTURE ONLY — not a production package",
     "summary":  {
-                    "passed":  20,
+                    "passed":  24,
                     "failed":  0,
-                    "total":  20
+                    "total":  24
                 },
     "results":  [
                     {
@@ -80,6 +80,26 @@
                     },
                     {
                         "name":  "Missing executable file fails",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong Square150x150Logo dimensions (300x300) fail",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong Wide310x150Logo dimensions (620x300) fail",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong StoreLogo dimensions fail",
+                        "pass":  true,
+                        "detail":  "exit=1"
+                    },
+                    {
+                        "name":  "Wrong Square44x44Logo dimensions fail",
                         "pass":  true,
                         "detail":  "exit=1"
                     },
