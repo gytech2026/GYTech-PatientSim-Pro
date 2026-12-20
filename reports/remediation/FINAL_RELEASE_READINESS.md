@@ -4,7 +4,7 @@
 **Repository:** `gytech2026/GYTech-PatientSim-Pro`
 **Branch:** `release/microsoft-store-msix-v1.0.2`
 **Base / PR #7 head:** `cbaf7cc34015085dcf0c02b6d024a02ea93922ff` (PR #7 verified still at this head; not merged; unchanged)
-**Implementation commit:** `__COMMIT_A__`
+**Implementation commit:** `66b8f6c8f428d7a6f35012f9aff470761af39614`
 **Final report/CI documentation commit:** the commit that records this exact hash on the branch (PR head)
 **Final delivery status: BLOCKED** — production Microsoft Store MSIX cannot be built until the owner supplies the actual Partner Center Product Identity values and automation credentials; no production MSIX, WACK result, Store listing approval, Microsoft certification or Store submission exists. The pipeline is implemented and test-fixture validated for owner review; do not claim Store submission readiness.
 
@@ -159,5 +159,5 @@ Production MSIX remains blocked by missing owner identity and Partner Center aut
 ## 9. Commit / PR / CI record
 
 - Base: `cbaf7cc34015085dcf0c02b6d024a02ea93922ff` (PR #7, preserved).
-- Implementation commit: `__COMMIT_A__` (all code/workflow/docs/new reports).
+- Implementation commit: `66b8f6c8f428d7a6f35012f9aff470761af39614` (all code/workflow/docs/new reports).
 - Final report/CI documentation commit: recorded after pushing this branch and opening the draft PR; see branch head and GitHub checks. No merge/tag/release performed.
