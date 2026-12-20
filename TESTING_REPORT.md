@@ -1,6 +1,6 @@
 # Testing and Validation Report — GYTech PatientSim Pro
 
-**Version:** 1.0.1 (release verification; the packaged-artefact table below records the earlier 1.0.0 build evidence)  
+**Version:** 1.0.2 (release preparation; the packaged-artefact tables below record the earlier 1.0.0/1.0.1 build evidence)  
 **Test date:** 2026-11-09  
 **Environment:** Windows 11 x64; Electron 34.1.1 (Chromium 132); electron-builder 26.18.1; Node.js development environment; NSIS/WiX tooling downloaded by electron-builder  
 **Copyright © 2026 GYTech. All Rights Reserved.**

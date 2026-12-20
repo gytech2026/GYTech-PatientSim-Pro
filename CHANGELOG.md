@@ -24,6 +24,44 @@ Copyright © 2026 GYTech. All Rights Reserved.
 
 ---
 
+## [1.0.2] — 2026-12-20 (UNRELEASED — Microsoft Store release preparation)
+
+**Status:** artifacts built locally and validated, but **not published** and not
+Microsoft Store-submittable because trusted Authenticode code signing has not been
+applied. `v1.0.1` remains the latest published stable release.
+
+### Added
+
+- Microsoft Store MSI/EXE submission preparation: staging, build manifest,
+  SHA-256 checksums, Authenticode verification script, Windows installer QA
+  script, and a manual, signing-gated Store release workflow.
+- Store handoff, security audit, compatibility, QA, signing and release
+  checklist reports under `reports/microsoft-store/`.
+- v1.0.2 release notes with Windows x64 platform, install, checksum, privacy,
+  security and medical-disclaimer disclosures.
+
+### Changed
+
+- Version bumped to **1.0.2** in package metadata, application UI/state,
+  CITATION.cff, installers (MSI ProductVersion `1.0.2.0`) and documentation.
+- Windows packaging config now signs all packaged `.exe`/`.dll` PE files with
+  SHA-256 and an RFC 3161 timestamp when a trusted certificate is supplied via
+  CI secrets; local unsigned builds remain possible.
+- Privacy, support, security and update documentation synchronized with the
+  actual configured GitHub Releases update checker and published v1.0.1 state.
+
+### Fixed
+
+- Desktop IPC handlers now reject requests from frames other than the
+  `app://gytech/` application frame (defense in depth).
+
+### Security
+
+- No Microsoft Store certification, approval, or trusted signing is claimed.
+  Microsoft Store submission remains **blocked pending trusted code signing**.
+
+---
+
 ## [1.0.1] — 2026-11-09
 
 **Status:** first stable public release. Windows 11 x64 packages published on

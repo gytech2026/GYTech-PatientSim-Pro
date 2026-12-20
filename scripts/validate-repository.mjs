@@ -50,7 +50,8 @@ const requiredDocs = [
   'docs/ARCHITECTURE.md', 'docs/USER_GUIDE.md', 'docs/SIMULATION_GUIDE.md',
   'docs/DEFIBRILLATOR_GUIDE.md', 'docs/ECG_GUIDE.md', 'docs/ALARM_GUIDE.md',
   'docs/TROUBLESHOOTING.md', 'docs/GITHUB_REPOSITORY_SETUP.md',
-  'docs/RELEASE_NOTES_v1.0.0.md', 'docs/RELEASE_NOTES_TEMPLATE.md',
+  'docs/RELEASE_NOTES_v1.0.0.md', 'docs/RELEASE_NOTES_v1.0.1.md',
+  'docs/RELEASE_NOTES_v1.0.2.md', 'docs/RELEASE_NOTES_TEMPLATE.md',
   'docs/SCREENSHOT_GUIDE.md', 'docs/DESKTOP_APPLICATION.md',
   'docs/CROSS_PLATFORM_BUILD.md', 'docs/UPDATE_SYSTEM.md',
 ];

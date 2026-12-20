@@ -13,7 +13,8 @@ does not silently download, execute, or install updates.
 | Update version/metadata validation | **IMPLEMENTED** and **TESTED** with synthetic fixtures |
 | Update notification / error handling | **TESTED** with a synthetic bridge |
 | Official update repository | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro` |
-| Current stable GitHub Release | **v1.0.1** (published 2026-11-09) |
+| Latest published stable GitHub Release | **v1.0.1** (published 2026-11-09) |
+| v1.0.2 release candidate | **PREPARED, UNPUBLISHED** — awaiting trusted code signing; an installed v1.0.2 build sees the current published v1.0.1 release as older and reports up-to-date until v1.0.2 is published |
 | Live GitHub Release check | **IMPLEMENTED**; the configured API reports v1.0.1 as the latest stable release |
 | Live update flow against the published release | **NOT YET EXERCISED END-TO-END** in this workspace |
 | Automatic download/installation | **DELIBERATELY NOT IMPLEMENTED** for any package format |

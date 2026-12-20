@@ -603,8 +603,20 @@ function createWindow() {
   });
 }
 
+function assertTrustedIpcSender(event) {
+  const trusted = Boolean(mainWindow && !mainWindow.isDestroyed()
+    && event.sender === mainWindow.webContents
+    && typeof event.senderFrame?.url === 'string'
+    && event.senderFrame.url.startsWith(`${APP_SCHEME}://${APP_HOST}/`));
+  if (!trusted) {
+    appendLog('warn', 'Rejected IPC request from an untrusted sender.');
+    throw new Error('Unauthorized IPC sender.');
+  }
+}
+
 function registerIpcHandlers() {
-  ipcMain.handle('gytech:get-app-info', () => {
+  ipcMain.handle('gytech:get-app-info', (event) => {
+    assertTrustedIpcSender(event);
     const updateConfig = getUpdateConfig();
     return {
       name: APP_NAME,
@@ -636,7 +648,8 @@ function registerIpcHandlers() {
   // Single-flight guard: renderer controls and the menu item can request a
   // check concurrently, but only one GitHub API request may run at a time.
   let updateCheckInFlight = null;
-  ipcMain.handle('gytech:check-updates', async () => {
+  ipcMain.handle('gytech:check-updates', async (event) => {
+    assertTrustedIpcSender(event);
     if (updateCheckInFlight) return updateCheckInFlight;
     updateCheckInFlight = (async () => {
       const result = await fetchLatestRelease();
@@ -651,6 +664,7 @@ function registerIpcHandlers() {
   });
 
   ipcMain.handle('gytech:open-external', async (event, url) => {
+    assertTrustedIpcSender(event);
     if (!isSafeExternalUrl(url)) {
       appendLog('warn', 'Rejected external URL not on the approved GitHub allowlist.');
       return { ok: false, message: 'This external link is not approved.' };
@@ -664,7 +678,8 @@ function registerIpcHandlers() {
     }
   });
 
-  ipcMain.handle('gytech:open-logs', async () => {
+  ipcMain.handle('gytech:open-logs', async (event) => {
+    assertTrustedIpcSender(event);
     try {
       fs.mkdirSync(logDirectory, { recursive: true });
       const result = await shell.openPath(logDirectory);
@@ -675,6 +690,7 @@ function registerIpcHandlers() {
   });
 
   ipcMain.handle('gytech:log', (event, payload) => {
+    assertTrustedIpcSender(event);
     if (!payload || typeof payload.message !== 'string') return { ok: false };
     const level = ['info', 'warn', 'error'].includes(payload.level) ? payload.level : 'info';
     appendLog(level, payload.message);

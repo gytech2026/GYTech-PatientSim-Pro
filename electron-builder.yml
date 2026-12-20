@@ -29,6 +29,16 @@ win:
   icon: build/icon.ico
   legalTrademarks: GYTech PatientSim Pro
   requestedExecutionLevel: asInvoker
+  # Sign every packaged executable/DLL (Electron runtime PE files included) when
+  # a trusted certificate is supplied through CSC_LINK/CSC_KEY_PASSWORD in CI.
+  # Local unsigned builds remain possible when no certificate is configured.
+  signExts:
+    - .exe
+    - .dll
+  signtoolOptions:
+    signingHashAlgorithms:
+      - sha256
+    rfc3161TimeStampServer: http://timestamp.digicert.com
   target:
     - target: nsis
       arch:

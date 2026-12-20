@@ -1,0 +1,172 @@
+name: Microsoft Store Windows Release
+
+# Manual-only. Requires trusted code-signing secrets and an existing version tag
+# before a GitHub Release can be published. The existing Desktop Release
+# workflow is unchanged. This workflow never runs on a push.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish a GitHub Release for the signed, tagged version (requires trusted signing secrets and an existing vX.Y.Z tag)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: microsoft-store-release
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "24"
+
+jobs:
+  build-and-verify:
+    name: Build, sign-verify and stage Windows x64 Store artifacts
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate repository
+        run: npm run validate
+
+      - name: Secret scan
+        run: npm run check:secrets
+
+      - name: Full automated test suite
+        run: npm test
+
+      - name: Require trusted code-signing secrets
+        shell: pwsh
+        env:
+          CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:CSC_LINK) -or [string]::IsNullOrWhiteSpace($env:CSC_KEY_PASSWORD)) {
+            Write-Error "WINDOWS_CSC_LINK / WINDOWS_CSC_KEY_PASSWORD are not configured. Microsoft Store MSI/EXE submissions require the installer and all PE files to be signed by a certificate chaining to a CA in the Microsoft Trusted Root Program. Refusing to produce an unsigned Store submission."
+            exit 1
+          }
+          Write-Host "Signing secrets are present. Values are not printed."
+
+      - name: Build signed Windows x64 packages (MSI, NSIS EXE, ZIP)
+        env:
+          CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
+        run: npm run desktop:build:store
+
+      - name: Verify Authenticode signatures on installers and every packaged PE file
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-signatures.ps1 -RequireSigned
+
+      - name: Stage submission artifacts, checksums and build manifest
+        shell: pwsh
+        run: node scripts/stage-microsoft-store.mjs --require-signed
+
+      - name: Upload Windows Store artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: microsoft-store-windows-x64
+          if-no-files-found: error
+          retention-days: 30
+          path: dist/microsoft-store/
+
+      - name: Upload signature verification report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: signature-verification-report
+          if-no-files-found: ignore
+          path: reports/microsoft-store/SIGNATURE-REPORT.json
+
+  publish:
+    name: Publish signed, tagged release
+    needs: build-and-verify
+    if: ${{ inputs.publish_release == true }}
+    runs-on: windows-2025
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository and tags
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download staged artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: microsoft-store-windows-x64
+          path: dist
+
+      - name: Verify tag, manifest signing gate and checksums before publishing
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          $head = git rev-parse HEAD
+          $tagCommit = git rev-list -n 1 $tag
+          if ($LASTEXITCODE -ne 0 -or $head -ne $tagCommit) {
+            Write-Error "Tag $tag does not exist at the checked-out commit. Create the tag only after owner approval; the workflow never creates tags."
+            exit 1
+          }
+          $manifests = @(Get-ChildItem -Path dist -Recurse -Filter BUILD-MANIFEST.json | Select-Object -First 1)
+          if ($manifests.Count -ne 1) { Write-Error 'BUILD-MANIFEST.json not found in downloaded artifacts.'; exit 1 }
+          $dir = $manifests[0].Directory.FullName
+          $manifest = Get-Content $manifests[0].FullName -Raw | ConvertFrom-Json
+          if ($manifest.commit -ne $head) { Write-Error 'Manifest commit does not match the checked-out tagged commit.'; exit 1 }
+          if (-not $manifest.signing.verified -or -not $manifest.microsoftStore.submissionReady) {
+            Write-Error 'Manifest does not confirm trusted Authenticode signing. Refusing to publish.'
+            exit 1
+          }
+          foreach ($artifact in $manifest.artifacts) {
+            $file = Join-Path $dir $artifact.name
+            if (-not (Test-Path -LiteralPath $file)) { Write-Error "Missing artifact $($artifact.name)"; exit 1 }
+            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($hash -ne $artifact.sha256) { Write-Error "SHA-256 mismatch for $($artifact.name)"; exit 1 }
+          }
+          "Tag $tag and signed manifest verified for commit $head."
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          $dir = (Get-ChildItem -Path dist -Recurse -Filter BUILD-MANIFEST.json | Select-Object -First 1).Directory.FullName
+          $notes = "docs/RELEASE_NOTES_$tag.md"
+          $existing = gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) { Write-Error "Release $tag already exists. This workflow never overwrites a published release."; exit 1 }
+          $files = @(
+            (Join-Path $dir "GYTech-PatientSim-Pro-x64-v$version.msi"),
+            (Join-Path $dir "GYTech-PatientSim-Pro-Setup-v$version.exe")
+          )
+          $zip = Join-Path $dir "GYTech-PatientSim-Pro-Portable-v$version.zip"
+          if (Test-Path -LiteralPath $zip) { $files += $zip }
+          $files += @(
+            (Join-Path $dir 'SHA256SUMS.txt'),
+            (Join-Path $dir 'BUILD-MANIFEST.json'),
+            (Join-Path $dir 'SIGNATURE-REPORT.md')
+          )
+          gh release create $tag @files --title "GYTech PatientSim Pro $tag — Windows x64" --notes-file $notes --verify-tag
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "Published signed release $tag"

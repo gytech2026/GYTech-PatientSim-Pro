@@ -1,6 +1,6 @@
 # Installation and Execution — GYTech PatientSim Pro
 
-**Version:** 1.0.1  
+**Version:** 1.0.2 (Microsoft Store release preparation)  
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > Educational simulation only. Not a medical device. See
@@ -23,6 +23,11 @@ Public Windows downloads are published on GitHub Releases:
 <https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1>. Verify
 downloaded files against the SHA-256 digests shown on that release page.
 
+**v1.0.2 status:** the Microsoft Store submission MSI, Setup EXE and Portable ZIP
+are built and QA-tested locally under `dist/microsoft-store/v1.0.2/`. They are
+**not published** and **not Microsoft Store-submittable** until trusted Authenticode
+code signing is applied. v1.0.1 remains the latest published release.
+
 ---
 
 ## 2. Desktop requirements
@@ -38,7 +43,33 @@ downloaded files against the SHA-256 digests shown on that release page.
 
 ## 3. Windows desktop installation
 
-### EXE installer
+### v1.0.2 Microsoft Store package (prepared, unpublished, unsigned)
+
+Primary Store package: `GYTech-PatientSim-Pro-x64-v1.0.2.msi` (per-user MSI, x64;
+ProductVersion `1.0.2.0`, en-US, Manufacturer `GYTech`). The assisted installer is
+`GYTech-PatientSim-Pro-Setup-v1.0.2.exe`.
+
+Silent MSI install (standard Windows Installer parameters):
+
+```powershell
+msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.2.msi" /qn /norestart
+msiexec /x "GYTech-PatientSim-Pro-x64-v1.0.2.msi" /qn /norestart
+```
+
+Silent NSIS Setup EXE install/uninstall: `/S` (uninstall via the generated
+`Uninstall GYTech PatientSim Pro.exe` with `/S`, with `/currentuser` as recorded in
+Add/Remove Programs). `msiexec` exit code `0` means success. Installation is
+offline: the MSI embeds all payload; there are no download or arbitrary script
+custom actions. It installs per-user to `%LOCALAPPDATA%\Programs\GYTech PatientSim Pro`
+and creates one Start Menu shortcut and one Desktop shortcut. Uninstall does not
+delete `%APPDATA%\GYTech PatientSim Pro`.
+
+The v1.0.2 MSI silently installed, uninstalled, reinstalled, upgraded from v1.0.1
+and passed the installed-app smoke launch on Windows 11 x64 (72/72 QA checks).
+See [reports/microsoft-store/QA_REPORT.md](reports/microsoft-store/QA_REPORT.md).
+These unsigned local artifacts must not be submitted to Partner Center.
+
+### EXE installer (latest published release: v1.0.1)
 
 1. Run `GYTech-PatientSim-Pro-Setup-v1.0.1.exe`.
 2. Follow the assisted installer.
@@ -46,7 +77,7 @@ downloaded files against the SHA-256 digests shown on that release page.
 4. Choose the optional Desktop shortcut and Start Menu shortcut.
 5. Launch **GYTech PatientSim Pro**.
 
-### MSI
+### MSI (latest published release: v1.0.1)
 
 Use Windows Installer:
 
@@ -66,7 +97,7 @@ synthetic 1.0.1 upgrade passed locally. The public v1.0.1 release exists, but a
 public 1.0.0 → 1.0.1 upgrade and the MSI cross-version upgrade were not
 separately executed.
 
-### Portable ZIP
+### Portable ZIP (latest published release: v1.0.1)
 
 1. Extract the entire `GYTech-PatientSim-Pro-Portable-v1.0.1.zip`.
 2. Run `GYTech PatientSim Pro.exe` from the extracted folder.
@@ -209,10 +240,11 @@ exists, **Download Update** opens
 browser and the user installs manually. The Settings panel also provides a
 **RELEASES** button for manual checks.
 
-**v1.0.1 is the current stable GitHub Release.** The application reports it when a
-check succeeds, so **Download Update** opens the official release page rather than
-reporting that no release exists. Only newer stable releases than the installed
-version are offered. See [docs/UPDATE_SYSTEM.md](docs/UPDATE_SYSTEM.md).
+**v1.0.1 is the latest published stable GitHub Release.** The application reports
+it when a check succeeds, so **Download Update** opens the official release page.
+Only newer stable releases than the installed version are offered; an installed
+v1.0.2 build reports up-to-date until a newer release (or v1.0.2 itself) is
+published. See [docs/UPDATE_SYSTEM.md](docs/UPDATE_SYSTEM.md).
 
 ---
 

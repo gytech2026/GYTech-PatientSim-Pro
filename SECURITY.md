@@ -11,8 +11,9 @@ official security email address has been supplied or invented.
 
 | Version | Status | Security support |
 |---|---|---|
-| 1.0.1 (current stable) | Published on GitHub Releases (Windows x64) | Best effort while the project is maintained by the owner |
-| 1.0.0 (prerelease) | Superseded | Not supported; upgrade to 1.0.1 |
+| 1.0.2 (release candidate) | Prepared, unsigned; not yet published | Not Store-submittable until trusted code signing is applied |
+| 1.0.1 (latest published stable) | Published on GitHub Releases (Windows x64) | Best effort while the project is maintained by the owner; superseded when 1.0.2 is published |
+| 1.0.0 (prerelease) | Superseded | Not supported; upgrade to 1.0.1 or later |
 | < 1.0 | Not released | Not supported |
 
 No security certification, audit certification, or regulatory approval is

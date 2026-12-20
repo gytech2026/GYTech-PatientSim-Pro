@@ -1,7 +1,7 @@
 {
   "name": "gytech-patientsim-pro",
   "productName": "GYTech PatientSim Pro",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Advanced Patient Vital Signs Monitor & Defibrillator Simulator. Professional browser-based educational simulation with a native desktop shell.",
   "main": "desktop/main.cjs",
@@ -19,6 +19,9 @@
     "desktop:build:linux": "electron-builder --linux AppImage deb rpm --x64 --publish never",
     "desktop:build:mac": "electron-builder --mac dmg --x64 --arm64 --publish never",
     "desktop:checksums": "node scripts/generate-checksums.mjs",
+    "desktop:build:store": "electron-builder --win msi nsis zip --x64 --publish never && node scripts/finalize-desktop-release.mjs",
+    "store:verify-signatures": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-signatures.ps1",
+    "store:stage": "node scripts/stage-microsoft-store.mjs",
     "desktop:smoke": "node scripts/desktop-smoke.mjs",
     "validate": "node scripts/validate-repository.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",

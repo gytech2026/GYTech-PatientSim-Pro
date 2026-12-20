@@ -41,9 +41,9 @@ Outputs in `release/`:
 
 | Format | Expected name |
 |---|---|
-| Assisted NSIS installer | `GYTech-PatientSim-Pro-Setup-v1.0.1.exe` |
-| MSI | `GYTech-PatientSim-Pro-x64-v1.0.1.msi` |
-| Portable ZIP | `GYTech-PatientSim-Pro-Portable-v1.0.1.zip` |
+| Assisted NSIS installer | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` |
+| MSI | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` |
+| Portable ZIP | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` |
 | Checksums | `SHA256SUMS.txt` |
 
 The installers are unsigned unless the owner configures a code-signing
@@ -124,7 +124,8 @@ Actions run for the authoritative result after pushing; do not claim a build
 passed without a green workflow run.
 
 Tagging convention for a future authorised release (`v1.0.0` and `v1.0.1`
-already exist; do not move or recreate them):
+already exist; do not move or recreate them. `v1.0.2` must not be tagged or
+published until trusted code signing and owner approval are complete):
 
 ```bash
 # Only after owner approval, with the release commit reviewed
@@ -143,7 +144,7 @@ missing. It does not create placeholder entries.
 
 ## Versioning
 
-Version `1.0.1` is read from `package.json` and used by Electron, the application
+Version `1.0.2` is read from `package.json` and used by Electron, the application
 About panel, and installer names. A future release must update:
 
 1. `package.json` version
