@@ -22,11 +22,11 @@ release publication and the manual actions at the end.
 | Package type (primary) | **MSI** (`GYTech-PatientSim-Pro-x64-v1.0.2.msi`) |
 | Package type (secondary, optional) | **EXE** NSIS Setup (`GYTech-PatientSim-Pro-Setup-v1.0.2.exe`) — x86 bootstrapper installing x64 app; not preferred for Store |
 | MSI size | 127,676,416 bytes |
-| Setup EXE size | 121,754,953 bytes |
+| Setup EXE size | 121,755,035 bytes |
 | Portable ZIP (not a Store package) | 153,687,719 bytes — do not submit as Store package |
-| MSI SHA-256 | `f076e2dc0ec5c6e8bad0fc6ddcc8d9d7e07f21929beba71dc6818f97026b1ee5` |
-| Setup EXE SHA-256 | `3a811dff61fae2e5c5966db0d8f278d5bc788c8fd74d27b2865695798a538d24` |
-| Portable ZIP SHA-256 | `b6975f84cb9366ec3705ef959bb49ee42df127b8a5874b760fa4c45dd0e5d495` |
+| MSI SHA-256 | `eb177da94dab179f732f21913058a8d76efc64c84ac1218691b874316b76f091` |
+| Setup EXE SHA-256 | `bcd3227594aa7ffe5632c8425ef4d189df918c75f0d7d0ca2e38faede4021b59` |
+| Portable ZIP SHA-256 | `c93a7e0a38ce695dd596fdc12c0cb7122fbfe058852fa6dea38e045fa564c363` |
 | MSI ProductCode | `{3FF4BD56-E425-4EC4-B045-21E26B3C43E9}` |
 | MSI UpgradeCode | `{04227E65-D441-46F3-98D8-6F48B3E94590}` |
 | Installer parameters (verified silent) | MSI invocation: `msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.2.msi" /qn /norestart` → Partner Center installer parameters field: **`/qn /norestart`** (standard Windows Installer silent switches). NSIS: `/S`. Uninstall: `msiexec /x "<msi>" /qn /norestart`. |

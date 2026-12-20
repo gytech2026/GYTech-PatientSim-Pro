@@ -1,6 +1,6 @@
 ﻿{
     "schema":  "gytech-patientsim-authenticode-report.v1",
-    "generatedAt":  "2026-12-20T12:19:24.4859028Z",
+    "generatedAt":  "2026-12-20T12:47:29.2867210Z",
     "version":  "1.0.2",
     "architecture":  "x64",
     "signtool":  "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\signtool.exe",
@@ -27,7 +27,7 @@
                         "path":  "release/GYTech-PatientSim-Pro-x64-v1.0.2.msi",
                         "kind":  "installer",
                         "exists":  true,
-                        "sha256":  "f076e2dc0ec5c6e8bad0fc6ddcc8d9d7e07f21929beba71dc6818f97026b1ee5",
+                        "sha256":  "eb177da94dab179f732f21913058a8d76efc64c84ac1218691b874316b76f091",
                         "status":  "NotSigned",
                         "statusMessage":  "The file D:\\Storage Space\\GYTech-PatientSim-Pro\\release\\GYTech-PatientSim-Pro-x64-v1.0.2.msi is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170",
                         "signerSubject":  null,
@@ -46,7 +46,7 @@
                         "path":  "release/GYTech-PatientSim-Pro-Setup-v1.0.2.exe",
                         "kind":  "installer",
                         "exists":  true,
-                        "sha256":  "3a811dff61fae2e5c5966db0d8f278d5bc788c8fd74d27b2865695798a538d24",
+                        "sha256":  "bcd3227594aa7ffe5632c8425ef4d189df918c75f0d7d0ca2e38faede4021b59",
                         "status":  "NotSigned",
                         "statusMessage":  "The file D:\\Storage Space\\GYTech-PatientSim-Pro\\release\\GYTech-PatientSim-Pro-Setup-v1.0.2.exe is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170",
                         "signerSubject":  null,
@@ -97,7 +97,7 @@
                         "timestampTime":  null,
                         "signToolVerified":  false,
                         "signToolExitCode":  1,
-                        "signToolOutputTail":  "At D:\\Storage Space\\GYTech-PatientSim-Pro\\scripts\\verify-signatures.ps1:88 char:18\n+     $verifyOut = \u0026 $signTool verify /pa /all /v $path 2\u003e\u00261 | Out-Stri ...\n+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (SignTool Error: No signature found.:String) [], RemoteException\n    + FullyQualifiedErrorId : NativeCommandError\nNumber of errors: 1"
+                        "signToolOutputTail":  "signtool.exe : SignTool Error: No signature found.\nAt D:\\Storage Space\\GYTech-PatientSim-Pro\\scripts\\verify-signatures.ps1:88 char:18\n+     $verifyOut = \u0026 $signTool verify /pa /all /v $path 2\u003e\u00261 | Out-Stri ...\n+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (SignTool Error: No signature found.:String) [], RemoteException\n    + FullyQualifiedErrorId : NativeCommandError"
                     },
                     {
                         "path":  "release/win-unpacked/ffmpeg.dll",
@@ -192,7 +192,7 @@
                         "timestampTime":  null,
                         "signToolVerified":  false,
                         "signToolExitCode":  1,
-                        "signToolOutputTail":  "signtool.exe : SignTool Error: No signature found.\nAt D:\\Storage Space\\GYTech-PatientSim-Pro\\scripts\\verify-signatures.ps1:88 char:18\n+     $verifyOut = \u0026 $signTool verify /pa /all /v $path 2\u003e\u00261 | Out-Stri ...\n+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (SignTool Error: No signature found.:String) [], RemoteException\n    + FullyQualifiedErrorId : NativeCommandError"
+                        "signToolOutputTail":  "    + CategoryInfo          : NotSpecified: (SignTool Error: No signature found.:String) [], RemoteException\n    + FullyQualifiedErrorId : NativeCommandError\nVerifying: D:\\Storage Space\\GYTech-PatientSim-Pro\\release\\win-unpacked\\vulkan-1.dll\nNumber of signatures successfully Verified: 0\nNumber of warnings: 0\nNumber of errors: 1"
                     },
                     {
                         "path":  "release/win-unpacked/resources/elevate.exe",

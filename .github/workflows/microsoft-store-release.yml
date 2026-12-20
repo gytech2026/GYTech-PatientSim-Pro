@@ -124,7 +124,7 @@ jobs:
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $tag = "v$version"
           $dir = (Get-ChildItem -Path dist -Recurse -Filter BUILD-MANIFEST.json | Select-Object -First 1).Directory.FullName
-          $notes = "docs/RELEASE_NOTES_$tag.md"
+          $notes = "docs/RELEASE_NOTES_$version.md"
           $existing = gh release view $tag 2>$null
           if ($LASTEXITCODE -eq 0) { Write-Error "Release $tag already exists. This workflow never overwrites a published release."; exit 1 }
           $files = @(

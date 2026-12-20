@@ -34,9 +34,9 @@ signed with a certificate chaining to a CA in the Microsoft Trusted Root Program
 
 | Package | File | Bytes | SHA-256 |
 |---|---|---|---|
-| MSI (preferred Store package) | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` | 127,676,416 | `f076e2dc0ec5c6e8bad0fc6ddcc8d9d7e07f21929beba71dc6818f97026b1ee5` |
-| Assisted Setup EXE (secondary) | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` | 121,754,953 | `3a811dff61fae2e5c5966db0d8f278d5bc788c8fd74d27b2865695798a538d24` |
-| Portable ZIP (not a Store package) | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` | 153,687,719 | `b6975f84cb9366ec3705ef959bb49ee42df127b8a5874b760fa4c45dd0e5d495` |
+| MSI (preferred Store package) | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` | 127,676,416 | `eb177da94dab179f732f21913058a8d76efc64c84ac1218691b874316b76f091` |
+| Assisted Setup EXE (secondary) | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` | 121,755,035 | `bcd3227594aa7ffe5632c8425ef4d189df918c75f0d7d0ca2e38faede4021b59` |
+| Portable ZIP (not a Store package) | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` | 153,687,719 | `c93a7e0a38ce695dd596fdc12c0cb7122fbfe058852fa6dea38e045fa564c363` |
 
 Staged files live in `dist/microsoft-store/v1.0.2/` (git-ignored build output)
 with `SHA256SUMS.txt`, `BUILD-MANIFEST.json`, `SIGNATURE-REPORT.md`, `QA_REPORT.md`,

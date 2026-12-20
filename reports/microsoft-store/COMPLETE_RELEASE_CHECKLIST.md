@@ -9,7 +9,7 @@
 | v1.0.2 release branch prepared | ✅ PASS | branch `release/microsoft-store-v1.0.2` from `main` @ `80300b0` |
 | Version metadata synchronized | ✅ PASS | `package.json`/lock `1.0.2`; `APP_VERSION`, `index.html`, `CITATION.cff`, docs, MSI `1.0.2.0` |
 | MSI x64 built | ✅ PASS | `release/GYTech-PatientSim-Pro-x64-v1.0.2.msi` (127,676,416 bytes); MSI Template `x64;1033` |
-| EXE x64 installer built | ✅ PASS (secondary; x86 NSIS bootstrapper installing x64 app) | `release/GYTech-PatientSim-Pro-Setup-v1.0.2.exe` (121,754,953 bytes) |
+| EXE x64 installer built | ✅ PASS (secondary; x86 NSIS bootstrapper installing x64 app) | `release/GYTech-PatientSim-Pro-Setup-v1.0.2.exe` (121,755,035 bytes) |
 | Portable ZIP built | ✅ PASS (not a Store package) | `release/GYTech-PatientSim-Pro-Portable-v1.0.2.zip` (153,687,719 bytes) |
 | Silent installation verified | ✅ PASS | `QA_INSTALLER_RESULTS.json`: MSI `/qn /norestart` and NSIS `/S`; 72/72 |
 | Offline installation verified | ✅ PASS (structural) | embedded payload; only `runAfterFinish`, `WixUIValidatePath`, `WixUIPrintEula` custom actions; no adapter disconnect test |

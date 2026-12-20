@@ -142,7 +142,7 @@ non-zero for this unsigned build; the manual GitHub workflow uses those gates.
   WixPerUserFolder; Start Menu + Desktop shortcuts; ARPNOMODIFY=1; ARPPRODUCTICON
   present.
 - Installed size and file counts are recorded in the installer logs and build
-  manifest; installer sizes: MSI 127,676,416 bytes; Setup EXE 121,754,953 bytes;
+  manifest; installer sizes: MSI 127,676,416 bytes; Setup EXE 121,755,035 bytes;
   Portable ZIP 153,687,719 bytes.
 
 ---
