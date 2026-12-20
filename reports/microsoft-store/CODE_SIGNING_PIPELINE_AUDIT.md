@@ -59,10 +59,23 @@ not be demonstrated. **No signing success is claimed.**
 - total 10 files (2 installers + 8 packaged PE), **valid 1**, **NotSigned 9**,
   invalid 0, missing 0, allValid **false**, allTimestamped **false**;
 - only `release/win-unpacked/d3dcompiler_47.dll` is `Valid` (Microsoft
-  Corporation, timestamped); MSI, NSIS Setup EXE, app EXE and bundled Electron
-  DLLs are `NotSigned`;
+  Corporation, timestamped, code-signing EKU); MSI, NSIS Setup EXE, app EXE,
+  `dxcompiler.dll`, `ffmpeg.dll`, `GYTech PatientSim Pro_wer.dll`,
+  `vk_swiftshader.dll`, `vulkan-1.dll` are `NotSigned`;
 - `release/win-unpacked/resources/elevate.exe` is an x86 NSIS helper not present
   in the MSI; MSI File table contains x64 PE files only.
+- Electron 45.8.2 replaced `libEGL.dll`/`libGLESv2.dll` with `dxcompiler.dll` and
+  the application WER DLL; the verification gate enumerates the packaged files
+  dynamically and reports the same total (2 installers + 8 PE).
+- `verify-signatures.ps1` now also requires a code-signing EKU
+  (`1.3.6.1.5.5.7.3.3`) and records timestamp signer validity; the actual trust,
+  timestamp and certificate-validity decision is made by Windows Authenticode
+  (`Status=Valid`) plus SignTool `/pa /all /v` exit 0, so a timestamped Microsoft
+  DLL with an expired signer certificate remains correctly accepted.
+- `scripts/assert-signing-secrets.ps1` (presence only early gate),
+  `scripts/verify-release-gates.ps1` (tag/commit/manifest/checksum/signing gate),
+  and `scripts/test-release-gates.ps1` (9/9 failure-path fixtures) support the
+  workflow. Presence of secrets is never treated as proof of a valid certificate.
 
 ## 4. Static validation
 

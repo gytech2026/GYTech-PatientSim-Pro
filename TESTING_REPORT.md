@@ -2,7 +2,7 @@
 
 **Version:** 1.0.2 (release preparation; the packaged-artefact tables below record the earlier 1.0.0/1.0.1 build evidence)  
 **Test date:** 2026-11-09  
-**Environment:** Windows 11 x64; Electron 34.1.1 (Chromium 132); electron-builder 26.18.1; Node.js development environment; NSIS/WiX tooling downloaded by electron-builder  
+**Environment:** Windows 11 x64; Electron 45.8.2 (Chromium 156); electron-builder 26.18.1; Node.js 24.22.1; NSIS/WiX tooling downloaded by electron-builder  
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > **This is an educational software simulation.** Testing verifies software
@@ -104,7 +104,7 @@ remote build-passing claim is made.
 
 ### Framework and packaged application
 
-- Electron 34.1.1 desktop shell selected as documented Tauri fallback; see
+- Electron desktop shell (original 34.1.1 Tauri-fallback decision; upgraded to 45.8.2 in v1.0.2); see
   [DESKTOP_APPLICATION.md](docs/DESKTOP_APPLICATION.md).
 - Packaged app loaded through `app://gytech` with context isolation, sandbox,
   CSP header, and no renderer Node access.

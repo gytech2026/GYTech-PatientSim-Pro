@@ -21,12 +21,12 @@ release publication and the manual actions at the end.
 | Architecture | **x64** |
 | Package type (primary) | **MSI** (`GYTech-PatientSim-Pro-x64-v1.0.2.msi`) |
 | Package type (secondary, optional) | **EXE** NSIS Setup (`GYTech-PatientSim-Pro-Setup-v1.0.2.exe`) — x86 bootstrapper installing x64 app; not preferred for Store |
-| MSI size | 93,249,536 bytes |
-| Setup EXE size | 88,338,554 bytes |
-| Portable ZIP (not a Store package) | 112,537,082 bytes — do not submit as Store package |
-| MSI SHA-256 | `cbfb019c839a5710aae9ed1793d12bb4741110eeb945b91c874b6240e48855d3` |
-| Setup EXE SHA-256 | `b655a4f765d1134a8c7f1628f082651f1134b3e1ed8c42dcec59e6f5896d442f` |
-| Portable ZIP SHA-256 | `58b0a7c8d8c6467e01b2d0859d154d763010529a8e9d9b0d4df2f5070e8c996c` |
+| MSI size | 127,676,416 bytes |
+| Setup EXE size | 121,754,953 bytes |
+| Portable ZIP (not a Store package) | 153,687,719 bytes — do not submit as Store package |
+| MSI SHA-256 | `f076e2dc0ec5c6e8bad0fc6ddcc8d9d7e07f21929beba71dc6818f97026b1ee5` |
+| Setup EXE SHA-256 | `3a811dff61fae2e5c5966db0d8f278d5bc788c8fd74d27b2865695798a538d24` |
+| Portable ZIP SHA-256 | `b6975f84cb9366ec3705ef959bb49ee42df127b8a5874b760fa4c45dd0e5d495` |
 | MSI ProductCode | `{3FF4BD56-E425-4EC4-B045-21E26B3C43E9}` |
 | MSI UpgradeCode | `{04227E65-D441-46F3-98D8-6F48B3E94590}` |
 | Installer parameters (verified silent) | MSI invocation: `msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.2.msi" /qn /norestart` → Partner Center installer parameters field: **`/qn /norestart`** (standard Windows Installer silent switches). NSIS: `/S`. Uninstall: `msiexec /x "<msi>" /qn /norestart`. |
@@ -63,7 +63,7 @@ Artifacts are staged locally at `dist/microsoft-store/v1.0.2/` (git-ignored) wit
 | Age rating / pricing / markets / category | **Owner action** in Partner Center; not decided/invented here. Educational software; no clinical claims. |
 | Educational simulation disclaimer | **EDUCATIONAL SIMULATION ONLY. This application is not a medical device and is not clinically validated. It must not be used for real patient monitoring, medical diagnosis, treatment, emergency response, or clinical decision-making. It delivers no electrical output and must not connect to or control real medical equipment.** |
 | Data / network disclosure | No GYTech accounts/telemetry/backend; localStorage + `%APPDATA%\GYTech PatientSim Pro` local data/logs; update check contacts GitHub API for public release metadata (enabled by default, disableable, no token/patient data); notify opens browser page only; no auto-install; uninstall preserves `%APPDATA%` data. Do not enter real patient data. |
-| Known technical limitations | Unsigned (blocker); Windows 11 x64 only verified; Windows 10 not verified; no accessibility certification; live update flow not end-to-end tested against published release; NSIS is x86 bootstrapper with x86 elevate helper (MSI is primary x64); Linux/macOS not built/verified; older Electron 34.1.1 runtime advisories tracked. |
+| Known technical limitations | Unsigned (blocker); Windows 11 x64 only verified; Windows 10 not verified; no accessibility certification; live update flow not end-to-end tested against published release; NSIS is x86 bootstrapper with x86 elevate helper (MSI is primary x64); Linux/macOS not built/verified. Electron is supported stable 45.8.2 (EOL 2027-04-27); 12 moderate dev-only electron-builder audit findings tracked, no high/critical. |
 
 ---
 

@@ -33,7 +33,7 @@ code signing is applied. v1.0.1 remains the latest published release.
 ## 2. Desktop requirements
 
 - **Windows 11 x64** — the tested platform. Windows 10 x64 is **not verified**.
-- The package bundles Electron 34.1.1; end users do **not** need Node.js.
+- The package bundles Electron 45.8.2; end users do **not** need Node.js.
 - No separate WebView2 runtime is required for this Electron build.
 - The builds are unsigned. Windows SmartScreen may warn. No code signing or
   macOS notarisation is configured or claimed.

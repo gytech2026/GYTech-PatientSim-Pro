@@ -66,6 +66,10 @@ foreach ($path in @($packages + $peFiles)) {
       signerThumbprint = $null
       signerNotAfter = $null
       timestamped = $false
+      codeSigningEku = $false
+      signerCurrentlyValid = $false
+      signerValidAtTimestamp = $false
+      timestampTime = $null
       signToolVerified = $false
       signToolExitCode = $null
       signToolOutputTail = ''
@@ -77,6 +81,7 @@ foreach ($path in @($packages + $peFiles)) {
   $sha256 = (Get-FileHash -LiteralPath $fullPath -Algorithm SHA256).Hash.ToLowerInvariant()
   $signToolExit = $null
   $signToolTail = ''
+  $verifyOut = ''
   if ($signTool) {
     $previousErrorAction = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
@@ -85,6 +90,33 @@ foreach ($path in @($packages + $peFiles)) {
     $ErrorActionPreference = $previousErrorAction
     $lines = @($verifyOut -split "`r?`n" | Where-Object { $_.Trim() -ne '' })
     $signToolTail = (($lines | Select-Object -Last 6) -join "`n")
+  }
+  $now = Get-Date
+  $signerCurrentlyValid = $false
+  $signerValidAtTimestamp = $false
+  $codeSigningEku = $false
+  $timestampTime = $null
+  if ($signer) {
+    $signerCurrentlyValid = ($signer.NotBefore -le $now -and $signer.NotAfter -ge $now)
+    foreach ($extension in $signer.Extensions) {
+      if ($extension.Oid.Value -eq '2.5.29.37') {
+        $ekuText = $extension.Format($false)
+        if ($ekuText -match '1\.3\.6\.1\.5\.5\.7\.3\.3|Code Signing') { $codeSigningEku = $true }
+      }
+    }
+    $stampMatch = [regex]::Match($verifyOut, 'signature is timestamped:\s*([^\r\n]+)', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    if ($stampMatch.Success) {
+      try {
+        $timestampTime = [datetime]::ParseExact(
+          $stampMatch.Groups[1].Value.Trim(),
+          'ddd MMM d HH:mm:ss yyyy',
+          [Globalization.CultureInfo]::GetCultureInfo('en-US')
+        )
+        $signerValidAtTimestamp = ($timestampTime -ge $signer.NotBefore -and $timestampTime -le $signer.NotAfter)
+      } catch {
+        $timestampTime = $null
+      }
+    }
   }
   $entries += [pscustomobject]@{
     path = $displayPath
@@ -97,6 +129,10 @@ foreach ($path in @($packages + $peFiles)) {
     signerThumbprint = if ($signer) { [string]$signer.Thumbprint } else { $null }
     signerNotAfter = if ($signer) { $signer.NotAfter.ToString('o') } else { $null }
     timestamped = [bool]($sig.TimeStamperCertificate)
+    codeSigningEku = $codeSigningEku
+    signerCurrentlyValid = $signerCurrentlyValid
+    signerValidAtTimestamp = $signerValidAtTimestamp
+    timestampTime = if ($timestampTime) { $timestampTime.ToString('o') } else { $null }
     signToolVerified = ($signToolExit -eq 0)
     signToolExitCode = $signToolExit
     signToolOutputTail = $signToolTail
@@ -104,12 +140,16 @@ foreach ($path in @($packages + $peFiles)) {
 }
 
 $total = @($entries).Count
-$valid = @($entries | Where-Object { $_.status -eq 'Valid' -and $_.signToolVerified -and $_.timestamped }).Count
+$valid = @($entries | Where-Object { $_.status -eq 'Valid' -and $_.signToolVerified -and $_.timestamped -and $_.codeSigningEku -and ($_.signerCurrentlyValid -or $_.timestamped) }).Count
 $notSigned = @($entries | Where-Object { $_.status -eq 'NotSigned' }).Count
 $invalid = @($entries | Where-Object { $_.exists -and $_.status -ne 'Valid' -and $_.status -ne 'NotSigned' }).Count
 $missing = @($entries | Where-Object { -not $_.exists }).Count
 $timestampedCount = @($entries | Where-Object { $_.timestamped }).Count
 $allTimestamped = ($total -gt 0 -and $timestampedCount -eq $total)
+$codeSigningEkuCount = @($entries | Where-Object { $_.codeSigningEku }).Count
+$allCodeSigningEku = ($total -gt 0 -and $codeSigningEkuCount -eq $total)
+$signerValidAtTimestampCount = @($entries | Where-Object { $_.signerValidAtTimestamp }).Count
+$allSignersValidAtTimestamp = ($total -gt 0 -and $signerValidAtTimestampCount -eq $total)
 $verified = ($total -gt 0 -and $valid -eq $total)
 
 $report = [ordered]@{
@@ -127,10 +167,12 @@ $report = [ordered]@{
     missing = $missing
     timestamped = $timestampedCount
     allTimestamped = $allTimestamped
+    codeSigningEku = $codeSigningEkuCount
+    allCodeSigningEku = $allCodeSigningEku
     allValid = $verified
     packageSigningStatus = if ($verified -and $allTimestamped) { 'signed-verified' } else { 'unsigned-or-invalid-or-untimestamped' }
   }
-  verificationPolicy = 'Each installer package and packaged PE must have Status=Valid, SignTool /pa /all /v exit 0, a trusted chain, and a verified timestamp. Electron-builder is configured to request SHA-256 and an RFC 3161 timestamp (http://timestamp.digicert.com) when signing.'
+  verificationPolicy = 'Each installer package and packaged PE must have Status=Valid (trusted chain and validity/timestamp policy evaluated by Windows Authenticode), SignTool /pa /all /v exit 0, a verified timestamp, and a code-signing EKU (1.3.6.1.5.5.7.3.3). signerCurrentlyValid reports whether the signer certificate is currently within its validity window; a timestamped signature remains valid after certificate expiry under Authenticode rules. Electron-builder is configured to request SHA-256 and an RFC 3161 timestamp (http://timestamp.digicert.com) when signing.'
   entries = $entries
 }
 $outFull = if ([System.IO.Path]::IsPathRooted($ReportPath)) { $ReportPath } else { Join-Path $root $ReportPath }

@@ -8,7 +8,7 @@ completed and its output was launched.
 
 ## Framework
 
-Electron 34.1.1, packaged with electron-builder 26.18.1. See
+Electron 45.8.2 (Chromium 156), packaged with electron-builder 26.18.1. See
 [DESKTOP_APPLICATION.md](DESKTOP_APPLICATION.md) for the framework decision.
 
 ## Prerequisites

@@ -26,6 +26,7 @@
     "desktop:smoke": "node scripts/desktop-smoke.mjs",
     "validate": "node scripts/validate-repository.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "audit:dependencies": "node scripts/dependency-security-audit.mjs",
     "test:load": "node scripts/run-electron-test.mjs tests/electron-harness.js",
     "test:interactive": "node scripts/run-electron-test.mjs tests/interactive-harness.js",
     "test:deep": "node scripts/run-electron-test.mjs tests/deep-tests.js",
@@ -58,7 +59,10 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "electron": "34.1.1",
+    "electron": "45.8.2",
     "electron-builder": "26.18.1"
+  },
+  "overrides": {
+    "tar": "8.1.10"
   }
 }

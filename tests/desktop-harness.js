@@ -29,6 +29,10 @@ const MIME = {
 app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('disable-software-rasterizer');
 app.commandLine.appendSwitch('background-throttling-disabled');
+app.commandLine.appendSwitch('disable-background-timer-throttling');
+app.commandLine.appendSwitch('disable-renderer-backgrounding');
+app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 let server;
 let win;
@@ -112,6 +116,9 @@ async function createWindow(port, scenario) {
       devTools: true,
     },
   });
+  win.setAlwaysOnTop(true);
+  win.show();
+  win.focus();
   win.webContents.on('console-message', (event, level, message) => {
     consoleMessages.push({ level, message });
   });
@@ -120,7 +127,8 @@ async function createWindow(port, scenario) {
   });
   await win.loadURL(`http://127.0.0.1:${port}/`);
   await waitFor("document.readyState === 'complete' && Boolean(document.getElementById('vitalHR'))", 10000);
-  await wait(900);
+  await waitFor("document.getElementById('vitalHR')?.textContent?.trim() !== '--'", 20000);
+  await wait(200);
 }
 
 function actionLogCleanup() {
@@ -272,7 +280,7 @@ async function main() {
   await wait(350);
   win.webContents.reload();
   await waitFor("document.readyState === 'complete' && Boolean(document.getElementById('vitalHR'))", 10000);
-  await wait(700);
+  await waitFor("document.getElementById('vitalHR')?.textContent?.trim() !== '--'", 20000);
   const restarted = await evaluate(`(() => ({
     heartRate: document.getElementById('vitalHR')?.textContent?.trim(),
     theme: document.documentElement.dataset.theme,
@@ -311,7 +319,7 @@ async function main() {
 
   await evaluate("localStorage.setItem('gytech.patientsim.settings.v1', '{corrupted-json'); location.reload(); true");
   await waitFor("document.readyState === 'complete' && Boolean(document.getElementById('vitalHR'))", 10000);
-  await wait(800);
+  await waitFor("document.getElementById('vitalHR')?.textContent?.trim() !== '--'", 20000);
   const corrupted = await evaluate(`(() => ({
     appShell: Boolean(document.getElementById('appShell')),
     heartRate: document.getElementById('vitalHR')?.textContent?.trim(),

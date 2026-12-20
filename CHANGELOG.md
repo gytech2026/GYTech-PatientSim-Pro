@@ -59,12 +59,21 @@ applied. `v1.0.1` remains the latest published stable release.
 
 - No Microsoft Store certification, approval, or trusted signing is claimed.
   Microsoft Store submission remains **blocked pending trusted code signing**.
-- Dependency security review: `npm audit` critical findings reduced from 1 to 0
-  by a non-breaking lockfile-only update (`cross-spawn` 7.0.6 → 7.1.2, `tar`
-  7.5.22 → 7.5.24). Remaining Electron 34.1.1 high advisories (EOL 2025-06-23)
-  and dev/transitive findings are documented in
-  `reports/microsoft-store/DEPENDENCY_SECURITY_REVIEW.md`; a controlled Electron
-  upgrade to a supported line is recommended but was not forced.
+- **Electron upgraded from end-of-life 34.1.1 to supported stable 45.8.2**
+  (Chromium 156, bundled Node 24.22.0, support through 2027-04-27). `npm audit`
+  now reports **0 critical, 0 high, 12 moderate** (electron-builder dev tooling
+  only); the Electron runtime entry and `extract-zip` are gone. A bounded
+  `tar` override to 8.1.10 was required for the dev-only packaging toolchain and
+  verified by a full Windows rebuild. Details:
+  `reports/remediation/ELECTRON_UPGRADE_REPORT.md` and
+  `reports/remediation/DEPENDENCY_SECURITY_AUDIT.md`.
+- New complete dependency audit gate (`scripts/dependency-security-audit.mjs`)
+  replaces the old `|| true` workflow steps: full-tree critical/high findings,
+  production findings and Electron runtime support/advisories fail CI; evidence
+  reports are uploaded as workflow artifacts.
+- Electron 45 harness compatibility: deep-test window foreground/occlusion
+  switches and deterministic simulation stepping; UI/desktop harness waits for
+  first rendered vitals instead of fixed sleeps. Assertions are unchanged.
 - Signing gate hardened: verification now requires a verified timestamp and
   records SHA-256 per file; staging requires matching version/hash/Valid/SignTool/
   timestamp evidence for MSI/Setup EXE; CI uses `forceCodeSigning=true`; legacy

@@ -137,7 +137,7 @@ CSP delivery limitations:
 ## 9. Dependency security
 
 - Runtime: no third-party JavaScript libraries.
-- Development/test: Electron 34.1.1 (and its Chromium components) is declared
+- Development/test: Electron 45.8.2 (and its Chromium 156 components) is declared
   as a development dependency. It is not part of the browser deployment.
 - The repository's `security.yml` workflow performs a basic secret scan,
   dependency audit, and static analysis where the runner supports it.

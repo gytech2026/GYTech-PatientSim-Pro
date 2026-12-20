@@ -34,9 +34,9 @@ signed with a certificate chaining to a CA in the Microsoft Trusted Root Program
 
 | Package | File | Bytes | SHA-256 |
 |---|---|---|---|
-| MSI (preferred Store package) | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` | 93,249,536 | `cbfb019c839a5710aae9ed1793d12bb4741110eeb945b91c874b6240e48855d3` |
-| Assisted Setup EXE (secondary) | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` | 88,338,554 | `b655a4f765d1134a8c7f1628f082651f1134b3e1ed8c42dcec59e6f5896d442f` |
-| Portable ZIP (not a Store package) | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` | 112,537,082 | `58b0a7c8d8c6467e01b2d0859d154d763010529a8e9d9b0d4df2f5070e8c996c` |
+| MSI (preferred Store package) | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` | 127,676,416 | `f076e2dc0ec5c6e8bad0fc6ddcc8d9d7e07f21929beba71dc6818f97026b1ee5` |
+| Assisted Setup EXE (secondary) | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` | 121,754,953 | `3a811dff61fae2e5c5966db0d8f278d5bc788c8fd74d27b2865695798a538d24` |
+| Portable ZIP (not a Store package) | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` | 153,687,719 | `b6975f84cb9366ec3705ef959bb49ee42df127b8a5874b760fa4c45dd0e5d495` |
 
 Staged files live in `dist/microsoft-store/v1.0.2/` (git-ignored build output)
 with `SHA256SUMS.txt`, `BUILD-MANIFEST.json`, `SIGNATURE-REPORT.md`, `QA_REPORT.md`,
@@ -48,6 +48,10 @@ with `SHA256SUMS.txt`, `BUILD-MANIFEST.json`, `SIGNATURE-REPORT.md`, `QA_REPORT.
 ## Highlights
 
 - Microsoft Store MSI/EXE submission preparation for Windows x64.
+- **Electron upgraded from end-of-life 34.1.1 to supported stable 45.8.2**
+  (Chromium 156). Full regression (75 checks), Windows installer QA (72/72) and
+  complete dependency audit (0 critical / 0 high / 12 dev-tooling moderate) pass
+  on the upgraded runtime.
 - MSI: `ProductName` GYTech PatientSim Pro, `Manufacturer` GYTech,
   `ProductVersion` 1.0.2.0, `ProductLanguage` 1033, per-user install, Start Menu and
   Desktop shortcuts, fixed `UpgradeCode` `{04227E65-D441-46F3-98D8-6F48B3E94590}`.
@@ -85,11 +89,13 @@ arbitrary-script custom actions. See `INSTALLATION.md` and the QA report.
 
 ## Code signing status
 
-**UNSIGNED — release gate FAILED.** SignTool verification of the built artifacts:
-2 installer packages and 7 unsigned packaged PE files are `NotSigned`; 1 Electron
-runtime DLL (`d3dcompiler_47.dll`) is already validly signed by Microsoft. No
-trusted code-signing certificate was available in this environment. Self-signed
-certificates are not acceptable for Microsoft Store MSI/EXE submissions.
+**UNSIGNED — release gate FAILED.** SignTool verification of the 10 built files:
+2 installer packages and 7 packaged PE files are `NotSigned` (app EXE,
+`dxcompiler.dll`, `ffmpeg.dll`, `GYTech PatientSim Pro_wer.dll`,
+`vk_swiftshader.dll`, `vulkan-1.dll`, `resources/elevate.exe`); 1 Electron
+runtime DLL (`d3dcompiler_47.dll`) is already validly signed and timestamped by
+Microsoft. No trusted code-signing certificate was available in this environment.
+Self-signed certificates are not acceptable for Microsoft Store MSI/EXE submissions.
 
 The manual Microsoft Store release workflow requires `WINDOWS_CSC_LINK` and
 `WINDOWS_CSC_KEY_PASSWORD` secrets, signs packaged `.exe`/`.dll` files and

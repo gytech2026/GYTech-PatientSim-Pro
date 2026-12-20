@@ -75,7 +75,7 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 | v1.0.2 release | **PREPARED, NOT PUBLISHED** — Microsoft Store submission **blocked pending trusted code signing** |
 | Latest download | [GitHub Releases — v1.0.1](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1) |
 | GitHub Actions | Configured; Store release workflow is manual and signing-gated |
-| Desktop framework | **Electron 34.1.1** (documented Tauri fallback decision) |
+| Desktop framework | **Electron 45.8.2** (Chromium 156; supported stable, EOL 2027-04-27) |
 | Windows desktop build | **v1.0.2 BUILT locally (unsigned)** — MSI, Setup EXE, Portable ZIP; Windows 11 x64 tested; latest published is v1.0.1 |
 | Linux desktop build | **CONFIGURED** — not built or tested on Windows host |
 | macOS desktop build | **CONFIGURED** — not built or tested on Windows host |
@@ -536,7 +536,7 @@ claimed.
 | localStorage | Settings, patient profiles, active patient, event history |
 | `requestAnimationFrame` | One stable simulation/render loop |
 | `setInterval` | Bounded audio schedulers and periodic update-check scheduling |
-| Electron 34.1.1 | Native desktop runtime, bundled with installed/portable builds |
+| Electron 45.8.2 | Native desktop runtime, bundled with installed/portable builds (Chromium 156) |
 | electron-builder 26.18.1 | Windows EXE/MSI/portable packaging and cross-platform build configuration |
 | Node.js 18+ | Development static server, validation, tests, and build tooling |
 | GitHub Actions | Browser, quality, security, Pages, and desktop-release workflows; not yet run on GitHub |
@@ -591,7 +591,7 @@ Electron/Chromium runtime and include its third-party notices.
 
 ## Desktop application
 
-GYTech PatientSim Pro is packaged as a native **Electron 34.1.1** desktop
+GYTech PatientSim Pro is packaged as a native **Electron 45.8.2** desktop
 application. Tauri 2.x was evaluated first, but the documented fallback was
 selected because the Windows host has no Rust/MSVC toolchain and the existing
 simulation is already verified against Electron's Chromium renderer. This avoids
@@ -905,13 +905,11 @@ Full roadmap: [ROADMAP.md](ROADMAP.md).
   The Store requires the installer and all PE files to be signed by a CA in the
   Microsoft Trusted Root Program. Windows SmartScreen may warn; macOS
   signing/notarisation is not configured.
-- **Older Electron runtime.** The desktop shell pins Electron 34.1.1
-  (Chromium 132), which is end-of-life since 2025-06-23 and has published
-  advisories. A controlled upgrade to a supported Electron line is recommended
-  and tracked in
-  [reports/microsoft-store/DEPENDENCY_SECURITY_REVIEW.md](reports/microsoft-store/DEPENDENCY_SECURITY_REVIEW.md);
-  the app's CSP, sandbox, permission denial and local-only content reduce
-  exposure but do not make the runtime supported.
+- **Electron runtime upgraded.** v1.0.2 moves from end-of-life Electron 34.1.1
+  to the supported stable **Electron 45.8.2** (Chromium 156, EOL 2027-04-27).
+  `npm audit` reports no Electron advisories; complete dependency audit results
+  are in
+  [reports/remediation/DEPENDENCY_SECURITY_AUDIT.md](reports/remediation/DEPENDENCY_SECURITY_AUDIT.md).
 - **Live update channel configured; in-app flow not exercised end-to-end.** The
   official repository is `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the
   latest published stable release. No format auto-installs; updates are manual.

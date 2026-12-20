@@ -20,13 +20,13 @@
 | UI framework/build system | None; Canvas 2D, SVG, Web Audio, localStorage |
 | Runtime Node.js APIs | None required by the simulation |
 | Routing | No client-side router; modal-driven single-page UI |
-| Existing test infrastructure | Electron 34.1.1/Chromium harnesses already present |
+| Existing test infrastructure | Electron 45.8.2/Chromium 156 harnesses verified |
 | Local persistence | Namespaced `localStorage` under `gytech.patientsim.*` |
 | Native APIs required | Window lifecycle, external release-page opening, local logging |
 | Available Windows toolchain | Node.js/npm installed; Rust and MSVC C++ build tools not installed |
 | Rendering/audio consistency | Important because the application uses real-time Canvas waveforms and Web Audio |
 
-### Decision: Electron 34.1.1 (fallback)
+### Decision: Electron (original fallback choice; upgraded to 45.8.2 in v1.0.2)
 
 Tauri 2.x was evaluated first and is structurally compatible with the renderer.
 It was **not selected for this release** for the following concrete reasons:

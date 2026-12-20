@@ -12,7 +12,7 @@
 |---|---|
 | OS | Microsoft Windows 11 Home Single Language, version 10.0.26300, build 26300, AMD64 |
 | Node.js / npm | v24.22.1 / 11.12.1 |
-| Electron (packaged) | 34.1.1 (Chromium 132.0.6834.194) |
+| Electron (packaged) | 45.8.2 (Chromium 156; bundled Node 24.22.0) |
 | electron-builder | 26.18.1 |
 | Git | 2.56.0.windows.4 |
 | PowerShell | Windows PowerShell 5.1 for verification/QA scripts |
@@ -90,7 +90,7 @@ total=72, exit 0**.
 
 ### Offline installation verification
 
-- The MSI is **standalone**: all payload is embedded in the package (93,249,536
+- The MSI is **standalone**: all payload is embedded in the package (127,676,416
   bytes; File table lists the full Electron/app payload). Installation completed
   with no package-manager dependency and no downloaded bits.
 - Windows Installer `CustomAction` table for the v1.0.2 MSI contains only
@@ -127,8 +127,10 @@ non-zero for this unsigned build; the manual GitHub workflow uses those gates.
 
 - MSI Summary Information Template = `x64;1033`; MSI File table contains x64 PE
   files only. `GYTech PatientSim Pro.exe` FileVersion = 1.0.2.0; `d3dcompiler_47.dll`,
-  `ffmpeg.dll`, `libEGL.dll`, `libGLESv2.dll`, `vk_swiftshader.dll`,
-  `vulkan-1.dll` are x64 (PE machine `0x8664`). `elevate.exe` is **not** in the MSI.
+  `dxcompiler.dll`, `ffmpeg.dll`, `GYTech PatientSim Pro_wer.dll`,
+  `vk_swiftshader.dll`, `vulkan-1.dll` are x64 (PE machine `0x8664`). `elevate.exe`
+  is **not** in the MSI. (Electron 45's runtime payload no longer contains
+  `libEGL.dll` / `libGLESv2.dll`; it adds `dxcompiler.dll` and the app WER DLL.)
 - `win-unpacked/resources/elevate.exe` is an x86 NSIS elevation helper used by the
   NSIS Setup EXE (an x86 bootstrapper that installs the x64 app); it is not in the
   preferred MSI package. The NSIS Setup EXE is a secondary installer, not the
@@ -140,8 +142,8 @@ non-zero for this unsigned build; the manual GitHub workflow uses those gates.
   WixPerUserFolder; Start Menu + Desktop shortcuts; ARPNOMODIFY=1; ARPPRODUCTICON
   present.
 - Installed size and file counts are recorded in the installer logs and build
-  manifest; installer sizes: MSI 93,249,536 bytes; Setup EXE 88,338,554 bytes;
-  Portable ZIP 112,537,082 bytes.
+  manifest; installer sizes: MSI 127,676,416 bytes; Setup EXE 121,754,953 bytes;
+  Portable ZIP 153,687,719 bytes.
 
 ---
 

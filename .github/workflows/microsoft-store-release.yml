@@ -1,8 +1,9 @@
 name: Microsoft Store Windows Release
 
 # Manual-only. Requires trusted code-signing secrets and an existing version tag
-# before a GitHub Release can be published. The existing Desktop Release
-# workflow is unchanged. This workflow never runs on a push.
+# before a GitHub Release can be published. The separate Desktop Release
+# workflow remains a distinct legacy/manual path (it also now refuses to
+# overwrite existing releases). This workflow never runs on a push.
 
 on:
   workflow_dispatch:
@@ -58,12 +59,7 @@ jobs:
         env:
           CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:CSC_LINK) -or [string]::IsNullOrWhiteSpace($env:CSC_KEY_PASSWORD)) {
-            Write-Error "WINDOWS_CSC_LINK / WINDOWS_CSC_KEY_PASSWORD are not configured. Microsoft Store MSI/EXE submissions require the installer and all PE files to be signed by a certificate chaining to a CA in the Microsoft Trusted Root Program. Refusing to produce an unsigned Store submission."
-            exit 1
-          }
-          Write-Host "Signing secrets are present. Values are not printed."
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/assert-signing-secrets.ps1
 
       - name: Build signed Windows x64 packages (MSI, NSIS EXE, ZIP)
         env:
@@ -117,32 +113,7 @@ jobs:
 
       - name: Verify tag, manifest signing gate and checksums before publishing
         shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $tag = "v$version"
-          $head = git rev-parse HEAD
-          $tagCommit = git rev-list -n 1 $tag
-          if ($LASTEXITCODE -ne 0 -or $head -ne $tagCommit) {
-            Write-Error "Tag $tag does not exist at the checked-out commit. Create the tag only after owner approval; the workflow never creates tags."
-            exit 1
-          }
-          $manifests = @(Get-ChildItem -Path dist -Recurse -Filter BUILD-MANIFEST.json | Select-Object -First 1)
-          if ($manifests.Count -ne 1) { Write-Error 'BUILD-MANIFEST.json not found in downloaded artifacts.'; exit 1 }
-          $dir = $manifests[0].Directory.FullName
-          $manifest = Get-Content $manifests[0].FullName -Raw | ConvertFrom-Json
-          if ($manifest.commit -ne $head) { Write-Error 'Manifest commit does not match the checked-out tagged commit.'; exit 1 }
-          if (-not $manifest.signing.verified -or -not $manifest.microsoftStore.submissionReady) {
-            Write-Error 'Manifest does not confirm trusted Authenticode signing. Refusing to publish.'
-            exit 1
-          }
-          foreach ($artifact in $manifest.artifacts) {
-            $file = Join-Path $dir $artifact.name
-            if (-not (Test-Path -LiteralPath $file)) { Write-Error "Missing artifact $($artifact.name)"; exit 1 }
-            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
-            if ($hash -ne $artifact.sha256) { Write-Error "SHA-256 mismatch for $($artifact.name)"; exit 1 }
-          }
-          "Tag $tag and signed manifest verified for commit $head."
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release-gates.ps1 -DistPath dist
 
       - name: Publish GitHub Release
         shell: pwsh

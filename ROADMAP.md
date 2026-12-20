@@ -63,7 +63,7 @@ not imply clinical validation or regulatory approval.
 
 ## Phase 5 — Desktop application ✅ (Windows verified)
 
-- ✅ Electron 34.1.1 native desktop shell with context isolation, sandboxing, and
+- ✅ Electron desktop shell (upgraded to supported 45.8.2 in v1.0.2) with context isolation, sandboxing, and
   no Node integration in the renderer.
 - ✅ Original Windows `.ico`, macOS `.icns`, and Linux PNG icon assets.
 - ✅ Native menu, fullscreen, resizable window, window-state persistence, About

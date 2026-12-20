@@ -20,8 +20,11 @@ const pageErrors = [];
 let server;
 let win;
 
-app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('background-throttling-disabled');
+app.commandLine.appendSwitch('disable-background-timer-throttling');
+app.commandLine.appendSwitch('disable-renderer-backgrounding');
+app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 function startServer() {
   return new Promise((resolve) => {
@@ -42,12 +45,20 @@ function startServer() {
 async function main() {
   const port = await startServer();
   win = new BrowserWindow({
-    width: 1600,
-    height: 900,
+    // Logic-focused harness: use a smaller viewport than the screenshot suites
+    // so the simulation's requestAnimationFrame loop is not pixel-bound on
+    // slow/software-rendered Electron 45 hosts.
+    width: 1024,
+    height: 768,
     show: true,
     backgroundColor: '#080b0e',
     webPreferences: { backgroundThrottling: false, contextIsolation: true, nodeIntegration: false, sandbox: false },
   });
+  // Electron 45 applies occlusion throttling to background windows. Keep the
+  // harness window foreground so real-time scenario timers run as intended.
+  win.setAlwaysOnTop(true);
+  win.show();
+  win.focus();
   win.webContents.on('console-message', (event, level, message) => {
     if (!message.includes('Electron Security Warning')) consoleMessages.push({ level, message });
   });
@@ -58,6 +69,18 @@ async function main() {
 
   const results = await win.webContents.executeJavaScript(`(async () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const waitFor = async (predicate, timeoutMs = 12000) => {
+      const deadline = Date.now() + timeoutMs;
+      while (!predicate() && Date.now() < deadline) {
+        // Drive the real simulation update functions directly so checks that
+        // depend on simulated time are deterministic even when Chromium's
+        // requestAnimationFrame is frame-rate limited on a slow CI/host GPU.
+        physiology.update(0.1);
+        defibrillator.tick(0.1);
+        await wait(50);
+      }
+      return Boolean(predicate());
+    };
     const { store, RHYTHMS } = await import('/js/state.js');
     const { physiology } = await import('/js/physiology.js');
     const { defibrillator } = await import('/js/defibrillator.js');
@@ -129,7 +152,7 @@ async function main() {
     const syncReadyBefore = defibrillator.getStatus().syncReady;
     const beforeSyncShock = store.sim.defib.shockCount;
     defibrillator.charge();
-    await wait(3600);
+    await waitFor(() => defibrillator.getStatus().machineState === 'CHARGED', 30000);
     const syncShockResult = defibrillator.deliverShock();
     await wait(400);
     record('Synchronized cardioversion converts perfusing VT', syncReadyBefore && syncShockResult.ok === true && store.sim.rhythm === 'NSR' && store.sim.pulse === true && store.sim.defib.shockCount === beforeSyncShock + 1, 'rhythm=' + store.sim.rhythm + ' pulse=' + store.sim.pulse + ' shock=' + JSON.stringify(syncShockResult));
@@ -140,10 +163,10 @@ async function main() {
     defibrillator.setMode('manual');
     defibrillator.setPadsConnected(true);
     defibrillator.charge();
-    await wait(3500);
+    await waitFor(() => defibrillator.getStatus().machineState === 'CHARGED', 30000);
     const stateCharged = defibrillator.getStatus().machineState;
     defibrillator.disarm('test');
-    await wait(500);
+    await waitFor(() => defibrillator.getStatus().machineState === 'READY', 5000);
     const stateAfterDisarm = defibrillator.getStatus().machineState;
     record('Charge and disarm FSM transitions valid', stateCharged === 'CHARGED' && stateAfterDisarm === 'READY' && store.sim.defib.charged === false, 'charged=' + stateCharged + ' after=' + stateAfterDisarm);
 
@@ -153,7 +176,7 @@ async function main() {
     await wait(300);
     const beforeMeasure = store.sim.nibp.lastTime;
     const nibpStart = physiology.requestNIBP();
-    await wait(8600);
+    await waitFor(() => store.sim.nibp.lastTime > beforeMeasure, 60000);
     const afterMeasure = store.sim.nibp.lastTime;
     record('Intermittent NIBP completes with fresh timestamp', nibpStart.ok && afterMeasure > beforeMeasure && Number.isFinite(store.sim.nibp.lastSystolic), 'start=' + nibpStart.ok + ' before=' + beforeMeasure + ' after=' + afterMeasure + ' value=' + store.sim.nibp.lastSystolic);
 
@@ -162,7 +185,7 @@ async function main() {
     await wait(250);
     const bpBefore = store.sim.bpSys;
     store.sim.scenario.elapsed = 80;
-    await wait(500);
+    await waitFor(() => store.sim.bpSys < bpBefore, 5000);
     const bpAfter = store.sim.bpSys;
     const alarmTypes = alarmEngine.activeAlarms.map((a) => a.type);
     record('Sepsis scenario progression applies connected deterioration', bpAfter < bpBefore && store.sim.heartRate > 120 && store.sim.tempC > 38, 'bpBefore=' + bpBefore + ' bpAfter=' + bpAfter + ' hr=' + store.sim.heartRate + ' temp=' + store.sim.tempC + ' alarms=' + alarmTypes.join('|'));
@@ -238,7 +261,15 @@ async function main() {
   })()`);
 
   fs.mkdirSync(path.join(__dirname, 'screenshots'), { recursive: true });
+  // Electron 45 requires a live display surface for capturePage(). After the
+  // long scenario run the window can be occluded, so bring it to the front
+  // before capturing the evidence screenshot.
+  win.show();
+  win.setAlwaysOnTop(true);
+  win.focus();
+  await new Promise((resolve) => setTimeout(resolve, 800));
   const image = await win.webContents.capturePage();
+  win.setAlwaysOnTop(false);
   fs.writeFileSync(path.join(__dirname, 'screenshots', 'deep-tests-final.png'), image.toPNG());
 
   const report = { results, consoleMessages, pageErrors };

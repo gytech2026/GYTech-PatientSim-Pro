@@ -26,7 +26,7 @@ by the browser edition.
 
 ### Desktop edition
 
-The Electron desktop package **distributes Electron 34.1.1 and its Chromium
+The Electron desktop package **distributes Electron 45.8.2 and its Chromium
 runtime**. Their MIT, BSD-style, and bundled-component licence notices are
 included by electron-builder in the generated application output
 (`LICENSE.electron.txt` and `LICENSES.chromium.html`). The Electron MIT text is
@@ -46,8 +46,8 @@ the build tools themselves are not application code.
 
 | Component | Version | Copyright / maintainer | License | Source | Usage |
 |---|---|---|---|---|---|
-| Electron | 34.1.1 | Electron contributors / OpenJS Foundation | MIT | <https://github.com/electron/electron> / [license copy](legal/electron-LICENSE.txt) | Desktop runtime and automated tests |
-| Chromium components embedded in Electron | As distributed with Electron 34.1.1 | Chromium project and its contributors | BSD-style and multiple third-party licenses | <https://www.chromium.org/Home/> / `LICENSES.chromium.html` generated in the package | Desktop renderer runtime |
+| Electron | 45.8.2 | Electron contributors / OpenJS Foundation | MIT | <https://github.com/electron/electron> / [license copy](legal/electron-LICENSE.txt) | Desktop runtime and automated tests |
+| Chromium components embedded in Electron | As distributed with Electron 45.8.2 (Chromium 156) | Chromium project and its contributors | BSD-style and multiple third-party licenses | <https://www.chromium.org/Home/> / `LICENSES.chromium.html` generated in the package | Desktop renderer runtime |
 | electron-builder | 26.18.1 | electron-builder contributors | MIT | <https://www.electron.build/> | Development-only packaging/build tool |
 | NSIS / WiX tooling | Downloaded by electron-builder | NSIS and WiX contributors | See the licences distributed with those build tools | Tool distributions used only to build installers | Installer generation only |
 | Node.js | User-installed, >=18 for development tooling | OpenJS Foundation and Node.js contributors | MIT and component licenses | <https://nodejs.org/> | Development static server, validation, tests, and build |

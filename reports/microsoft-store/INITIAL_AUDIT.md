@@ -1,5 +1,11 @@
 # GYTech PatientSim Pro — Initial Microsoft Store Release Audit
 
+> **Historical baseline.** This initial audit describes the pre-upgrade state
+> (Electron 34.1.1, unsigned artifacts). Electron was subsequently upgraded to
+> 45.8.2 in the remediation pass; current evidence is under
+> [`reports/remediation/`](../remediation/) and the updated files in this
+> directory. Do not treat baseline findings as current status.
+
 **Audit date:** 2026-12-20 (Asia/Singapore)
 **Repository:** https://github.com/gytech2026/GYTech-PatientSim-Pro
 **Target release:** v1.0.2 (Windows x64, Microsoft Store MSI/EXE submission)

@@ -1,0 +1,5 @@
+{
+  "schema": "gytech-dependency-audit-exceptions.v1",
+  "description": "Time-limited, explicit exceptions to the critical/high dependency audit gate. An exception must name the package, exact installed version, GHSA/advisory id, severity, whether the vulnerable code ships in the distributed application, reason, mitigation, a named responsible reviewer, approval date and an expiry date in the future. Empty means no exceptions are approved.",
+  "exceptions": []
+}

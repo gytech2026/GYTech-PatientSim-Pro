@@ -1,5 +1,14 @@
 # Dependency Security Review — GYTech PatientSim Pro v1.0.2 (pre-signing)
 
+> **SUPERSEDED — historical pre-upgrade review.** This document analyses Electron
+> 34.1.1. Electron was subsequently upgraded to supported stable **45.8.2**
+> (Chromium 156) and the current gate is the generated
+> [`reports/remediation/DEPENDENCY_SECURITY_AUDIT.md`](../remediation/DEPENDENCY_SECURITY_AUDIT.md).
+> The upgrade removed the Electron and `extract-zip` high findings and the
+> dev-only `tar` high was resolved with a tested 8.1.10 override. Current audit:
+> 0 critical, 0 high, 12 moderate dev-tooling findings. Do not act on the
+> "recommended upgrade" text below as if it were still outstanding.
+
 **Date:** 2026-12-20 (Asia/Singapore)  
 **Scope:** runtime desktop shell, Electron/Chromium, development/build tooling, and
 transitive npm dependencies.  

@@ -1,6 +1,6 @@
 ﻿{
     "schema":  "gytech-patientsim-installer-qa.v1",
-    "generatedAt":  "2026-12-20T11:30:52.3976835Z",
+    "generatedAt":  "2026-12-20T12:22:09.1571013Z",
     "machine":  {
                     "os":  "Microsoft Windows 11 Home Single Language",
                     "osVersion":  "10.0.26300",
@@ -38,7 +38,7 @@
                     {
                         "name":  "Fresh MSI v1.0.2 — exactly one Add/Remove Programs entry",
                         "pass":  true,
-                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{829514E1-7D75-46A2-B01A-595811DBEB52}]"
+                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{27D86B57-A85F-486B-A659-215642343812}]"
                     },
                     {
                         "name":  "Fresh MSI v1.0.2 — DisplayVersion 1.0.2",
@@ -118,7 +118,7 @@
                     {
                         "name":  "Reinstalled MSI v1.0.2 — exactly one Add/Remove Programs entry",
                         "pass":  true,
-                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{829514E1-7D75-46A2-B01A-595811DBEB52}]"
+                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{27D86B57-A85F-486B-A659-215642343812}]"
                     },
                     {
                         "name":  "Reinstalled MSI v1.0.2 — DisplayVersion 1.0.2",
@@ -223,7 +223,7 @@
                     {
                         "name":  "Upgraded MSI v1.0.2 — exactly one Add/Remove Programs entry",
                         "pass":  true,
-                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{829514E1-7D75-46A2-B01A-595811DBEB52}]"
+                        "details":  "count=1: 1.0.2.0 [MsiExec.exe /X{27D86B57-A85F-486B-A659-215642343812}]"
                     },
                     {
                         "name":  "Upgraded MSI v1.0.2 — DisplayVersion 1.0.2",
