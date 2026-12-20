@@ -1,5 +1,10 @@
 # Windows QA Safety Report — Installer QA Marker Lifecycle
 
+> **Historical pre-release QA snapshot — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
+> submission is **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
+
 **Date:** 2026-12-20 (Asia/Singapore)
 **Scope:** `scripts/windows-store-qa.ps1`, new `scripts/lib/qa-marker.ps1`, `scripts/test-qa-marker-safety.ps1`, real installer QA rerun.
 **Status: PASS for marker safety and real local installer QA; platform coverage limitations remain NOT EXECUTED.**

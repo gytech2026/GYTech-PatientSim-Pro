@@ -1,7 +1,8 @@
 # Security Policy — GYTech PatientSim Pro
 
-**Project status:** release preparation; open source under the Apache License 2.0
-(`Apache-2.0`).  
+**Project status:** v1.0.2 is **published stable on GitHub Releases**; the
+Microsoft Store submission is **pending verification** (not yet approved or
+available on the Store). Open source under the Apache License 2.0 (`Apache-2.0`).
 **Security contact:** `[GYTECH_SECURITY_CONTACT]` — configurable placeholder. No
 official security email address has been supplied or invented.
 
@@ -11,14 +12,13 @@ official security email address has been supplied or invented.
 
 | Version | Status | Security support |
 |---|---|---|
-| 1.0.2 (release candidate) | Prepared, unsigned; not yet published | Not Store-submittable until trusted code signing is applied |
-| 1.0.1 (latest published stable) | Published on GitHub Releases (Windows x64) | Best effort while the project is maintained by the owner; superseded when 1.0.2 is published |
-| 1.0.0 (prerelease) | Superseded | Not supported; upgrade to 1.0.1 or later |
+| 1.0.2 (latest published stable) | Published stable on GitHub Releases (Windows x64); Microsoft Store **pending verification** | Best effort while the project is maintained by the owner; GitHub installers remain unsigned |
+| 1.0.1 | Previous stable GitHub release (Windows x64); superseded by 1.0.2 | Upgrade to 1.0.2 |
+| 1.0.0 (prerelease) | Superseded | Not supported; upgrade to 1.0.2 |
 | < 1.0 | Not released | Not supported |
 
 No security certification, audit certification, or regulatory approval is
-claimed. A public support window must be established by the owner before a
-production release.
+claimed. No formal support window or response-time SLA is promised.
 
 ## 2. Reporting a vulnerability
 
@@ -87,7 +87,10 @@ code and has its own provider security model.
 - Production DevTools are disabled and common DevTools shortcuts are suppressed.
 - The application does not sign downloads or execute installer files. Update
   buttons only open the official GitHub Release page.
-- Code signing and macOS notarisation are not configured; unsigned binaries must
+- The published GitHub MSI, Setup EXE and Portable ZIP are unsigned and Windows
+  SmartScreen may warn. The Store MSIX is validated and pending Microsoft
+  verification; Microsoft Store performs distribution signing only after
+  approval. macOS builds are unsigned and not notarised. Unsigned binaries must
   not be described as signed.
 
 ## 6. Browser storage
@@ -145,7 +148,7 @@ CSP delivery limitations:
   evidence and fails on unresolved critical/high findings unless an explicit,
   time-limited, reviewed exception exists. `security.yml` also runs the local
   secret scan and repository validation.
-- Dependabot is configured for npm and GitHub Actions after publication.
+- Dependabot is configured for npm and GitHub Actions.
 - Dependencies and assets must be documented in
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
@@ -157,23 +160,32 @@ CSP delivery limitations:
   workflow is manual-only, requires owner-provided Partner Center identity
   variables and encrypted Partner Center automation secrets, and never calls
   `msstore publish` or a GitHub Release publish action. Missing/inconsistent
-  identity or missing credentials fail closed. Microsoft Store performs the
-  official Store distribution signing after owner submission; no development or
-  self-signed certificate is accepted or presented as a production signature.
+  identity or missing credentials fail closed. The production MSIX was built from
+  protected `main` in workflow run `50646865440`, passed 39/39 package validation
+  and WACK overall PASS, and is pending Microsoft Store verification. The one
+  optional WACK `Blocked executables` finding (Electron/Chromium) was documented,
+  not suppressed. Microsoft Store performs the official Store distribution
+  signing after approval; no development or self-signed certificate is accepted
+  or presented as a production signature.
 - **GitHub MSI/EXE/ZIP:** separate direct-distribution path; `verify-signatures.ps1`
   requires for every installer and packaged PE: `Status=Valid` trusted chain,
   SignTool `/pa /all /v` exit 0, valid SHA-256 evidence, verified timestamp,
   code-signing EKU, signer certificate valid at the verified timestamp, and no
   missing required file. `timestamped=true` never substitutes for
   `signerValidAtTimestamp=true`. Store MSIX signing is never treated as evidence
-  that MSI/EXE is Authenticode-signed.
+  that MSI/EXE is Authenticode-signed. The published GitHub v1.0.2 MSI, Setup EXE
+  and Portable ZIP remain unsigned (`NotSigned` packaged PE files); no trusted
+  Authenticode certificate has been applied.
 - **Credentials:** Partner Center tenant/seller/client ID/client secret and
   Windows code-signing certificate/password are GitHub encrypted secrets only;
   never committed or printed. No certificate, private key, password or token is
   stored in the repository.
-- **Current status:** production MSIX is BLOCKED pending actual owner Partner
-  Center identity; MSI/EXE remain unsigned/blocked pending trusted Authenticode.
-  Test-only AppX fixtures are labelled non-production and are never published.
+- **Current status:** v1.0.2 is **published stable on GitHub Releases**; the
+  Microsoft Store MSIX submission is **pending verification** (not yet approved
+  or available on the Store). The owner-managed Store submission is separate
+  from GitHub publication; repository workflows never submit or publish to the
+  Store. GitHub MSI/Setup EXE/Portable ZIP assets remain unsigned. Test-only AppX
+  fixtures are labelled non-production and are never published.
 
 ## 10. Secrets
 

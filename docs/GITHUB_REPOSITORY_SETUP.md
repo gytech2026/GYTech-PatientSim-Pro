@@ -47,11 +47,12 @@ action has been taken.
 The README uses only badges and statements that can be supported from this
 repository:
 
-- Version: 1.0.2 (release preparation); latest published stable is 1.0.1.
+- Version: 1.0.2 — published stable on GitHub Releases; Microsoft Store **pending verification**.
 - License: Apache License 2.0 (`Apache-2.0`).
 - Documentation: present.
-- Test status: descriptive local results only; no remote CI badge until the
-  owner's workflow has actually run successfully.
+- Test status: local results plus verified green GitHub Actions checks on `main`,
+  including the manual production MSIX workflow. No unverified CI badge is
+  embedded.
 
 Do not add “build passing”, coverage, stars, forks, contributors, or
 release badges that imply a GitHub repository/CI state that does not yet exist.

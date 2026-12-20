@@ -1,5 +1,10 @@
 # Authenticode Gate Remediation — GYTech PatientSim Pro v1.0.2
 
+> **Historical pre-release signing snapshot — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases**; its GitHub installers remain
+> unsigned. The Microsoft Store submission is **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
+
 **Date:** 2026-12-20 (Asia/Singapore)
 **Scope:** `scripts/verify-signatures.ps1`, `scripts/stage-microsoft-store.mjs`, signing evidence policy and regression tests.
 **Status: PASS for gate logic and regression fixtures; BLOCKED for actual signed MSI/EXE release (no trusted certificate).** No signed artifact was produced or claimed.

@@ -1,5 +1,10 @@
 # Authenticode Signature Report — GYTech PatientSim Pro v1.0.2
 
+> **Historical pre-release signing snapshot — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases**; its GitHub installers remain
+> unsigned. The Microsoft Store submission is **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](../remediation/POST_RELEASE_STATUS_UPDATE.md).
+
 **Status: FAILED — UNSIGNED. Microsoft Store submission is BLOCKED.**
 **Generated:** 2026-12-20 (Asia/Singapore) from the local Windows 11 x64 Electron 45.8.2 build.
 **Tool:** Windows SDK `signtool.exe` 10.0.26100.0 (x64) and
