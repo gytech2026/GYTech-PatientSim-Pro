@@ -1,5 +1,10 @@
 # Microsoft Store Compatibility Review — GYTech PatientSim Pro v1.0.2
 
+> **Historical pre-release review — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
+> submission is **pending verification**. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](../remediation/POST_RELEASE_STATUS_UPDATE.md).
+
 **Review date:** 2026-12-20 (Asia/Singapore)  
 **Target:** Microsoft Store MSI/EXE submission, Windows x64, English (United States)  
 **Overall:** **BLOCKED — code signing is a mandatory Store requirement and the

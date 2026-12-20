@@ -8,7 +8,7 @@
 
 _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the Browser._
 
-[![Version](https://img.shields.io/badge/version-1.0.2%20prepared-orange?style=flat-square)](#repository-status)
+[![Version](https://img.shields.io/badge/version-1.0.2%20stable-brightgreen?style=flat-square)](#repository-status)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/badge/documentation-complete-00d878?style=flat-square)](docs/ARCHITECTURE.md)
 [![Platform](https://img.shields.io/badge/platform-browser-5bc0eb?style=flat-square)](#technology-stack)
@@ -24,11 +24,10 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 > **This application is an educational software simulation only. It is not a medical device, is not clinically validated, does not replace professional training, and must not be used for patient diagnosis, treatment, or actual emergency medical decisions.**
 
 > [!NOTE]
-> GitHub-native CI, issue, pull request, contributor, and repository-size badges
-> are intentionally omitted until the prepared workflows have a verified green
-> run. The repository and its releases exist; adding unverified status badges
-> would fabricate repository state. See [Repository status](#repository-status)
-> and [docs/GITHUB_REPOSITORY_SETUP.md](docs/GITHUB_REPOSITORY_SETUP.md).
+> GitHub-native CI badges are not embedded in this README; check the repository
+> Actions tab for live workflow status. The release status below reflects the
+> published stable GitHub Release **v1.0.2** and the Microsoft Store status
+> **pending verification**. See [Repository status](#repository-status).
 
 ---
 
@@ -71,21 +70,21 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 | Homepage | **No verified deployment URL yet** |
 | License | **Apache License 2.0** (`Apache-2.0`) — see [LICENSE](LICENSE) |
 | Open-source status | **Open source** under the Apache License 2.0 |
-| Latest published stable | **v1.0.1** — Windows x64 (2026-11-09) |
-| v1.0.2 release | **PREPARED, NOT PUBLISHED** — MSIX Store path has official identity variables configured but is blocked pending four Partner Center encrypted secrets; GitHub MSI/EXE path is blocked pending trusted Authenticode signing |
-| Latest download | [GitHub Releases — v1.0.1](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1) |
+| Latest published stable | **v1.0.2** — Windows x64 (2026-12-20) |
+| v1.0.2 release | **PUBLISHED STABLE** on GitHub Releases (tag `v1.0.2`); Microsoft Store status: **pending verification** |
+| Latest download | [GitHub Releases — v1.0.2](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2) |
 | GitHub Actions | Configured; MSIX Store workflow is manual and identity-gated; MSI/EXE release workflow is manual and signing-gated |
 | Desktop framework | **Electron 45.8.2** (Chromium 156; supported stable, EOL 2027-04-27) |
-| Windows desktop build | **v1.0.2 BUILT locally (unsigned)** — MSI, Setup EXE, Portable ZIP; Windows 11 x64 tested; latest published is v1.0.1 |
+| Windows desktop build | **v1.0.2 PUBLISHED STABLE (unsigned GitHub installers)** — MSI, Setup EXE, Portable ZIP released for Windows x64; Microsoft Store MSIX package built and validated, Store status pending verification |
 | Linux desktop build | **CONFIGURED** — not built or tested on Windows host |
 | macOS desktop build | **CONFIGURED** — not built or tested on Windows host |
-| Code signing / notarisation | **NOT CONFIGURED / NOT CLAIMED** — GitHub MSI/EXE has no trusted Authenticode certificate; MSIX Store distribution signing is handled by Microsoft Store after owner submission |
-| Desktop live update channel | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the latest published stable release |
+| Code signing / notarisation | **NOT CONFIGURED / NOT CLAIMED** — GitHub MSI/EXE installers remain unsigned; Store distribution signing is handled by Microsoft Store after approval |
+| Desktop live update channel | **CONFIGURED** — `gytech2026/GYTech-PatientSim-Pro`; **v1.0.2** is the latest published stable release |
 | Browser verification | Chromium/Electron local automation completed |
 | Cross-browser verification | Pending |
 | Testing report | [TESTING_REPORT.md](TESTING_REPORT.md) |
 | Independent audit | [PROJECT_AUDIT_REPORT.md](PROJECT_AUDIT_REPORT.md) |
-| Release notes | [v1.0.2 release preparation notes](docs/RELEASE_NOTES_v1.0.2.md) — unpublished; [v1.0.1](docs/RELEASE_NOTES_v1.0.1.md) — published |
+| Release notes | [v1.0.2 release notes](docs/RELEASE_NOTES_v1.0.2.md) — **published stable**; Microsoft Store pending verification; [v1.0.1](docs/RELEASE_NOTES_v1.0.1.md) — historical release |
 | Medical/regulatory status | Not a medical device; no certification claimed |
 
 **Repository description:** A professional browser-based patient vital signs
@@ -603,7 +602,7 @@ The full assessment and security architecture are in
 
 | Platform | Target | Current status |
 |---|---|---|
-| Windows 11 x64 | EXE, MSI, Portable ZIP | **v1.0.2 built locally and QA-tested (unsigned)**; latest published is v1.0.1; Windows 10 not verified |
+| Windows 11 x64 | EXE, MSI, Portable ZIP | **v1.0.2 published stable (unsigned GitHub installers)**; Microsoft Store MSIX pending verification; Windows 10 not verified |
 | Linux x64 | AppImage, DEB, RPM | **CONFIGURED**; not built or tested on this host |
 | macOS x64 / ARM64 | DMG | **CONFIGURED**; not built or tested on this host |
 
@@ -612,54 +611,53 @@ Only the Windows artefacts listed below were actually produced and launched.
 
 ### Download
 
-**v1.0.1 is the current stable release.** Windows x64 packages are published on
+**v1.0.2 is the current stable release.** Windows x64 packages are published on
 GitHub Releases:
 
-<https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1>
+<https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2>
 
 | Package | Published file | SHA-256 (GitHub asset digest) |
 |---|---|---|
-| Assisted EXE installer | `GYTech-PatientSim-Pro-Setup-v1.0.1.exe` | `ae451053da157b7bfba005aa0cb473d1227307d0d642d979bfe71550aba63fd0` |
-| MSI package | `GYTech-PatientSim-Pro-x64-v1.0.1.msi` | `56aa802d13bba451b51c0ec3e1531807e543f83905042588b608c36b6d624b6c` |
-| Portable ZIP | `GYTech-PatientSim-Pro-Portable-v1.0.1.zip` | `8530b1683f22bfbde2331d07a9afdcafca1d38353782d216fdb260a1ed199a42` |
+| Assisted Setup EXE | `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` | `bcd3227594aa7ffe5632c8425ef4d189df918c75f0d7d0ca2e38faede4021b59` |
+| MSI package | `GYTech-PatientSim-Pro-x64-v1.0.2.msi` | `eb177da94dab179f732f21913058a8d76efc64c84ac1218691b874316b76f091` |
+| Portable ZIP | `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` | `c93a7e0a38ce695dd596fdc12c0cb7122fbfe058852fa6dea38e045fa564c363` |
 
 Linux and macOS packages are **not published or verified**. Verify the downloaded
 file against the SHA-256 digest shown on the release page before installing.
 
-The installers are **unsigned**. Windows SmartScreen may warn. No code-signing
-certificate or Apple notarisation is configured or claimed.
+The GitHub installers are **unsigned**. Windows SmartScreen may warn. No
+Authenticode certificate or Apple notarisation is configured or claimed.
 
-### v1.0.2 Microsoft Store preparation (unpublished): MSIX Store path + GitHub MSI/EXE path
+### v1.0.2 release: GitHub Windows packages + Microsoft Store MSIX (pending verification)
 
-The v1.0.2 target for **Microsoft Store** is an MSIX/AppX package produced by the
-official Microsoft Store Developer CLI (`msstore init` / `msstore package`)
-Electron integration, x64, Release, manifest version `1.0.2.0`. The manual
-`Microsoft Store MSIX` workflow validates the owner-provided Partner Center
-identity, builds through `msstore`, verifies the manifest/package/assets/SHA-256
-and runs WACK where the runner is elevated. **The official Partner Center
-Package Identity Name, Package Identity Publisher, reserved display name,
-Product ID and Publisher Display Name have been supplied and mapped to the five
-`MSSTORE_*` repository variables; no production MSIX has been built yet because
-the four Partner Center automation encrypted secrets are missing.** The pipeline
-fails closed rather than inventing identity or credentials. A
-test-only Electron AppX fixture (non-production identity) validated the
-packaging/verification mechanics. Microsoft Store handles official distribution
-signing after owner submission; no development-signed package is uploaded.
+**GitHub Release v1.0.2 is published as a stable release** (tag `v1.0.2`,
+2026-12-20). The Windows x64 MSI, assisted Setup EXE and Portable ZIP are the
+GitHub/direct-distribution packages. They remain unsigned and are not the
+Microsoft Store submission package.
 
-The v1.0.2 Windows x64 **MSI, assisted Setup EXE and Portable ZIP remain the
-separate GitHub Releases/direct-distribution path** and are not the Microsoft
-Store submission package. They are built and QA-tested locally under
-`dist/microsoft-store/v1.0.2/`, are unsigned, and remain blocked for public
-release until trusted Authenticode signing is completed. Store signing of the
-MSIX is never treated as proof that independently distributed MSI/EXE files are
-signed. See
+The **Microsoft Store** package for v1.0.2 is an MSIX/AppX produced by the
+manual `Microsoft Store MSIX` workflow on protected `main`, using the official
+Microsoft Store Developer CLI (`msstore init` / `msstore package`) Electron
+integration, x64, Release, manifest version `1.0.2.0`. The production run from
+`main` completed `msstore init`, `msstore package`, package validation
+(**39/39 passed**), WACK (**overall PASS; 23 passed, 1 optional failure**) and
+final SHA-256 verification. The produced package is
+`GYTech PatientSim Pro 1.0.2.appx`, size **173,825,412 bytes**, SHA-256
+`4039759c3252196f2a993f0c379392fdff646de2331eab78d0967a476f00210f`. The remaining
+optional WACK finding is `Blocked executables`, involving Electron/Chromium
+runtime components; it is documented and was neither suppressed nor bypassed.
+The workflows never submit or publish to Microsoft Store. **Microsoft Store
+status: pending verification** (owner-managed submission; not yet approved or
+available on the Store). Microsoft Store handles distribution signing after
+approval. See
+[reports/remediation/POST_RELEASE_STATUS_UPDATE.md](reports/remediation/POST_RELEASE_STATUS_UPDATE.md),
 [reports/remediation/MICROSOFT_STORE_READINESS.md](reports/remediation/MICROSOFT_STORE_READINESS.md),
 [reports/remediation/MSIX_PACKAGE_IDENTITY_REPORT.md](reports/remediation/MSIX_PACKAGE_IDENTITY_REPORT.md)
 and [reports/microsoft-store/PARTNER_CENTER_HANDOFF.md](reports/microsoft-store/PARTNER_CENTER_HANDOFF.md).
 
 ### Install on Windows
 
-1. Download `GYTech-PatientSim-Pro-Setup-v1.0.1.exe` and run it, or install the MSI.
+1. Download `GYTech-PatientSim-Pro-Setup-v1.0.2.exe` and run it, or install the MSI.
 2. Choose the installation directory if using the EXE installer.
 3. The installer creates a Start Menu shortcut and an optional Desktop shortcut.
 4. Launch **GYTech PatientSim Pro** from the Start Menu.
@@ -675,7 +673,7 @@ The MSI is per-user (`ALLUSERS=2`, `MSIINSTALLPERUSER=1`) and leaves user data i
 
 ### Portable version
 
-1. Extract the complete `GYTech-PatientSim-Pro-Portable-v1.0.1.zip` to a folder.
+1. Extract the complete `GYTech-PatientSim-Pro-Portable-v1.0.2.zip` to a folder.
 2. Run `GYTech PatientSim Pro.exe` from the extracted folder.
 3. No installer or administrator permission is required.
 4. Portable mode still stores local data under
@@ -701,10 +699,8 @@ The desktop app implements **Notify Then Download** only:
 - It never downloads, executes, or installs an update silently.
 - Network failure does not prevent the simulator from launching.
 
-**Current state:** v1.0.1 is the latest published stable release, so a successful
-check offers it to older installations. v1.0.2 is prepared but unpublished, so an
-installed v1.0.2 build reports up-to-date against the current published API
-result until v1.0.2 is released. No package format supports automatic
+**Current state:** v1.0.2 is the latest published stable release, so a successful
+check offers it to older installations. No package format supports automatic
 installation; updates are manual. The live in-app flow was not exercised
 end-to-end in this workspace. See [docs/UPDATE_SYSTEM.md](docs/UPDATE_SYSTEM.md).
 
@@ -897,10 +893,10 @@ blocks therapy. Pads removed during charge disarm the device. Full guide:
 | Release engineering | Docs, governance, templates, workflows, screenshots | ✅ Prepared |
 | Desktop packaging | Electron shell, Windows EXE/MSI/portable, icons, About, logs, local data | ✅ Windows built/tested |
 | Cross-platform desktop | Linux AppImage/DEB/RPM and macOS DMG configuration | 🟡 Configured, not built here |
-| User-controlled updates | Notify-then-download against the configured official repository; no automatic installation | ✅ Implemented/tested; latest published stable v1.0.1; v1.0.2 prepared |
-| Microsoft Store submission | MSIX pipeline implemented and test-fixture validated; official identity supplied/configured; Partner Center automation secrets missing | 🟡 Blocked — owner encrypted secrets required; GitHub MSI/EXE separately blocked pending Authenticode |
-| Code signing / notarisation | Windows signing and Apple Developer ID/notarisation | 🟡 Pending owner credentials |
-| License and publication | Apache-2.0 adopted; v1.0.1 published; v1.0.2 prepared pending signing | 🟡 Partially complete |
+| User-controlled updates | Notify-then-download against the configured official repository; no automatic installation | ✅ Implemented/tested; latest published stable v1.0.2 |
+| Microsoft Store submission | Production MSIX built and validated from protected `main`; owner submission under Microsoft review | 🟡 Pending verification — not yet approved or available on the Store; workflows never submit/publish |
+| Code signing / notarisation | GitHub installers unsigned; Microsoft Store handles Store MSIX distribution signing after approval; Apple Developer ID/notarisation | 🟡 Pending Store approval / owner credentials |
+| License and publication | Apache-2.0 adopted; v1.0.2 published stable on GitHub; Microsoft Store pending verification | 🟡 GitHub complete; Store verification pending |
 | R-wave-timed sync and advanced pacing modeling | More realistic timing/capture behavior | ⬜ Planned |
 | Cross-browser automated matrix | Firefox/Safari verification | ⬜ Planned |
 | Full localization | Beyond core navigation labels | ⬜ Planned |
@@ -918,23 +914,20 @@ Full roadmap: [ROADMAP.md](ROADMAP.md).
 - **Windows 11 x64 only is verified.** Windows 10 compatibility is not verified.
   Linux and macOS are configured for native builds but were not built or launched
   here.
-- **Two independent signing paths.** The Microsoft Store MSIX path uses Store
-  distribution signing by Microsoft and does **not** require the owner's
-  Authenticode certificate; the production MSIX is blocked pending owner
-  Partner Center identity and has not been submitted. The separate GitHub
-  Releases MSI/EXE/ZIP path remains **unsigned / blocked**: its MSI, Setup EXE
-  and packaged PE files are `NotSigned`, and this path requires a trusted
-  Authenticode certificate chaining to the Microsoft Trusted Root Program.
-  MSIX Store signing is not accepted as evidence that MSI/EXE is signed.
-  Windows SmartScreen may warn for unsigned direct downloads; macOS
-  signing/notarisation is not configured.
+- **Two independent signing paths.** The Microsoft Store MSIX has been built and
+  validated from protected `main` and is **pending verification**. Microsoft
+  Store distribution signing happens after approval and does not sign the
+  separate GitHub installers. The published GitHub Release v1.0.2 MSI, Setup EXE
+  and Portable ZIP remain **unsigned**: packaged PE files are `NotSigned` and no
+  trusted Authenticode certificate has been applied. Windows SmartScreen may warn
+  for unsigned direct downloads; macOS signing/notarisation is not configured.
 - **Electron runtime upgraded.** v1.0.2 moves from end-of-life Electron 34.1.1
   to the supported stable **Electron 45.8.2** (Chromium 156, EOL 2027-04-27).
   `npm audit` reports no Electron advisories; complete dependency audit results
   are in
   [reports/remediation/DEPENDENCY_SECURITY_AUDIT.md](reports/remediation/DEPENDENCY_SECURITY_AUDIT.md).
 - **Live update channel configured; in-app flow not exercised end-to-end.** The
-  official repository is `gytech2026/GYTech-PatientSim-Pro`; **v1.0.1** is the
+  official repository is `gytech2026/GYTech-PatientSim-Pro`; **v1.0.2** is the
   latest published stable release. No format auto-installs; updates are manual.
 - **Installer QA covers Windows 11 x64 only.** v1.0.2 MSI silent install,
   uninstall, reinstall, MSI 1.0.1 → 1.0.2 upgrade, and NSIS `/S`
@@ -981,11 +974,12 @@ Local automated verification has been executed in Chromium/Electron:
 - **Secret scan:** basic local signature scan via `npm run check:secrets`.
 - **Genuine screenshots:** 16 application screenshots captured and verified.
 
-The live update flow against the published v1.0.1 release, Linux/macOS builds,
-trusted Windows code signing (Store submission is blocked), macOS notarisation,
+The live update flow against the published v1.0.2 release, Linux/macOS builds,
+trusted Authenticode code signing of the GitHub installers, macOS notarisation,
 Windows 10, standard-user installation, and accessibility compliance are **not**
-verified. The Store release workflow is manual and signing-gated; do not claim
-its result without a verified run.
+verified. The Microsoft Store submission is **pending verification**. The Store
+MSIX workflow is manual, ran successfully from protected `main` (run
+`50646865440`), and never submits or publishes to Microsoft Store.
 
 These results do **not** constitute clinical validation, a security
 certification, cross-browser certification, or proof that every control is free

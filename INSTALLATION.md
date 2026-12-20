@@ -1,6 +1,6 @@
 # Installation and Execution — GYTech PatientSim Pro
 
-**Version:** 1.0.2 (Microsoft Store release preparation)  
+**Version:** 1.0.2 — published stable GitHub Release; Microsoft Store **pending verification**
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > Educational simulation only. Not a medical device. See
@@ -20,21 +20,19 @@
 | Browser development | Development, review, GitHub Pages | Local server | Chromium tested |
 
 Public Windows downloads are published on GitHub Releases:
-<https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1>. Verify
+<https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2>. Verify
 downloaded files against the SHA-256 digests shown on that release page.
 
-**v1.0.2 status:** the Microsoft Store target is an MSIX/AppX package built via
-the official Microsoft Store Developer CLI Electron integration. The official
-Partner Center identity is supplied and mapped to the five `MSSTORE_*`
-repository variables; no production MSIX exists yet because the four Partner
-Center automation encrypted secrets are missing, so the manual MSIX workflow
-fails closed until the owner configures them. Microsoft Store handles Store
-distribution signing after owner submission. Separately, the
-v1.0.2 MSI, Setup EXE and Portable ZIP are GitHub/direct-distribution artifacts
-(not the Store package), built and QA-tested locally under
-`dist/microsoft-store/v1.0.2/`; they are unsigned and **not published** until
-trusted Authenticode signing is applied. v1.0.1 remains the latest published
-release.
+**v1.0.2 status:** **published stable on GitHub Releases** (2026-12-20, tag
+`v1.0.2`). The published GitHub assets are the Windows x64 MSI, Setup EXE and
+Portable ZIP; they remain unsigned. The **Microsoft Store** package is a separate
+MSIX/AppX built with the official Microsoft Store Developer CLI Electron
+integration from protected `main`, with the official Partner Center identity.
+The production package was built, passed 39/39 package validation and WACK
+overall PASS, and the owner-managed Store submission is **pending verification**.
+It is not yet approved or available on the Store. The workflows do not submit or
+publish to Microsoft Store; Microsoft Store handles distribution signing only
+after approval.
 
 ---
 
@@ -51,23 +49,26 @@ release.
 
 ## 3. Windows desktop installation
 
-### v1.0.2 Microsoft Store package (MSIX path — production build blocked pending Partner Center automation secrets)
+### Microsoft Store package (MSIX path — pending verification)
 
-The Store target is an x64 MSIX/AppX from `msstore package` with manifest version
-`1.0.2.0`, the real Electron application, `runFullTrust`, and unsigned
-Store-only packaging (Microsoft Store signs it after owner submission). It must
-use the actual Partner Center Package Identity Name, Package Identity Publisher,
-reserved display name and Product ID; the official values have been supplied and
-validated; the four Partner Center automation encrypted secrets are still
-missing. See
-[reports/remediation/MSIX_MIGRATION_REPORT.md](reports/remediation/MSIX_MIGRATION_REPORT.md).
+The Store edition is an x64 MSIX/AppX built with `msstore package` from protected
+`main`, manifest version `1.0.2.0`, the real Electron application and
+`runFullTrust`, using the official Partner Center Package Identity Name,
+Publisher, reserved display name and Product ID. The owner-managed submission is
+**pending verification**; it is not yet available through Microsoft Store and no
+Store approval is claimed. Microsoft Store handles distribution signing after
+approval. See
+[reports/remediation/MSIX_MIGRATION_REPORT.md](reports/remediation/MSIX_MIGRATION_REPORT.md)
+and [reports/remediation/POST_RELEASE_STATUS_UPDATE.md](reports/remediation/POST_RELEASE_STATUS_UPDATE.md).
 
-### v1.0.2 GitHub Releases artifacts (separate from Store; prepared, unpublished, unsigned)
+### GitHub Release v1.0.2 Windows packages (published stable; separate from Store; unsigned)
 
 Primary GitHub/direct-distribution package: `GYTech-PatientSim-Pro-x64-v1.0.2.msi`
 (per-user MSI, x64; ProductVersion `1.0.2.0`, en-US, Manufacturer `GYTech`). The
-assisted installer is `GYTech-PatientSim-Pro-Setup-v1.0.2.exe`. These require
-trusted Authenticode signing and are not the Microsoft Store submission package.
+assisted installer is `GYTech-PatientSim-Pro-Setup-v1.0.2.exe`; the portable
+package is `GYTech-PatientSim-Pro-Portable-v1.0.2.zip`. These are the **published
+stable GitHub Release assets**, are unsigned, and are **not** the Microsoft Store
+submission package. Windows SmartScreen may warn.
 
 Silent MSI install (standard Windows Installer parameters):
 
@@ -87,39 +88,39 @@ delete `%APPDATA%\GYTech PatientSim Pro`.
 The v1.0.2 MSI silently installed, uninstalled, reinstalled, upgraded from v1.0.1
 and passed the installed-app smoke launch on Windows 11 x64 (72/72 QA checks).
 See [reports/microsoft-store/QA_REPORT.md](reports/microsoft-store/QA_REPORT.md).
-These unsigned local artifacts must not be submitted to Partner Center.
+The published GitHub MSI is still unsigned and is separate from the Microsoft
+Store MSIX submission.
 
-### EXE installer (latest published release: v1.0.1)
+### EXE installer (latest published release: v1.0.2)
 
-1. Run `GYTech-PatientSim-Pro-Setup-v1.0.1.exe`.
+1. Run `GYTech-PatientSim-Pro-Setup-v1.0.2.exe`.
 2. Follow the assisted installer.
 3. Select an installation directory if offered.
 4. Choose the optional Desktop shortcut and Start Menu shortcut.
 5. Launch **GYTech PatientSim Pro**.
 
-### MSI (latest published release: v1.0.1)
+### MSI (latest published release: v1.0.2)
 
 Use Windows Installer:
 
 ```powershell
-msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.1.msi"
+msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.2.msi"
 ```
 
 Silent deployment for a managed environment (test your own policy first):
 
 ```powershell
-msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.1.msi" /qn /l*v install.log
+msiexec /i "GYTech-PatientSim-Pro-x64-v1.0.2.msi" /qn /l*v install.log
 ```
 
-The MSI installs per-user by default and uses a fixed upgrade code. The current
-release's MSI clean-install and uninstall path was tested. An NSIS 1.0.0 →
-synthetic 1.0.1 upgrade passed locally. The public v1.0.1 release exists, but a
-public 1.0.0 → 1.0.1 upgrade and the MSI cross-version upgrade were not
-separately executed.
+The MSI installs per-user by default and uses a fixed upgrade code. On Windows 11
+x64, v1.0.2 passed silent MSI install/uninstall/reinstall and a v1.0.1 → v1.0.2
+upgrade (72/72 QA checks). Windows 10 and a fresh-machine test were not executed.
+The published GitHub MSI remains unsigned.
 
-### Portable ZIP (latest published release: v1.0.1)
+### Portable ZIP (latest published release: v1.0.2)
 
-1. Extract the entire `GYTech-PatientSim-Pro-Portable-v1.0.1.zip`.
+1. Extract the entire `GYTech-PatientSim-Pro-Portable-v1.0.2.zip`.
 2. Run `GYTech PatientSim Pro.exe` from the extracted folder.
 3. No installer or administrator rights required.
 4. Local data still lives in `%APPDATA%\GYTech PatientSim Pro`; the profile is
@@ -260,11 +261,10 @@ exists, **Download Update** opens
 browser and the user installs manually. The Settings panel also provides a
 **RELEASES** button for manual checks.
 
-**v1.0.1 is the latest published stable GitHub Release.** The application reports
+**v1.0.2 is the latest published stable GitHub Release.** The application reports
 it when a check succeeds, so **Download Update** opens the official release page.
-Only newer stable releases than the installed version are offered; an installed
-v1.0.2 build reports up-to-date until a newer release (or v1.0.2 itself) is
-published. See [docs/UPDATE_SYSTEM.md](docs/UPDATE_SYSTEM.md).
+Only newer stable releases than the installed version are offered. See
+[docs/UPDATE_SYSTEM.md](docs/UPDATE_SYSTEM.md).
 
 ---
 

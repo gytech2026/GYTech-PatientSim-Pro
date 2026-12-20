@@ -49,19 +49,17 @@ still a publication placeholder (see [SECURITY.md](SECURITY.md)).
   markers; it does not claim real-world R-wave timing accuracy.
 - CPR quality is a calculated teaching value, not a physical measurement.
 - Browser/desktop localStorage is not a secure clinical record store.
-- Published v1.0.1 Windows packages are unsigned. v1.0.2 Microsoft Store target is
-  an MSIX/AppX built through the official Microsoft Store Developer CLI
-  Electron integration; official Partner Center identity values are supplied and
-  mapped to repository variables, but the production package is **blocked
-  pending the four Partner Center automation encrypted secrets** and has not
-  been built, certified, submitted or published. Microsoft Store handles Store distribution
-  signing. Separately, GitHub-distributed v1.0.2 MSI/EXE/ZIP remain unsigned
-  and blocked until trusted Authenticode signing is completed; Store signing is
-  never accepted as proof that MSI/EXE is signed. macOS packages are unsigned
-  and not notarised; Linux/macOS packages were not built on the Windows host.
+- **v1.0.2 is published stable on GitHub Releases**; its Windows MSI, Setup EXE and
+  Portable ZIP are unsigned, so Windows SmartScreen may warn. The Microsoft Store
+  edition is a separately built MSIX/AppX using the official Partner Center
+  identity; its owner-managed submission is **pending verification** and it is
+  not yet approved or available on the Store. The workflows do not submit or
+  publish to Microsoft Store, which handles distribution signing only after
+  approval. macOS packages are unsigned and not notarised; Linux/macOS packages
+  were not built on the Windows host.
 - The update channel targets the official `gytech2026/GYTech-PatientSim-Pro`
-  repository; v1.0.1 is the latest published stable release and no format
-  auto-installs updates. v1.0.2 is prepared and unpublished.
+  repository; v1.0.2 is the latest published stable release and no format
+  auto-installs updates.
 - No response-time guarantee has been approved.
 
 ## No emergency use

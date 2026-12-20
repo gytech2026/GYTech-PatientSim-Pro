@@ -1,5 +1,12 @@
 # Partner Center Handoff — GYTech PatientSim Pro v1.0.2 (Windows x64, MSI/EXE)
 
+> **Historical MSI/EXE handoff — status superseded.** Current status:
+> v1.0.2 is **published stable on GitHub Releases**, the Store target is the
+> validated MSIX package, and the Microsoft Store submission is **pending
+> verification**. `main` now includes the merged v1.0.2 policy and release
+> state, so the canonical `main` URLs are current. See
+> [`POST_RELEASE_STATUS_UPDATE.md`](../remediation/POST_RELEASE_STATUS_UPDATE.md).
+
 > **MSIX migration update — this MSI/EXE Store handoff is superseded for the Store
 > submission path.** The Microsoft Store target is now an **MSIX/AppX** built with
 > the official Microsoft Store Developer CLI Electron integration; see
