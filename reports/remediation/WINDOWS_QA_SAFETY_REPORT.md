@@ -69,7 +69,7 @@ Result: **PASS — 72/72, exit 0**; full results overwritten in `reports/microso
 | No leftover QA marker after real QA | PASS |
 | Actual forced process kill during live installation | NOT EXECUTED |
 | Windows 10 / separate standard-user account / accessibility | NOT EXECUTED |
-| MSIX installed-package QA | **BLOCKED** — production MSIX identity missing; not built/installed |
+| MSIX installed-package QA | **BLOCKED** — production MSIX not built (automation secrets missing, workflow not dispatched); not installed |
 | Trusted signing QA | **BLOCKED** — no trusted certificate |
 
 **Owner action / limitation:** do not run this QA against a production machine with real user data without understanding it installs/uninstalls real GYTech MSI/NSIS packages on the current account; pre-existing user files are now protected from marker overwrite, but QA still performs real installer operations on the signed/unsigned local build. WACK/MSIX QA remain dependent on owner identity.

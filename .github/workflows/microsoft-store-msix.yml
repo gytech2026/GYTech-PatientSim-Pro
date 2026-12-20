@@ -112,9 +112,10 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          . (Join-Path $PWD 'scripts/lib/sha256.ps1')
           $pkg = Get-ChildItem -Path dist\microsoft-store-msix\v1.0.2 -Recurse -File -Include *.msix,*.appx | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           $expected = (Get-Content -LiteralPath (Join-Path $pkg.DirectoryName 'SHA256SUMS.txt') -Raw).Trim().Split(' ')[0]
-          $actual = (Get-FileHash -LiteralPath $pkg.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $actual = Get-Sha256Hex -Path $pkg.FullName
           if ($actual -ne $expected) { Write-Error 'Final MSIX SHA-256 does not match staged SHA256SUMS.txt.'; exit 1 }
           "FINAL_MSIX_SHA256=$actual"
 

@@ -1,5 +1,7 @@
 # Final Release Readiness — GYTech PatientSim Pro v1.0.2 MSIX Migration
 
+> **UPDATE — official Partner Center identity received and configured.** All five verified values are set as the existing `MSSTORE_*` repository variables and the identity gate passes: Package Identity Name `GYTechDigitalServicesSolu.GYTechPatientSimPro`, Publisher `CN=D2C9AE3F-0891-4B86-8DAB-2B57B876A9A9`, reserved display name `GYTech PatientSim Pro`, Product ID `9NQHGDWGPKBX`, Publisher Display Name `GYTech | Digital Services Solutions`. See [`PARTNER_CENTER_IDENTITY_HANDOFF.md`](PARTNER_CENTER_IDENTITY_HANDOFF.md). **Current blocker:** all four Partner Center automation encrypted secrets (`PARTNER_CENTER_TENANT_ID`, `PARTNER_CENTER_SELLER_ID`, `PARTNER_CENTER_CLIENT_ID`, `PARTNER_CENTER_CLIENT_SECRET`) are missing. The manual workflow was **not dispatched**; **production MSIX NOT built**, production manifest not inspected, WACK not executed, **no workflow artifact uploaded**, Store submission not performed. Earlier sections describing identity as unsupplied are historical and superseded by the handoff. Final status remains **BLOCKED.**
+
 **Date:** 2026-12-20 (Asia/Singapore)
 **Repository:** `gytech2026/GYTech-PatientSim-Pro`
 **Branch:** `release/microsoft-store-msix-v1.0.2`
@@ -36,9 +38,9 @@ Production MSIX remains blocked by missing owner identity and Partner Center aut
 | .NET 9 Desktop Runtime | **PASS** | `dotnet --list-runtimes`: Microsoft.WindowsDesktop.App 9.0.23 |
 | MSIX workflow implemented (manual-only, no publish, fail closed) | **PASS** | `.github/workflows/microsoft-store-msix.yml`; YAML parsed |
 | Owner Publisher Display Name exact enforcement | **PASS** | `GYTech | Digital Services Solutions` enforced; mismatch fixtures reject |
-| Actual Partner Center Package Identity Name / Publisher / reserved display name / Product ID | **OWNER ACTION REQUIRED** | Not supplied anywhere; 0 repo variables/secrets; not invented; production MSIX blocked |
-| Partner Center automation credentials | **OWNER ACTION REQUIRED** | Required GitHub secrets not configured; `msstore info` reports SellerId not set; no production init/package |
-| `msstore init`/`msstore package` production execution | **BLOCKED** | Missing owner identity/credentials; no actual production package |
+| Actual Partner Center identity values | **PASS** | Official five values supplied; set as existing `MSSTORE_*` repo variables; identity gate local validation PASS; see `PARTNER_CENTER_IDENTITY_HANDOFF.md` |
+| Partner Center automation credentials | **OWNER ACTION REQUIRED / BLOCKED** | All four required GitHub encrypted secrets missing (repo secrets total 0; env secrets 0); no authentication success claimed; no production init/package |
+| `msstore init`/`msstore package` production execution | **BLOCKED** | Identity variables present, automation secrets missing; workflow not dispatched; no actual production package |
 | Underlying Electron AppX route / test-only real fixture | **PASS** | Test fixture AppX 169,331,878 bytes / 79 entries; verifier 35/35; clearly non-production |
 | Production MSIX built/verified | **BLOCKED** | No production identity; no production package; no SHA-256 |
 | Identity validator fixtures | **PASS** | 11/11 (`MSIX_IDENTITY_TESTS.json`) |
@@ -124,8 +126,8 @@ Production MSIX remains blocked by missing owner identity and Partner Center aut
 
 ## 6. Blocked / owner-action summary
 
-- **OWNER ACTION REQUIRED (identity):** actual Package Identity Name, Package Identity Publisher, reserved display name, Product ID from Partner Center → GitHub repo variables; Publisher Display Name exact already supplied.
-- **OWNER ACTION REQUIRED (credentials):** Partner Center tenant/seller/client ID + client secret as encrypted GitHub secrets for msstore init/package.
+- **Identity configuration: PASS** — actual Package Identity Name, Package Identity Publisher, reserved display name, Product ID and Publisher Display Name have been supplied and set as the five existing repository variables.
+- **OWNER ACTION REQUIRED (credentials — current blocker):** encrypted GitHub repository secrets `PARTNER_CENTER_TENANT_ID`, `PARTNER_CENTER_SELLER_ID`, `PARTNER_CENTER_CLIENT_ID`, `PARTNER_CENTER_CLIENT_SECRET` are all missing; add them for `msstore init`/`package`. Never print/commit values.
 - **OWNER ACTION REQUIRED (Store listing):** approve listing metadata; final logos/screenshots; pricing/markets; age-rating questionnaire; verified privacy/security/support contacts; merge/publish privacy policy to main and verify canonical URL.
 - **BLOCKED:** production MSIX build/verification; production WACK; installed MSIX smoke; Store readiness/submission/certification; actual Authenticode-signed MSI/EXE verification.
 - **NOT EXECUTED:** actual manual MSIX workflow on GitHub (until owner metadata), msstore production CLI calls, WACK local/CI, Store submission, Windows 10/standard-user/accessibility/live update.

@@ -24,10 +24,12 @@ Public Windows downloads are published on GitHub Releases:
 downloaded files against the SHA-256 digests shown on that release page.
 
 **v1.0.2 status:** the Microsoft Store target is an MSIX/AppX package built via
-the official Microsoft Store Developer CLI Electron integration; the actual
-Partner Center identity is not yet supplied, so no production MSIX exists and
-the manual MSIX workflow fails closed until the owner provides it. Microsoft
-Store handles Store distribution signing after owner submission. Separately, the
+the official Microsoft Store Developer CLI Electron integration. The official
+Partner Center identity is supplied and mapped to the five `MSSTORE_*`
+repository variables; no production MSIX exists yet because the four Partner
+Center automation encrypted secrets are missing, so the manual MSIX workflow
+fails closed until the owner configures them. Microsoft Store handles Store
+distribution signing after owner submission. Separately, the
 v1.0.2 MSI, Setup EXE and Portable ZIP are GitHub/direct-distribution artifacts
 (not the Store package), built and QA-tested locally under
 `dist/microsoft-store/v1.0.2/`; they are unsigned and **not published** until
@@ -49,13 +51,15 @@ release.
 
 ## 3. Windows desktop installation
 
-### v1.0.2 Microsoft Store package (MSIX path — production build blocked pending owner identity)
+### v1.0.2 Microsoft Store package (MSIX path — production build blocked pending Partner Center automation secrets)
 
 The Store target is an x64 MSIX/AppX from `msstore package` with manifest version
 `1.0.2.0`, the real Electron application, `runFullTrust`, and unsigned
 Store-only packaging (Microsoft Store signs it after owner submission). It must
 use the actual Partner Center Package Identity Name, Package Identity Publisher,
-reserved display name and Product ID; these have not been supplied. See
+reserved display name and Product ID; the official values have been supplied and
+validated; the four Partner Center automation encrypted secrets are still
+missing. See
 [reports/remediation/MSIX_MIGRATION_REPORT.md](reports/remediation/MSIX_MIGRATION_REPORT.md).
 
 ### v1.0.2 GitHub Releases artifacts (separate from Store; prepared, unpublished, unsigned)

@@ -1,6 +1,6 @@
 ﻿{
     "schema":  "gytech-msix-verifier-tests.v1",
-    "generatedAt":  "2026-12-20T13:40:03.5137475Z",
+    "generatedAt":  "2026-12-20T13:45:11.2447540Z",
     "testIdentity":  "TEST FIXTURE ONLY — not a production package",
     "summary":  {
                     "passed":  20,

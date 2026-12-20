@@ -72,7 +72,7 @@ _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the B
 | License | **Apache License 2.0** (`Apache-2.0`) — see [LICENSE](LICENSE) |
 | Open-source status | **Open source** under the Apache License 2.0 |
 | Latest published stable | **v1.0.1** — Windows x64 (2026-11-09) |
-| v1.0.2 release | **PREPARED, NOT PUBLISHED** — MSIX Store path is fail-closed pending owner Partner Center identity; GitHub MSI/EXE path is blocked pending trusted Authenticode signing |
+| v1.0.2 release | **PREPARED, NOT PUBLISHED** — MSIX Store path has official identity variables configured but is blocked pending four Partner Center encrypted secrets; GitHub MSI/EXE path is blocked pending trusted Authenticode signing |
 | Latest download | [GitHub Releases — v1.0.1](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.1) |
 | GitHub Actions | Configured; MSIX Store workflow is manual and identity-gated; MSI/EXE release workflow is manual and signing-gated |
 | Desktop framework | **Electron 45.8.2** (Chromium 156; supported stable, EOL 2027-04-27) |
@@ -636,10 +636,12 @@ official Microsoft Store Developer CLI (`msstore init` / `msstore package`)
 Electron integration, x64, Release, manifest version `1.0.2.0`. The manual
 `Microsoft Store MSIX` workflow validates the owner-provided Partner Center
 identity, builds through `msstore`, verifies the manifest/package/assets/SHA-256
-and runs WACK where the runner is elevated. **No production MSIX has been built
-yet because the actual Partner Center Product Identity values (Package Identity
-Name, Package Identity Publisher, reserved display name, Product ID) have not
-been provided.** The pipeline fails closed rather than inventing identity. A
+and runs WACK where the runner is elevated. **The official Partner Center
+Package Identity Name, Package Identity Publisher, reserved display name,
+Product ID and Publisher Display Name have been supplied and mapped to the five
+`MSSTORE_*` repository variables; no production MSIX has been built yet because
+the four Partner Center automation encrypted secrets are missing.** The pipeline
+fails closed rather than inventing identity or credentials. A
 test-only Electron AppX fixture (non-production identity) validated the
 packaging/verification mechanics. Microsoft Store handles official distribution
 signing after owner submission; no development-signed package is uploaded.
@@ -896,7 +898,7 @@ blocks therapy. Pads removed during charge disarm the device. Full guide:
 | Desktop packaging | Electron shell, Windows EXE/MSI/portable, icons, About, logs, local data | ✅ Windows built/tested |
 | Cross-platform desktop | Linux AppImage/DEB/RPM and macOS DMG configuration | 🟡 Configured, not built here |
 | User-controlled updates | Notify-then-download against the configured official repository; no automatic installation | ✅ Implemented/tested; latest published stable v1.0.1; v1.0.2 prepared |
-| Microsoft Store submission | MSIX pipeline implemented and test-fixture validated; actual Partner Center identity not supplied | 🟡 Blocked — owner identity required; GitHub MSI/EXE separately blocked pending Authenticode |
+| Microsoft Store submission | MSIX pipeline implemented and test-fixture validated; official identity supplied/configured; Partner Center automation secrets missing | 🟡 Blocked — owner encrypted secrets required; GitHub MSI/EXE separately blocked pending Authenticode |
 | Code signing / notarisation | Windows signing and Apple Developer ID/notarisation | 🟡 Pending owner credentials |
 | License and publication | Apache-2.0 adopted; v1.0.1 published; v1.0.2 prepared pending signing | 🟡 Partially complete |
 | R-wave-timed sync and advanced pacing modeling | More realistic timing/capture behavior | ⬜ Planned |

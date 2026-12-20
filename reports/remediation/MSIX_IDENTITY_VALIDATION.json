@@ -1,22 +1,22 @@
 {
   "schema": "gytech-msix-identity-validation.v1",
-  "generatedAt": "2026-12-20T13:22:43.475Z",
+  "generatedAt": "2026-12-20T13:56:56.896Z",
   "expectedPublisherDisplayName": "GYTech | Digital Services Solutions",
   "providedFields": {
-    "identityName": "missing",
-    "publisher": "missing",
-    "displayName": "missing",
-    "productId": "missing",
-    "publisherDisplayName": "missing"
+    "identityName": "present",
+    "publisher": "present",
+    "displayName": "present",
+    "productId": "present",
+    "publisherDisplayName": "present"
   },
-  "identity": null,
-  "valid": false,
-  "errors": [
-    "MSSTORE_PACKAGE_IDENTITY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
-    "MSSTORE_PACKAGE_IDENTITY_PUBLISHER is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
-    "MSSTORE_PACKAGE_DISPLAY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
-    "MSSTORE_PRODUCT_ID is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value).",
-    "MSSTORE_PUBLISHER_DISPLAY_NAME is missing/empty (repository variable required; ask owner for the actual Partner Center Product Identity value)."
-  ],
+  "identity": {
+    "identityName": "GYTechDigitalServicesSolu.GYTechPatientSimPro",
+    "publisher": "CN=D2C9AE3F-0891-4B86-8DAB-2B57B876A9A9",
+    "displayName": "GYTech PatientSim Pro",
+    "productId": "9NQHGDWGPKBX",
+    "publisherDisplayName": "GYTech | Digital Services Solutions"
+  },
+  "valid": true,
+  "errors": [],
   "note": "Only validated owner-provided Partner Center identity values are written here. Missing identity fails closed; no values are fabricated."
 }

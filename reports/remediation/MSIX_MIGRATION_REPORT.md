@@ -1,5 +1,7 @@
 # MSIX Migration Report — GYTech PatientSim Pro v1.0.2
 
+> **UPDATE — identity handoff received.** The five official Partner Center identity values were supplied, mapped to the existing `MSSTORE_*` repository variables and passed the identity gate. See [`PARTNER_CENTER_IDENTITY_HANDOFF.md`](PARTNER_CENTER_IDENTITY_HANDOFF.md). All four required Partner Center encrypted secrets are still **missing**, so the manual workflow was **not dispatched**, production `msstore init`/`package` did not run, **no production MSIX exists**, WACK/artifact upload/Store submission did not occur. Statements below about identity being unsupplied refer to the earlier prep stage and are superseded by the handoff.
+
 **Date:** 2026-12-20 (Asia/Singapore)
 **Repository:** `gytech2026/GYTech-PatientSim-Pro`
 **Source branch:** `release/microsoft-store-msix-v1.0.2` created from PR #7 head `cbaf7cc34015085dcf0c02b6d024a02ea93922ff` (PR #7 verified still at this head before branch creation; existing commits untouched).

@@ -9,9 +9,9 @@
 
 | Field | Proposed value | Status |
 |---|---|---|
-| App name / reserved name | **GYTech PatientSim Pro** | Owner must confirm against reserved name in actual Partner Center Product Identity |
-| Product ID | **Not supplied** — use actual Partner Center Product ID, do not invent | OWNER ACTION REQUIRED |
-| Package Identity Name / Publisher | **Not supplied** — use actual Partner Center Product Identity values | OWNER ACTION REQUIRED |
+| App name / reserved name | **GYTech PatientSim Pro** | PASS — matches official reserved Application Display Name |
+| Product ID | **`9NQHGDWGPKBX`** — official Partner Center Product ID supplied | PASS |
+| Package Identity Name / Publisher | **`GYTechDigitalServicesSolu.GYTechPatientSimPro`** / **`CN=D2C9AE3F-0891-4B86-8DAB-2B57B876A9A9`** | PASS — supplied and mapped to repository variables |
 | Publisher Display Name | **`GYTech | Digital Services Solutions`** | PASS (owner-provided value enforced by pipeline) |
 | Version | **1.0.2**; MSIX manifest **1.0.2.0** | PASS |
 | Architecture | **x64** | PASS |

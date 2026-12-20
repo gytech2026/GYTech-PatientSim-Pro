@@ -51,9 +51,10 @@ still a publication placeholder (see [SECURITY.md](SECURITY.md)).
 - Browser/desktop localStorage is not a secure clinical record store.
 - Published v1.0.1 Windows packages are unsigned. v1.0.2 Microsoft Store target is
   an MSIX/AppX built through the official Microsoft Store Developer CLI
-  Electron integration; the production package is **blocked pending the owner's
-  actual Partner Center Product Identity values** and has not been built,
-  certified, submitted or published. Microsoft Store handles Store distribution
+  Electron integration; official Partner Center identity values are supplied and
+  mapped to repository variables, but the production package is **blocked
+  pending the four Partner Center automation encrypted secrets** and has not
+  been built, certified, submitted or published. Microsoft Store handles Store distribution
   signing. Separately, GitHub-distributed v1.0.2 MSI/EXE/ZIP remain unsigned
   and blocked until trusted Authenticode signing is completed; Store signing is
   never accepted as proof that MSI/EXE is signed. macOS packages are unsigned

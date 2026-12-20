@@ -1,5 +1,7 @@
 # Microsoft Store Readiness — GYTech PatientSim Pro v1.0.2
 
+> **UPDATE — official identity received and configured.** Identity `GYTechDigitalServicesSolu.GYTechPatientSimPro`, Publisher `CN=D2C9AE3F-0891-4B86-8DAB-2B57B876A9A9`, reserved display name `GYTech PatientSim Pro`, Product ID `9NQHGDWGPKBX`, Publisher Display Name `GYTech | Digital Services Solutions` are set as the five existing repository variables and identity gate validation passes. See [`PARTNER_CENTER_IDENTITY_HANDOFF.md`](PARTNER_CENTER_IDENTITY_HANDOFF.md). **Still BLOCKED:** all four Partner Center automation encrypted secrets (`PARTNER_CENTER_TENANT_ID`, `PARTNER_CENTER_SELLER_ID`, `PARTNER_CENTER_CLIENT_ID`, `PARTNER_CENTER_CLIENT_SECRET`) are missing; workflow not dispatched; no production MSIX/WACK/artifact/Store submission. Rows below stating identity is unsupplied are superseded by the handoff.
+
 **Date:** 2026-12-20 (Asia/Singapore)
 **Target:** Microsoft Store MSIX/AppX, x64, version `1.0.2.0`, existing Partner Center account
 **Publisher Display Name:** `GYTech | Digital Services Solutions`
@@ -14,10 +16,10 @@
 | MSIX migration architecture / official Electron `msstore` route | **PASS** | Official docs and msstore-cli v0.4.5 source reviewed; manual workflow and scripts implemented; see `MSIX_MIGRATION_REPORT.md` |
 | Microsoft Store Developer CLI available | **PASS** | msstore v0.4.5 downloaded from official release with matching SHA-256; `.NET 9 Desktop Runtime` present |
 | Owner Publisher Display Name enforced | **PASS** | Exact `GYTech | Digital Services Solutions`; mismatch rejected by identity and MSIX verifiers |
-| Actual Partner Center Package Identity Name | **OWNER ACTION REQUIRED / BLOCKED** | Not supplied; no repository variable exists; not invented |
-| Actual Partner Center Package Identity Publisher | **OWNER ACTION REQUIRED / BLOCKED** | Not supplied; no repository variable exists; not invented |
-| Actual reserved app display name | **OWNER ACTION REQUIRED / BLOCKED** | Not supplied; not invented |
-| Actual Product ID | **OWNER ACTION REQUIRED / BLOCKED** | Not supplied; not invented |
+| Actual Partner Center Package Identity Name | **PASS** | Official `GYTechDigitalServicesSolu.GYTechPatientSimPro`; repository variable set and verified; see identity handoff |
+| Actual Partner Center Package Identity Publisher | **PASS** | Official `CN=D2C9AE3F-0891-4B86-8DAB-2B57B876A9A9`; repository variable set and verified |
+| Actual reserved app display name | **PASS** | Official `GYTech PatientSim Pro`; repository variable set and verified |
+| Actual Product ID | **PASS** | Official `9NQHGDWGPKBX`; repository variable set and verified |
 | Partner Center automation credentials (tenant/seller/client id/secret) | **OWNER ACTION REQUIRED / BLOCKED** | Required encrypted GitHub secrets not configured; no `msstore init/package` production run possible |
 | `msstore init` production identity retrieval | **BLOCKED** | Requires actual Product ID + credentials |
 | Production MSIX built via msstore | **BLOCKED** | Identity/credentials missing; only test-only AppX fixture built through underlying electron-builder AppX route |
