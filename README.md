@@ -8,6 +8,10 @@
 
 _Bringing Advanced Patient Monitoring and Emergency Response Simulation to the Browser._
 
+<a href="https://get.microsoft.com/installer/download/9nqhgdwgpkbx?referrer=appbadge" target="_self">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get GYTech PatientSim Pro from Microsoft Store"/>
+</a>
+
 [![Version](https://img.shields.io/badge/version-1.0.2%20stable-brightgreen?style=flat-square)](#repository-status)
 [![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Available%20now-brightgreen?style=flat-square)](https://apps.microsoft.com/detail/9NQHGDWGPKBX)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
