@@ -52,11 +52,11 @@ still a publication placeholder (see [SECURITY.md](SECURITY.md)).
 - **v1.0.2 is published stable on GitHub Releases**; its Windows MSI, Setup EXE and
   Portable ZIP are unsigned, so Windows SmartScreen may warn. The Microsoft Store
   edition is a separately built MSIX/AppX using the official Partner Center
-  identity; its owner-managed submission is **pending verification** and it is
-  not yet approved or available on the Store. The workflows do not submit or
-  publish to Microsoft Store, which handles distribution signing only after
-  approval. macOS packages are unsigned and not notarised; Linux/macOS packages
-  were not built on the Windows host.
+  identity and is **live and available now** at
+  <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. The repository workflows do
+  not submit or publish to Microsoft Store, which handles distribution signing.
+  macOS packages are unsigned and not notarised; Linux/macOS packages were not
+  built on the Windows host.
 - The update channel targets the official `gytech2026/GYTech-PatientSim-Pro`
   repository; v1.0.2 is the latest published stable release and no format
   auto-installs updates.

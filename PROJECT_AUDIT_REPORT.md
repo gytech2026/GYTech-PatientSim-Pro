@@ -2,7 +2,7 @@
 
 > **Historical v1.0.0 audit snapshot — current release status superseded.**
 > v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
-> submission is **pending verification**. See
+> listing is **live and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. See
 > [`reports/remediation/POST_RELEASE_STATUS_UPDATE.md`](reports/remediation/POST_RELEASE_STATUS_UPDATE.md).
 
 **Audit date:** 2026-11-09  

@@ -2,7 +2,7 @@
 
 > **Historical pre-release snapshot — status superseded.** Current status:
 > v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
-> submission is **pending verification**. See
+> listing is **live and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. See
 > [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
 
 > **UPDATE — official Partner Center identity received and configured.** All five verified values are set as the existing `MSSTORE_*` repository variables and the identity gate passes: Package Identity Name `GYTechDigitalServicesSolu.GYTechPatientSimPro`, Publisher `CN=D2C9AE3F-0891-4B86-8DAB-2B57B876A9A9`, reserved display name `GYTech PatientSim Pro`, Product ID `9NQHGDWGPKBX`, Publisher Display Name `GYTech | Digital Services Solutions`. See [`PARTNER_CENTER_IDENTITY_HANDOFF.md`](PARTNER_CENTER_IDENTITY_HANDOFF.md). **Current blocker:** all four Partner Center automation encrypted secrets (`PARTNER_CENTER_TENANT_ID`, `PARTNER_CENTER_SELLER_ID`, `PARTNER_CENTER_CLIENT_ID`, `PARTNER_CENTER_CLIENT_SECRET`) are missing. The manual workflow was **not dispatched**; **production MSIX NOT built**, production manifest not inspected, WACK not executed, **no workflow artifact uploaded**, Store submission not performed. Earlier sections describing identity as unsupplied are historical and superseded by the handoff. Final status remains **BLOCKED.**

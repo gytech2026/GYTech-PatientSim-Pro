@@ -1,6 +1,6 @@
 # Developer Guide — GYTech PatientSim Pro
 
-**Version:** 1.0.2 — published stable on GitHub Releases; Microsoft Store **pending verification**
+**Version:** 1.0.2 — published stable on GitHub Releases; **available now on Microsoft Store** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > Educational simulation software only. See [DISCLAIMER.md](DISCLAIMER.md).
@@ -249,8 +249,9 @@ profile.
   `npm run msix:generate-appx-assets` to regenerate branded AppX tiles and
   `npm run test:msix` for the identity, verifier and dimension tests. The
   production MSIX passed 39/39 validation and WACK overall PASS; one optional
-  `Blocked executables` finding is documented. Store status is **pending
-  verification**; the workflow never submits or publishes to Microsoft Store.
+  `Blocked executables` finding is documented. The listing is **live and
+  available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>; the
+  workflow never submits or publishes to Microsoft Store.
 - The manual `.github/workflows/microsoft-store-release.yml` requires repository
   secrets `WINDOWS_CSC_LINK` and `WINDOWS_CSC_KEY_PASSWORD` (never commit
   certificates or passwords). It signs through electron-builder, verifies every

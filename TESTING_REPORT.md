@@ -1,6 +1,6 @@
 # Testing and Validation Report — GYTech PatientSim Pro
 
-**Version:** 1.0.2 — published stable on GitHub Releases; Microsoft Store **pending verification**. The detailed test tables below record the earlier 2026-11-09 local validation evidence; current release/CI evidence is summarized at the top.
+**Version:** 1.0.2 — published stable on GitHub Releases and **available now on Microsoft Store** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. The detailed test tables below record the earlier 2026-11-09 local validation evidence; current release/CI evidence is summarized at the top.
 **Test date:** 2026-11-09  
 **Environment:** Windows 11 x64; Electron 45.8.2 (Chromium 156); electron-builder 26.18.1; Node.js 24.22.1; NSIS/WiX tooling downloaded by electron-builder  
 **Copyright © 2026 GYTech. All Rights Reserved.**
@@ -35,8 +35,8 @@ resolved by adding a Content Security Policy. This is not a security certificati
 **GitHub Actions status:** current `main` CI checks are green and the manual
 production MSIX workflow from protected `main` passed (run `50646865440`).
 The earlier local tables below remain local evidence and are not a substitute
-for CI. No Store approval is claimed: Microsoft Store status is **pending
-verification**.
+for CI. The Microsoft Store listing is **live and available now** at
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 
 ### Final local validation results
 

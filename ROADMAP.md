@@ -91,7 +91,8 @@ not imply clinical validation or regulatory approval.
   the owner must review final presentation before publication.
 - ✅ **Official update repository configuration** — `desktop/update-config.json`
   points at `gytech2026/GYTech-PatientSim-Pro`; v1.0.2 is the latest published
-  stable GitHub Release; Microsoft Store submission is pending verification.
+  stable GitHub Release and is **available now on Microsoft Store** at
+  <https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 - 🟡 **Linux and macOS desktop builds** — build configuration is prepared but was
   not executed on the Windows host.
 - 🟡 **Code signing / macOS notarisation** — published GitHub installers remain
@@ -99,9 +100,10 @@ not imply clinical validation or regulatory approval.
   approval; Apple notarisation is not configured.
 - ✅ **Cross-version MSI upgrade** — v1.0.1 MSI → v1.0.2 MSI upgrade passed on
   Windows 11 x64 (one ARP entry, version 1.0.2.0, user data preserved).
-- 🟡 **Microsoft Store submission** — production MSIX built and validated from
-  protected `main`; owner-managed submission is **pending verification**. The
-  repository workflows never submit or publish to Microsoft Store.
+- ✅ **Microsoft Store listing** — production MSIX built and validated from
+  protected `main`; **live and available now** at
+  <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. The repository workflows
+  never submit or publish to Microsoft Store.
 - 🟡 **Desktop release workflow execution** — `.github/workflows/desktop-release.yml`
   is configured but has not run on GitHub.
 
@@ -178,9 +180,9 @@ See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) and
 
 The v1.0.1 stable release satisfied licensing, repository, and release-note
 criteria. v1.0.2 is now **published stable on GitHub** with the MSIX production
-build validated from protected `main`; the owner-managed Microsoft Store
-submission is **pending verification**. Native Linux/macOS validation and
-verified contacts remain open.
+build validated from protected `main`, and the Microsoft Store listing is
+**live and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
+Native Linux/macOS validation and verified contacts remain open.
 
 ---
 

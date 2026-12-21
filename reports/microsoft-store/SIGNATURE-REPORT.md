@@ -2,7 +2,7 @@
 
 > **Historical pre-release signing snapshot — status superseded.** Current status:
 > v1.0.2 is **published stable on GitHub Releases**; its GitHub installers remain
-> unsigned. The Microsoft Store submission is **pending verification**. See
+> unsigned. The Microsoft Store listing is **live and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. See
 > [`POST_RELEASE_STATUS_UPDATE.md`](../remediation/POST_RELEASE_STATUS_UPDATE.md).
 
 **Status: FAILED — UNSIGNED. Microsoft Store submission is BLOCKED.**

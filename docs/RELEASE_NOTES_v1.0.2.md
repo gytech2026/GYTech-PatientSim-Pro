@@ -1,9 +1,10 @@
 # Release Notes — GYTech PatientSim Pro v1.0.2
 
-**Status: PUBLISHED STABLE on GitHub Releases (2026-12-20); Microsoft Store: pending verification.**
+**Status: PUBLISHED STABLE on GitHub Releases (2026-12-20); Microsoft Store: available now.**
 **Version:** 1.0.2
 **Tag:** `v1.0.2` — published on `main` at `b040c42315992ae88d8f143d6c7425162f75dc81`
 **Release page:** <https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2>
+**Microsoft Store:** <https://apps.microsoft.com/detail/9NQHGDWGPKBX>
 **License:** Apache License 2.0 (`Apache-2.0`)  
 **Platform:** Windows 11 x64 (tested); Windows 10 not verified; Linux and macOS not built or verified.
 
@@ -21,8 +22,8 @@
 v1.0.2 is the current published stable GitHub release. It upgrades the desktop
 runtime to **Electron 45.8.2** (Chromium 156), strengthens desktop IPC validation,
 and adds the official **Microsoft Store MSIX** build, verification and WACK path
-with branded AppX resources. The owner-managed Microsoft Store submission is
-**pending verification**; no Store approval or availability is claimed.
+with branded AppX resources. The Microsoft Store listing is **live and available
+now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 
 ---
 
@@ -44,7 +45,10 @@ configured or claimed for these GitHub assets.
 
 ---
 
-## Microsoft Store status — pending verification
+## Microsoft Store status — available now
+
+Install directly from the official listing:
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 
 The Microsoft Store edition is an x64 MSIX/AppX built with the official Microsoft
 Store Developer CLI (`msstore init` / `msstore package`) from protected `main`.
@@ -60,10 +64,10 @@ The production workflow run `50646865440` completed all stages and produced:
 - **AppX resources:** StoreLogo 50×50, Square44x44Logo 44×44, Square150x150Logo 150×150, Wide310x150Logo 310×150
 - **WACK:** overall PASS; 23 tests passed, 1 optional test failed (`Blocked executables` — Electron/Chromium runtime findings, documented only; no suppression or bypass)
 
-The workflows do not submit or publish to Microsoft Store. The owner-managed
-submission is **pending verification** and is not yet approved or available on
-the Store. Microsoft Store performs distribution signing only after approval;
-the GitHub MSI/Setup EXE/Portable ZIP remain separate and unsigned.
+The workflows do not submit or publish to Microsoft Store. The listing is **live
+and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
+Microsoft Store performs distribution signing; the GitHub MSI/Setup EXE/Portable
+ZIP remain separate and unsigned.
 
 ---
 
@@ -87,14 +91,16 @@ the GitHub MSI/Setup EXE/Portable ZIP remain separate and unsigned.
 
 ## Installation
 
-1. Open the [v1.0.2 GitHub Release](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2).
-2. Choose the MSI, Setup EXE or Portable ZIP and verify its SHA-256 digest.
+1. Install from the [Microsoft Store listing](https://apps.microsoft.com/detail/9NQHGDWGPKBX),
+   or open the [v1.0.2 GitHub Release](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2).
+2. For GitHub packages, choose the MSI, Setup EXE or Portable ZIP and verify its
+   SHA-256 digest.
 3. Install or extract the package, then launch **GYTech PatientSim Pro**.
 
 The MSI supports standard Windows Installer deployment; silent MSI install and
 uninstall passed QA on Windows 11 x64. The assisted Setup EXE and Portable ZIP
-are also available. Microsoft Store installation is not yet available while the
-submission is pending verification.
+are also available. Microsoft Store installation is available now at
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 
 ---
 
@@ -116,8 +122,8 @@ submission is pending verification.
 
 ## Known limitations
 
-- **Microsoft Store submission is pending verification.** Store approval and
-  availability are not yet established.
+- **Microsoft Store listing:** available now at
+  <https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 - The optional WACK `Blocked executables` finding remains documented for
   Electron/Chromium runtime components; WACK overall result is PASS.
 - Windows 11 x64 is the only tested platform; Windows 10 and standard-user
