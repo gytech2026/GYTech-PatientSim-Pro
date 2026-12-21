@@ -1,6 +1,6 @@
 # Installation and Execution — GYTech PatientSim Pro
 
-**Version:** 1.0.2 — published stable GitHub Release; Microsoft Store **pending verification**
+**Version:** 1.0.2 — published stable GitHub Release and **available now on Microsoft Store**
 **Copyright © 2026 GYTech. All Rights Reserved.**
 
 > Educational simulation only. Not a medical device. See
@@ -12,6 +12,7 @@
 
 | Edition | Best for | Install required | Verified here |
 |---|---|---|---|
+| **Microsoft Store MSIX** | **Recommended standard Windows install** — [GYTech PatientSim Pro on Microsoft Store](https://apps.microsoft.com/detail/9NQHGDWGPKBX) | Store-managed | **Yes** — published live listing |
 | Windows EXE installer | Standard Windows desktop installation | Yes | **Yes** — Windows 11 x64 |
 | Windows MSI | Managed / Windows Installer deployment | Yes | **Yes** — Windows 11 x64 |
 | Windows Portable ZIP | No-install use from an extracted folder | No | **Yes** — Windows 11 x64 |
@@ -22,6 +23,8 @@
 Public Windows downloads are published on GitHub Releases:
 <https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2>. Verify
 downloaded files against the SHA-256 digests shown on that release page.
+The Microsoft Store listing is available now at
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 
 **v1.0.2 status:** **published stable on GitHub Releases** (2026-12-20, tag
 `v1.0.2`). The published GitHub assets are the Windows x64 MSI, Setup EXE and
@@ -29,10 +32,10 @@ Portable ZIP; they remain unsigned. The **Microsoft Store** package is a separat
 MSIX/AppX built with the official Microsoft Store Developer CLI Electron
 integration from protected `main`, with the official Partner Center identity.
 The production package was built, passed 39/39 package validation and WACK
-overall PASS, and the owner-managed Store submission is **pending verification**.
-It is not yet approved or available on the Store. The workflows do not submit or
-publish to Microsoft Store; Microsoft Store handles distribution signing only
-after approval.
+overall PASS. The listing is **live and available now** on Microsoft Store at
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>. The repository workflows never
+submit or publish to Microsoft Store; Microsoft Store handles distribution
+signing.
 
 ---
 
@@ -49,15 +52,14 @@ after approval.
 
 ## 3. Windows desktop installation
 
-### Microsoft Store package (MSIX path — pending verification)
+### Microsoft Store package (MSIX path — available now)
 
 The Store edition is an x64 MSIX/AppX built with `msstore package` from protected
 `main`, manifest version `1.0.2.0`, the real Electron application and
 `runFullTrust`, using the official Partner Center Package Identity Name,
-Publisher, reserved display name and Product ID. The owner-managed submission is
-**pending verification**; it is not yet available through Microsoft Store and no
-Store approval is claimed. Microsoft Store handles distribution signing after
-approval. See
+Publisher, reserved display name and Product ID. The listing is **live and
+available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. Microsoft
+Store handles distribution signing. See
 [reports/remediation/MSIX_MIGRATION_REPORT.md](reports/remediation/MSIX_MIGRATION_REPORT.md)
 and [reports/remediation/POST_RELEASE_STATUS_UPDATE.md](reports/remediation/POST_RELEASE_STATUS_UPDATE.md).
 

@@ -2,14 +2,14 @@
 
 **Verification date:** 2026-12-21 (Asia/Singapore)  
 **Repository:** `gytech2026/GYTech-PatientSim-Pro`  
-**Current `main`:** `b040c42315992ae88d8f143d6c7425162f75dc81`  
+**Release build commit:** `b040c42315992ae88d8f143d6c7425162f75dc81`
 **Tag / GitHub Release:** [`v1.0.2`](https://github.com/gytech2026/GYTech-PatientSim-Pro/releases/tag/v1.0.2)  
 **Release channel:** **Stable GitHub Release** (not draft, not prerelease)  
-**Microsoft Store status:** **pending verification** (owner-managed submission; not yet approved or available on the Store)
+**Microsoft Store status:** **available now** — <https://apps.microsoft.com/detail/9NQHGDWGPKBX>
 
 > This document records the status after the owner published the v1.0.2 GitHub
-> Release and submitted the Store package. Earlier remediation reports are
-> retained as historical evidence of the pre-release state where they say
+> Release and the Microsoft Store listing went live. Earlier remediation reports
+> are retained as historical evidence of the pre-release state where they say
 > "blocked", "unpublished", "not tagged", "secrets missing", or "no production
 > MSIX". Those statements are superseded for current release status by this
 > document.
@@ -61,12 +61,15 @@ Authenticode signing or Store approval is claimed for them.
 
 ## Current Microsoft Store status
 
-The owner-reported Microsoft Store submission status is **pending verification**.
+The Microsoft Store listing is **live and available now**:
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX> (page verified HTTP 200 with
+title “GYTech PatientSim Pro” on 2026-12-21).
+
 The Store package is the MSIX above, built from protected `main` with the official
-Partner Center identity. It is **not yet approved or available on the Microsoft
-Store**. The repository workflows do not submit or publish to Microsoft Store;
-Store distribution signing is handled by Microsoft Store after approval. The
-GitHub MSI/Setup EXE/Portable ZIP remain separate, unsigned assets.
+Partner Center identity. The repository workflows do not submit or publish to
+Microsoft Store; the owner-managed submission has been published by Microsoft
+Store. Store distribution signing is handled by Microsoft Store. The GitHub
+MSI/Setup EXE/Portable ZIP remain separate, unsigned assets.
 
 No new tag, GitHub Release, Store submission, Store upload, or Store publication
 was performed by the verification work recorded here; the owner created the

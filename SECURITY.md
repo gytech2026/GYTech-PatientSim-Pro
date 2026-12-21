@@ -1,8 +1,9 @@
 # Security Policy — GYTech PatientSim Pro
 
-**Project status:** v1.0.2 is **published stable on GitHub Releases**; the
-Microsoft Store submission is **pending verification** (not yet approved or
-available on the Store). Open source under the Apache License 2.0 (`Apache-2.0`).
+**Project status:** v1.0.2 is **published stable on GitHub Releases** and
+**available now on Microsoft Store**:
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>. Open source under the Apache
+License 2.0 (`Apache-2.0`).
 **Security contact:** `[GYTECH_SECURITY_CONTACT]` — configurable placeholder. No
 official security email address has been supplied or invented.
 
@@ -12,7 +13,7 @@ official security email address has been supplied or invented.
 
 | Version | Status | Security support |
 |---|---|---|
-| 1.0.2 (latest published stable) | Published stable on GitHub Releases (Windows x64); Microsoft Store **pending verification** | Best effort while the project is maintained by the owner; GitHub installers remain unsigned |
+| 1.0.2 (latest published stable) | Published stable on GitHub Releases (Windows x64); **live on Microsoft Store** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX> | Best effort while the project is maintained by the owner; GitHub installers remain unsigned |
 | 1.0.1 | Previous stable GitHub release (Windows x64); superseded by 1.0.2 | Upgrade to 1.0.2 |
 | 1.0.0 (prerelease) | Superseded | Not supported; upgrade to 1.0.2 |
 | < 1.0 | Not released | Not supported |
@@ -180,12 +181,13 @@ CSP delivery limitations:
   Windows code-signing certificate/password are GitHub encrypted secrets only;
   never committed or printed. No certificate, private key, password or token is
   stored in the repository.
-- **Current status:** v1.0.2 is **published stable on GitHub Releases**; the
-  Microsoft Store MSIX submission is **pending verification** (not yet approved
-  or available on the Store). The owner-managed Store submission is separate
-  from GitHub publication; repository workflows never submit or publish to the
-  Store. GitHub MSI/Setup EXE/Portable ZIP assets remain unsigned. Test-only AppX
-  fixtures are labelled non-production and are never published.
+- **Current status:** v1.0.2 is **published stable on GitHub Releases** and the
+  Microsoft Store MSIX is **live and available now** at
+  <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. The owner-managed Store
+  submission is separate from GitHub publication; repository workflows never
+  submit or publish to the Store. GitHub MSI/Setup EXE/Portable ZIP assets remain
+  unsigned. Test-only AppX fixtures are labelled non-production and are never
+  published.
 
 ## 10. Secrets
 

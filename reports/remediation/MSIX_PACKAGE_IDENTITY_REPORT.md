@@ -2,7 +2,7 @@
 
 > **Historical pre-release snapshot — status superseded.** Current status:
 > v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
-> submission is **pending verification**. See
+> listing is **live and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. See
 > [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
 
 > **UPDATE — official identity has now been supplied and configured.** The five verified values were created as the existing `MSSTORE_*` GitHub repository variables and `validate-msix-identity.mjs` passes with all five present. See the current authoritative handoff: [`PARTNER_CENTER_IDENTITY_HANDOFF.md`](PARTNER_CENTER_IDENTITY_HANDOFF.md) and updated [`FINAL_RELEASE_READINESS.md`](FINAL_RELEASE_READINESS.md). **Production MSIX is still BLOCKED/NOT BUILT because all four Partner Center automation encrypted secrets (`PARTNER_CENTER_TENANT_ID`, `PARTNER_CENTER_SELLER_ID`, `PARTNER_CENTER_CLIENT_ID`, `PARTNER_CENTER_CLIENT_SECRET`) are missing.** The "not supplied/owner action required" identity rows below record the earlier stage and are superseded by the handoff.

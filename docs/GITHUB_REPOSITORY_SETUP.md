@@ -47,7 +47,7 @@ action has been taken.
 The README uses only badges and statements that can be supported from this
 repository:
 
-- Version: 1.0.2 — published stable on GitHub Releases; Microsoft Store **pending verification**.
+- Version: 1.0.2 — published stable on GitHub Releases; **available now on Microsoft Store** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>.
 - License: Apache License 2.0 (`Apache-2.0`).
 - Documentation: present.
 - Test status: local results plus verified green GitHub Actions checks on `main`,
@@ -161,7 +161,7 @@ No push, release, or deployment has been performed by this preparation process.
 
 Release notes are provided at
 [docs/RELEASE_NOTES_v1.0.2.md](RELEASE_NOTES_v1.0.2.md) for the published stable
-v1.0.2 GitHub Release (Microsoft Store status: pending verification),
+v1.0.2 GitHub Release (available now on Microsoft Store at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>),
 [docs/RELEASE_NOTES_v1.0.1.md](RELEASE_NOTES_v1.0.1.md) for the previous stable
 release, and the earlier [v1.0.0 notes](RELEASE_NOTES_v1.0.0.md) for history.
 Existing tags and releases must not be moved or recreated.
@@ -178,8 +178,9 @@ Before any future authorised release:
 Use a new semantic version tag only after the release criteria are satisfied; do
 not reuse or move `v1.0.0`, `v1.0.1`, or `v1.0.2`. **v1.0.2 is already published
 as a stable GitHub Release** (2026-12-20); its GitHub installers remain unsigned.
-The Microsoft Store MSIX submission is **pending verification**. Store
-submission/publication remains a separate owner action.
+The Microsoft Store MSIX listing is **live and available now** at
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>. Store submission/publication
+remains a separate owner action.
 
 ---
 
@@ -207,14 +208,14 @@ submission/publication remains a separate owner action.
 | Official update repository | Configured — `gytech2026/GYTech-PatientSim-Pro`; v1.0.2 published stable |
 | Official contact channels | Pending |
 | Open-source vs source-available positioning | Open source under Apache-2.0 |
-| Latest released version/date | v1.0.2 — published stable on GitHub 2026-12-20; Microsoft Store pending verification |
+| Latest released version/date | v1.0.2 — published stable on GitHub 2026-12-20; **live on Microsoft Store** (<https://apps.microsoft.com/detail/9NQHGDWGPKBX>) |
 | GitHub Pages deployment | Pending |
 | Final screenshot approval | Pending |
-| Windows code signing | Pending — GitHub v1.0.2 installers remain unsigned; Microsoft Store handles MSIX distribution signing after approval |
+| Windows code signing | Pending — GitHub v1.0.2 installers remain unsigned; Microsoft Store handles MSIX distribution signing |
 | macOS signing/notarisation | Pending — unsigned/unnotarised |
 | Linux/macOS native build validation | Pending — not run on Windows host |
 | Cross-version MSI upgrade / public upgrade test | v1.0.1 → v1.0.2 MSI upgrade passed on Windows 11 x64; public upgrade outside QA pending |
-| Release publication | Pending |
+| Release publication | v1.0.2 published stable on GitHub and **live on Microsoft Store** (<https://apps.microsoft.com/detail/9NQHGDWGPKBX>) |
 | Legal/regulatory review | Recommended; no claim made |
 
 ---

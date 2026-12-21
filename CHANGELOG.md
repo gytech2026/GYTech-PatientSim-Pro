@@ -25,12 +25,13 @@ Copyright © 2026 GYTech. All Rights Reserved.
 
 ---
 
-## [1.0.2] — 2026-12-20 (RELEASED — GitHub stable; Microsoft Store pending verification)
+## [1.0.2] — 2026-12-20 (RELEASED — GitHub stable; Microsoft Store available now)
 
 **Status:** published as a stable GitHub Release on 2026-12-20 (tag `v1.0.2`).
 Windows x64 MSI, Setup EXE and Portable ZIP assets are available from the release.
-The Microsoft Store MSIX submission is **pending verification**; Store approval
-and availability are not yet claimed. The GitHub installers remain unsigned.
+The Microsoft Store listing is **live and available now**:
+<https://apps.microsoft.com/detail/9NQHGDWGPKBX>. The GitHub installers remain
+unsigned.
 
 ### Added
 
@@ -43,8 +44,9 @@ and availability are not yet claimed. The GitHub installers remain unsigned.
   package verification (identity, version `1.0.2.0`, x64, executable, assets,
   `runFullTrust`, unsigned Store-only artifact, SHA-256), WACK runner, and
   staging/checksum manifest. The production MSIX was built from protected `main`
-  with the official Partner Center identity; Microsoft Store status is pending
-  verification. The workflow contains no Store submission/publish action.
+  with the official Partner Center identity; the listing is now live at
+  <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. The workflow contains no
+  Store submission/publish action.
 - Branded AppX tile resources generated from the official GYTech icon, with
   automated exact-dimension checks and the final 39/39 package validation.
 - Store handoff, security audit, compatibility, QA, signing and release
@@ -78,10 +80,10 @@ and availability are not yet claimed. The GitHub installers remain unsigned.
 
 ### Security
 
-- No Microsoft Store certification, approval, or trusted signing is claimed.
-  The owner-managed Microsoft Store submission is **pending verification**.
-  GitHub installers are unsigned; Microsoft Store handles Store MSIX distribution
-  signing only after approval.
+- No trusted Authenticode signing is claimed for the GitHub installers. The
+  Microsoft Store listing is **live and available now** at
+  <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. GitHub installers remain
+  unsigned; Microsoft Store handles Store MSIX distribution signing.
 - **Electron upgraded from end-of-life 34.1.1 to supported stable 45.8.2**
   (Chromium 156, bundled Node 24.22.0, support through 2027-04-27). `npm audit`
   now reports **0 critical, 0 high, 12 moderate** (electron-builder dev tooling

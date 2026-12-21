@@ -2,7 +2,7 @@
 
 > **Historical pre-release review — status superseded.** Current status:
 > v1.0.2 is **published stable on GitHub Releases** and the Microsoft Store
-> submission is **pending verification**. See
+> listing is **live and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. See
 > [`POST_RELEASE_STATUS_UPDATE.md`](../remediation/POST_RELEASE_STATUS_UPDATE.md).
 
 **Review date:** 2026-12-20 (Asia/Singapore)  

@@ -1,8 +1,8 @@
 # Production Readiness Review — GYTech PatientSim Pro v1.0.2 / PR #7
 
 > **Historical pre-release review — status superseded.** Current status: v1.0.2 is
-> **published stable on GitHub Releases** and the Microsoft Store submission is
-> **pending verification**. See
+> **published stable on GitHub Releases** and the Microsoft Store listing is
+> **live and available now** at <https://apps.microsoft.com/detail/9NQHGDWGPKBX>. See
 > [`POST_RELEASE_STATUS_UPDATE.md`](POST_RELEASE_STATUS_UPDATE.md).
 
 **Date:** 2026-12-20 (Asia/Singapore)
